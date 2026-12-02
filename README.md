@@ -6,8 +6,12 @@ compilação: basta servir esta pasta.
 ```
 index.html                 página inicial (lista de materiais)
 slides/
-└── residuos/              singularidades, Laurent, resíduos e integrais impróprios
+├── residuos/              singularidades, Laurent, resíduos e integrais impróprios
+└── edo/                   equações diferenciais ordinárias
 ```
+
+Os slides de EDO são gerados a partir de fontes separadas (HTML, CSS e vários ficheiros JavaScript), que
+ficam fora deste repositório; aqui está só o resultado, `slides/edo/index.html`.
 
 Cada conjunto de slides é um único ficheiro `index.html`, sem dependências locais. Para juntar outro,
 cria-se `slides/<nome>/index.html` e acrescenta-se um cartão em `index.html`.
@@ -31,5 +35,6 @@ preciso ligação à internet.
 ## Atalhos nos slides
 
 `→` / `←` navegar · `I` índice · `E` modo estudo (mostra todos os passos; é o modo por omissão no
-telemóvel) · `F` ecrã inteiro. Cada slide tem endereço próprio, por exemplo
+telemóvel) · `F` ecrã inteiro. Nos slides de EDO, `↓` / `↑` também avançam e recuam (para apontadores que
+usam essas teclas) e `B` põe o ecrã preto. Cada slide tem endereço próprio, por exemplo
 `slides/residuos/#exemplo1`.
