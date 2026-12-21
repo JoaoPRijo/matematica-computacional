@@ -867,19 +867,23 @@ window.MathJax={
 </div>
 </section>
 
-<section class="slide" data-id="complexas" data-title="Raízes complexas dão senos e cossenos" data-sec="Porque funciona">
+<section class="slide" data-id="complexas" data-title="Raízes complexas dão senos e cossenos" data-sec="Porque funciona" data-w="lam">
 <div class="wrap">
   <h2>Raízes complexas dão senos e cossenos</h2>
-  <div class="cols">
-    <div>
-      <div class="box teo step"><span class="k">As raízes vêm aos pares</span>Num polinómio com coeficientes reais, as raízes complexas aparecem em pares conjugados: se \(a+ib\) é raiz, \(a-ib\) também é.</div>
-      <div class="box teo step"><span class="k">Parte real e parte imaginária</span>Se \(z=u+iv\) é uma solução complexa, então
-        \[0=p(D)z=p(D)u+i\,p(D)v,\]e como \(p(D)u\) e \(p(D)v\) são reais, \(u=\Re z\) e \(v=\Im z\) são soluções <b>reais</b>.</div>
+  <div class="cols c64">
+    <div class="panel nosw">
+      <div class="cols" style="gap:.6em;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)">
+        <svg class="fig lp" viewBox="0 0 240 260" style="touch-action:none;cursor:grab" aria-label="Plano complexo com a raiz λ arrastável"></svg>
+        <svg class="fig lx" viewBox="0 0 320 260" aria-label="Gráfico da solução x(t)"></svg>
+      </div>
+      <p class="small mono" data-out="lam" style="margin:.3em 0 0"></p>
+      <p class="small" data-out="eq" style="margin:.2em 0 0"></p>
     </div>
     <div>
-      <div class="box ideia step"><span class="k">Fórmula de Euler</span>Para \(\lambda=a+ib\):
-        \[e^{\lambda t}=e^{at}\big(\cos bt+i\sen bt\big),\]e o par \(e^{\lambda t},e^{\overline\lambda t}\) é substituído pelas duas soluções reais
-        \[e^{at}\cos bt,\qquad e^{at}\sen bt.\]</div>
+      <div class="box teo step"><span class="k">As raízes vêm aos pares</span>Com coeficientes reais, se \(\lambda=a+ib\) é raiz, \(\overline\lambda=a-ib\) também é.</div>
+      <div class="box ideia step"><span class="k">Fórmula de Euler</span>\(e^{(a+ib)t}=e^{at}(\cos bt+i\sen bt)\). O par \(e^{\lambda t},e^{\overline\lambda t}\) é substituído pelas soluções reais \(e^{at}\cos bt\) e \(e^{at}\sen bt\).</div>
+      <div class="box teo step"><span class="k">Porque são soluções</span>Se \(z=u+iv\) é solução, \(0=p(D)z=p(D)u+i\,p(D)v\), com \(p(D)u\) e \(p(D)v\) reais. Logo \(u=\Re z\) e \(v=\Im z\) são soluções.</div>
+      <div class="box nota step"><span class="k">Arraste \(\lambda\)</span>À direita, \(x(t)=e^{at}\cos bt\) e, a tracejado, \(\pm e^{at}\). Com \(a\lt0\) decai, com \(a\gt0\) cresce; \(b\) é a frequência. No eixo real, \(\lambda=\overline\lambda\) é raiz dupla.</div>
     </div>
   </div>
 </div>
@@ -1574,6 +1578,40 @@ W.rootx={init(s){const seg=$('[data-out=mode]',s),mbs=$$('button',seg),svgs=$$('
   $$('[data-ex]',s).forEach(b=>b.addEventListener('click',()=>{roots=RXPRE[+b.dataset.ex].map(r=>Object.assign({},r));upd()}));
   $('[data-act=clear]',s).addEventListener('click',()=>{roots=[];upd()});
   roots=RXPRE[0].map(r=>Object.assign({},r));upd()}};
+
+/* ======================================================================
+   RAÍZES COMPLEXAS: arrastar λ no plano complexo e ver x(t)
+   ====================================================================== */
+W.lam={init(s){
+  const lp=$('svg.lp',s),lx=$('svg.lx',s),ol=$('[data-out=lam]',s),oe=$('[data-out=eq]',s);
+  const nf=v=>{const r=fx(v,2).replace(/,?0+$/,'');return r===''||r==='−'?'0':r};
+  const PX=a=>120+50*a,PY=b=>130-37*b;
+  S('rect',{x:0,y:0,width:120,height:260,class:'areaG'},lp);S('rect',{x:120,y:0,width:120,height:260,class:'areaA'},lp);
+  for(let k=-2;k<=2;k++)S('line',{x1:PX(k),y1:0,x2:PX(k),y2:260,class:'gl'},lp);for(let k=-3;k<=3;k++)S('line',{x1:0,y1:PY(k),x2:240,y2:PY(k),class:'gl'},lp);
+  S('line',{x1:0,y1:PY(0),x2:240,y2:PY(0),class:'ax'},lp);S('line',{x1:PX(0),y1:0,x2:PX(0),y2:260,class:'ax'},lp);
+  T(lp,8,18,'decai','lbl',{style:'fill:var(--green)'});T(lp,232,18,'cresce','lbl',{'text-anchor':'end',style:'fill:var(--accent)'});T(lp,PX(1)-3,PY(0)+15,'1','lbl');T(lp,PX(0)+5,PY(1)+4,'i','lbl');
+  const pl=S('circle',{r:9,class:'pole',style:'cursor:grab'},lp),pc=S('circle',{r:7,class:'pole',style:'opacity:.45'},lp),tl=T(lp,0,0,'λ','m'),tc=T(lp,0,0,'λ̄','m',{style:'opacity:.6'});
+  const TX=t=>30+280*t/10,TY=v=>130-110*v/3;
+  const g=clipG(lx,30,8,284,244);
+  [-3,-2,-1,0,1,2,3].forEach(v=>S('line',{x1:30,y1:TY(v),x2:310,y2:TY(v),class:'gl'},lx));
+  S('line',{x1:30,y1:TY(0),x2:312,y2:TY(0),class:'ax'},lx);S('line',{x1:30,y1:252,x2:30,y2:8,class:'ax'},lx);
+  [0,5,10].forEach(t=>T(lx,TX(t),TY(0)+16,String(t),'lbl',{'text-anchor':'middle'}));T(lx,306,TY(0)-6,'t','m',{'text-anchor':'end'});T(lx,36,20,'x(t)','m');
+  lx.appendChild(g);
+  const env1=S('polyline',{class:'curb dash',style:'opacity:.5'},g),env2=S('polyline',{class:'curb dash',style:'opacity:.5'},g),cv=S('polyline',{class:'cur2'},g);
+  let a=-0.3,b=2,raf=0;
+  const sg=(v,x)=>(v<0?' − ':' + ')+(x&&Math.abs(v)===1?'':nf(Math.abs(v)))+(x||'');
+  function update(){raf=0;pl.setAttribute('cx',PX(a));pl.setAttribute('cy',PY(b));pc.setAttribute('cx',PX(a));pc.setAttribute('cy',PY(-b));pc.style.display=b===0?'none':'';
+    tl.setAttribute('x',PX(a)+11);tl.setAttribute('y',PY(b)-9);tc.setAttribute('x',PX(a)+11);tc.setAttribute('y',PY(-b)+18);tc.style.display=b===0?'none':'';
+    const c=[],e1=[],e2=[];for(let j=0;j<=300;j++){const t=10*j/300,en=Math.exp(a*t),v=en*Math.cos(b*t);c.push(TX(t).toFixed(1)+','+TY(clamp(v,-3.6,3.6)).toFixed(1));e1.push(TX(t).toFixed(1)+','+TY(clamp(en,-3.6,3.6)).toFixed(1));e2.push(TX(t).toFixed(1)+','+TY(clamp(-en,-3.6,3.6)).toFixed(1))}
+    cv.setAttribute('points',c.join(' '));env1.setAttribute('points',e1.join(' '));env2.setAttribute('points',e2.join(' '));
+    const a1=-2*a,a0=a*a+b*b,ea=a===0?'':'e<sup>'+(a===1?'':a===-1?'−':nf(a))+'t</sup>',bt=(b===1?'':nf(b))+'t';
+    ol.textContent=b===0?'λ = '+nf(a)+' (raiz dupla)':'λ = '+(a===0?'':nf(a)+' ')+(a===0?'±':'± ')+(b===1?'':nf(b))+'i';
+    oe.innerHTML='p(λ) = λ²'+(a1?sg(a1,'λ'):'')+(a0?sg(a0):'')+' &nbsp;·&nbsp; '+(b===0?'x(t) = (c₁ + c₂t)'+(ea?' '+ea:''):'x(t) = '+(ea?ea+'(':'')+'c₁ cos '+bt+' + c₂ sen '+bt+(ea?')':''))+'<br><span class="muted">Desenhado: c₁ = 1, c₂ = 0.</span>'}
+  const req=()=>{if(!raf)raf=requestAnimationFrame(update)};let drag=false;
+  function move(e){const m=lp.getScreenCTM();if(!m)return;const p=lp.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());
+    a=clamp(Math.round((q.x-120)/50*10)/10,-2.2,2.2);b=clamp(Math.abs(Math.round((130-q.y)/37*10)/10),0,3.3);req()}
+  lp.addEventListener('pointerdown',e=>{drag=true;try{lp.setPointerCapture(e.pointerId)}catch(_){}move(e)});lp.addEventListener('pointermove',e=>{if(drag)move(e)});
+  const end=()=>{drag=false};lp.addEventListener('pointerup',end);lp.addEventListener('pointercancel',end);update()}};
 
 /* ======================================================================
    19 · EXERCÍCIO ALEATÓRIO

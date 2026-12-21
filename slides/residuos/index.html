@@ -410,7 +410,7 @@ window.MathJax={
       <li data-go="sec-1"><span><b>Singularidades e séries de Laurent</b><span class="small muted">Revisão. Potências negativas de \(z-a\); singularidade removível, polo de ordem \(m\) e singularidade essencial.</span></span></li>
       <li data-go="sec-2"><span><b>Resíduos e teorema dos resíduos</b><span class="small muted">Revisão. \(\Res(f,a)=c_{-1}\) e \(\int_\gamma f=2\pi i\sum\Res(f,a_k)\Ind_\gamma(a_k)\).</span></span></li>
       <li data-go="sec-3"><span><b>Integrais impróprios</b><span class="small muted">\(\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}\,dx\) sem primitivas, fechando o caminho com uma semicircunferência.</span></span></li>
-      <li data-go="sec-4"><span><b>Outras aplicações</b><span class="small muted">Integrais trigonométricos, integrais com \(\cos x\) e \(\sen x\), ponte para as EDO.</span></span></li>
+      <li data-go="sec-4"><span><b>Outras aplicações</b><span class="small muted">Integrais trigonométricos e integrais com \(\cos x\) e \(\sen x\).</span></span></li>
       <li data-go="sec-5"><span><b>Exercícios</b><span class="small muted">Aleatórios, com resolução passo a passo.</span></span></li>
       <li data-go="sec-6"><span><b>Resumo e exercícios para casa</b><span class="small muted">O essencial da aula, exercícios para casa e respostas.</span></span></li>
     </ol>
@@ -827,7 +827,7 @@ window.MathJax={
 
 <section class="slide secslide" data-id="sec-4" data-title="4 · Outras aplicações" data-sec="Outras aplicações">
 <div class="wrap">
-  <div class="sec-hero"><div class="sec-num">04</div><div><h2 class="sec-t">Outras aplicações</h2><p class="sec-sub">Integrais trigonométricos, integrais com \(\cos x\) e \(\sen x\) e a ponte para as EDO.</p></div></div>
+  <div class="sec-hero"><div class="sec-num">04</div><div><h2 class="sec-t">Outras aplicações</h2><p class="sec-sub">Integrais trigonométricos e integrais com \(\cos x\) e \(\sen x\).</p></div></div>
   <ol class="sec-map" aria-label="Secções da aula"><li class="done">Singularidades e Laurent</li><li class="done">Resíduos</li><li class="done">Integrais impróprios</li><li class="cur">Outras aplicações</li><li>Exercícios</li><li>Resumo</li></ol>
 </div>
 </section>
@@ -835,7 +835,7 @@ window.MathJax={
 <section class="slide" data-id="aplicacoes" data-title="Outras aplicações" data-sec="Outras aplicações">
 <div class="wrap">
   <h2>Outras aplicações do teorema dos resíduos</h2>
-  <div class="cols3">
+  <div class="cols">
     <div class="card linkcard step" data-go="trigonometricos" style="--c:var(--teal)">
       <h3>Integrais trigonométricos</h3>
       \[\int_0^{2\pi}R(\cos t,\sen t)\,dt\]
@@ -846,13 +846,8 @@ window.MathJax={
       \[\int_{-\infty}^{+\infty}\frac{\cos x}{x^2+1}\,dx\]
       <p class="small">Usar \(e^{iz}\) em vez de \(\cos z\). São transformadas de Fourier.</p>
     </div>
-    <div class="card linkcard step" data-go="edo" style="--c:var(--purple)">
-      <h3>Ponte para as EDO</h3>
-      \[x''-2x'+5x=0\ \rightsquigarrow\ \lambda=1\pm2i\]
-      <p class="small">A posição das raízes no plano complexo decide o comportamento das soluções. A transformada de Laplace inverte-se com resíduos.</p>
-    </div>
   </div>
-  <div class="box nota step" style="margin-top:1em"><span class="k">Para quem quiser ir mais longe</span>\(\int_0^{+\infty}\frac{\sen x}{x}\,dx=\frac\pi2\) (contorno com uma “indentação” em \(0\)); o princípio do argumento (contar zeros e polos com um integral); somas de séries, como \(\sum_{n\ge1}\frac{1}{n^2}=\frac{\pi^2}{6}\), com os resíduos de \(\frac{\pi\cot(\pi z)}{z^2}\).</div>
+  <div class="box nota step" style="margin-top:1em"><span class="k">Para quem quiser ir mais longe</span>\(\int_0^{+\infty}\frac{\sen x}{x}\,dx=\frac\pi2\) (contorno com uma “indentação” em \(0\)); o princípio do argumento (contar zeros e polos com um integral); somas de séries, como \(\sum_{n\ge1}\frac{1}{n^2}=\frac{\pi^2}{6}\), com os resíduos de \(\frac{\pi\cot(\pi z)}{z^2}\); a transformada de Laplace inversa, usada para resolver EDO, calcula-se somando resíduos.</div>
 </div>
 </section>
 
@@ -891,28 +886,6 @@ window.MathJax={
       <div class="box ideia step"><span class="k">Truque</span>\(\cos x=\Re\,e^{ix}\) e \(|e^{iz}|=e^{-y}\le1\) para \(y\ge0\). Usamos \(f(z)=\dfrac{e^{iz}}{z^2+1}\), com \(\big|\int_{C_R}f\big|\le\frac{\pi R}{R^2-1}\to0\).</div>
       <div class="xstep step"><span class="xs-k">Resíduo</span>\(\Res(f,i)=\displaystyle\lim_{z\to i}\frac{e^{iz}}{z+i}=\frac{e^{-1}}{2i}\), logo \(\displaystyle\int_{-\infty}^{+\infty}\frac{e^{ix}}{x^2+1}\,dx=2\pi i\cdot\frac{e^{-1}}{2i}=\frac{\pi}{e}\).</div>
       <div class="xstep fin step"><span class="xs-k">Partes real e imaginária</span>\[\int_{-\infty}^{+\infty}\frac{\cos x}{x^2+1}\,dx=\frac{\pi}{e},\qquad\int_{-\infty}^{+\infty}\frac{\sen x}{x^2+1}\,dx=0.\]</div>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="slide" data-id="edo" data-title="Ponte para as EDO" data-sec="Outras aplicações" data-w="edo">
-<div class="wrap">
-  <h2>Ponte para as EDO: onde está \(\lambda\) no plano complexo?</h2>
-  <div class="cols c64">
-    <div class="panel nosw">
-      <div class="cols" style="gap:.6em;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)">
-        <svg class="fig lp" viewBox="0 0 240 260" style="touch-action:none;cursor:grab" aria-label="Plano complexo com a raiz λ arrastável"></svg>
-        <svg class="fig lx" viewBox="0 0 320 260" aria-label="Gráfico da solução x(t)"></svg>
-      </div>
-      <p class="small mono" data-out="lam" style="margin:.3em 0 0"></p>
-      <p class="small" data-out="eq" style="margin:.2em 0 0"></p>
-    </div>
-    <div>
-      <p>Na EDO linear \(x''+a_1x'+a_0x=0\), procuramos soluções \(e^{\lambda t}\), com \(\lambda\) raiz do <b>polinómio característico</b> \(p(\lambda)=\lambda^2+a_1\lambda+a_0\).</p>
-      <div class="box ideia step"><span class="k">Raízes complexas</span>Se \(\lambda=a\pm ib\), a fórmula de Euler \(e^{(a+ib)t}=e^{at}(\cos bt+i\sen bt)\) dá as soluções reais \(e^{at}\cos bt\) e \(e^{at}\sen bt\).</div>
-      <div class="box nota step"><span class="k">Arraste \(\lambda\)</span>\(\Re\lambda\lt0\): as soluções decaem. \(\Re\lambda\gt0\): crescem. \(\Im\lambda\neq0\): oscilam, com frequência \(b\).</div>
-      <div class="box teo step"><span class="k">Para ir mais longe</span>A transformada de Laplace transforma a EDO numa equação algébrica em \(s\), com \(p(s)\) no denominador. Para voltar atrás, somam-se os <b>resíduos</b> de \(F(s)e^{st}\) nos polos.</div>
     </div>
   </div>
 </div>
@@ -1668,35 +1641,6 @@ W.eiz={init(s){
     oy.textContent='y = '+fx(y,2);ot.innerHTML='Em <i>y</i> = '+fx(y,2)+': |cos <i>z</i>| varia entre senh <i>y</i> ≈ '+fx(sh,2)+' e cosh <i>y</i> ≈ '+fx(Math.cosh(y),2)+', enquanto |e<sup><i>iz</i></sup>| = e<sup>−<i>y</i></sup> ≈ '+fx(ey,2)+'.'}
   rng.addEventListener('input',draw);draw()}};
 
-/* 26 · EDO: arrastar λ */
-W.edo={init(s){
-  const lp=$('svg.lp',s),lx=$('svg.lx',s),ol=$('[data-out=lam]',s),oe=$('[data-out=eq]',s);
-  const PX=a=>120+50*a,PY=b=>130-37*b;
-  S('rect',{x:0,y:0,width:120,height:260,class:'areaG'},lp);S('rect',{x:120,y:0,width:120,height:260,class:'areaA'},lp);
-  for(let k=-2;k<=2;k++)S('line',{x1:PX(k),y1:0,x2:PX(k),y2:260,class:'gl'},lp);for(let k=-3;k<=3;k++)S('line',{x1:0,y1:PY(k),x2:240,y2:PY(k),class:'gl'},lp);
-  S('line',{x1:0,y1:PY(0),x2:240,y2:PY(0),class:'ax'},lp);S('line',{x1:PX(0),y1:0,x2:PX(0),y2:260,class:'ax'},lp);
-  T(lp,8,18,'decai','lbl',{style:'fill:var(--green)'});T(lp,232,18,'cresce','lbl',{'text-anchor':'end',style:'fill:var(--accent)'});T(lp,PX(1)-3,PY(0)+15,'1','lbl');T(lp,PX(0)+5,PY(1)+4,'i','lbl');
-  const pl=S('circle',{r:9,class:'pole',style:'cursor:grab'},lp),pc=S('circle',{r:7,class:'pole',style:'opacity:.45'},lp),tl=T(lp,0,0,'λ','m'),tc=T(lp,0,0,'λ̄','m',{style:'opacity:.6'});
-  const TX=t=>30+280*t/10,TY=v=>130-110*v/3;
-  S('defs',{},lx).innerHTML='<clipPath id="clipEdo"><rect x="30" y="8" width="284" height="244"/></clipPath>';
-  [-3,-2,-1,0,1,2,3].forEach(v=>S('line',{x1:30,y1:TY(v),x2:310,y2:TY(v),class:'gl'},lx));
-  S('line',{x1:30,y1:TY(0),x2:312,y2:TY(0),class:'ax'},lx);S('line',{x1:30,y1:252,x2:30,y2:8,class:'ax'},lx);
-  [0,5,10].forEach(t=>T(lx,TX(t),TY(0)+16,String(t),'lbl',{'text-anchor':'middle'}));T(lx,306,TY(0)-6,'t','m',{'text-anchor':'end'});T(lx,36,20,'x(t)','m');
-  const g=S('g',{'clip-path':'url(#clipEdo)'},lx),env1=S('polyline',{class:'curb dash',style:'opacity:.5'},g),env2=S('polyline',{class:'curb dash',style:'opacity:.5'},g),cv=S('polyline',{class:'cur2'},g);
-  let a=-0.3,b=2,raf=0;
-  const sg=(v,first)=>(v<0?(first?'−':' − '):(first?'':' + '))+fx(Math.abs(v),2);
-  function update(){raf=0;pl.setAttribute('cx',PX(a));pl.setAttribute('cy',PY(b));pc.setAttribute('cx',PX(a));pc.setAttribute('cy',PY(-b));pc.style.display=b===0?'none':'';
-    tl.setAttribute('x',PX(a)+11);tl.setAttribute('y',PY(b)-9);tc.setAttribute('x',PX(a)+11);tc.setAttribute('y',PY(-b)+18);tc.style.display=b===0?'none':'';
-    const c=[],e1=[],e2=[];for(let j=0;j<=300;j++){const t=10*j/300,en=Math.exp(a*t),v=en*Math.cos(b*t);c.push(TX(t).toFixed(1)+','+TY(clamp(v,-3.6,3.6)).toFixed(1));e1.push(TX(t).toFixed(1)+','+TY(clamp(en,-3.6,3.6)).toFixed(1));e2.push(TX(t).toFixed(1)+','+TY(clamp(-en,-3.6,3.6)).toFixed(1))}
-    cv.setAttribute('points',c.join(' '));env1.setAttribute('points',e1.join(' '));env2.setAttribute('points',e2.join(' '));
-    const a1=-2*a,a0=a*a+b*b;
-    ol.textContent=b===0?'λ = '+fx(a,2)+' (raiz dupla)':'λ = '+fx(a,2)+' ± '+fx(b,2)+'i';
-    oe.innerHTML='p(λ) = λ²'+(a1?sg(a1)+'λ':'')+(a0?sg(a0):'')+' &nbsp;·&nbsp; '+(b===0?'x(t) = (c₁ + c₂t) e<sup>'+fx(a,2)+'t</sup>':'x(t) = e<sup>'+fx(a,2)+'t</sup>(c₁ cos '+fx(b,2)+'t + c₂ sen '+fx(b,2)+'t)')+'<br><span class="muted">Desenhado: c₁ = 1, c₂ = 0.</span>'}
-  const req=()=>{if(!raf)raf=requestAnimationFrame(update)};let drag=false;
-  function move(e){const m=lp.getScreenCTM();if(!m)return;const p=lp.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());
-    a=clamp(Math.round((q.x-120)/50*10)/10,-2.2,2.2);b=clamp(Math.abs(Math.round((130-q.y)/37*10)/10),0,3.3);req()}
-  lp.addEventListener('pointerdown',e=>{drag=true;try{lp.setPointerCapture(e.pointerId)}catch(_){}move(e)});lp.addEventListener('pointermove',e=>{if(drag)move(e)});
-  const end=()=>{drag=false};lp.addEventListener('pointerup',end);lp.addEventListener('pointercancel',end);update()}};
 
 
 /* ---------- arranque ---------- */
