@@ -11,9 +11,10 @@ slides/
 └── fourier/               equação do calor e séries de Fourier
 ```
 
-Os slides de EDO e de Fourier são gerados a partir de fontes separadas (HTML, CSS e vários ficheiros
-JavaScript), que ficam fora deste repositório; aqui está só o resultado, `slides/edo/index.html` e
-`slides/fourier/index.html`.
+Os três conjuntos de slides são gerados a partir de fontes separadas (HTML, CSS e vários ficheiros
+JavaScript, com o mesmo motor, o mesmo estilo e a mesma estrutura: capa, plano, um slide de título por
+secção, exercícios aleatórios, resumo, exercícios para casa e respostas), que ficam fora deste
+repositório; aqui está só o resultado de `python3 build.py slides/<nome>/index.html`.
 
 Cada conjunto de slides é um único ficheiro `index.html`, sem dependências locais. Para juntar outro,
 cria-se `slides/<nome>/index.html` e acrescenta-se um cartão em `index.html`.
@@ -37,6 +38,6 @@ preciso ligação à internet.
 ## Atalhos nos slides
 
 `→` / `←` navegar · `I` índice · `E` modo estudo (mostra todos os passos; é o modo por omissão no
-telemóvel) · `F` ecrã inteiro. Nos slides de EDO e de Fourier, `↓` / `↑` também avançam e recuam (para apontadores que
-usam essas teclas) e `B` põe o ecrã preto. Cada slide tem endereço próprio, por exemplo
+telemóvel) · `F` ecrã inteiro. `↓` / `↑` também avançam e recuam (para apontadores que usam essas
+teclas) e `B` põe o ecrã preto. Cada slide tem endereço próprio, por exemplo
 `slides/residuos/#exemplo1`.

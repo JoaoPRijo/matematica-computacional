@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Matemática Computacional, Iscte Sintra: a equação do calor numa barra e as séries de Fourier. Condições de fronteira e condição inicial, separação de variáveis, sobreposição de soluções, a base ortogonal de senos e cossenos, séries de senos e de cossenos e a ligação às exponenciais complexas, com simulações, exercícios aleatórios com resolução passo a passo, exercícios para casa e respostas.">
 <style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}[hidden]{display:none!important}</style>
 <title>Equação do calor e séries de Fourier</title>
-<meta name="description" content="Matemática Computacional, Iscte Sintra: a equação do calor numa barra e as séries de Fourier. Condições de fronteira e condição inicial, separação de variáveis, sobreposição de soluções, a base ortogonal de senos e cossenos, séries de senos e de cossenos e a ligação às exponenciais complexas, com simulações e exercícios aleatórios com resolução passo a passo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
@@ -118,6 +118,10 @@ ol.hw{margin:.25em 0 0;padding-left:1.5em;font-size:.9em}
 ol.hw li{margin:.12em 0}
 ol.hw.c2{columns:2;column-gap:1.6em}
 ol.hw.c2 li{break-inside:avoid}
+ol.hw.c3{columns:3;column-gap:1.2em}
+ol.hw.c3 li{break-inside:avoid}
+ol.hw.fr li{margin:.5em 0}
+@media (max-width:700px){ol.hw.c3{columns:2}}
 /* escolha múltipla com várias respostas */
 .opts.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em;margin:.6em 0}
 .opts.chips button{font-size:1em;min-height:2.6em;color:var(--ink);display:flex;align-items:center;justify-content:center}
@@ -205,9 +209,10 @@ svg.fig{width:100%;height:auto;display:block;max-height:52vh}
 .cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2em;align-items:center}
 @media (max-width:880px){.cover{grid-template-columns:minmax(0,1fr)}}
 .cover .date{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:500;color:var(--ink);margin-top:1em}
-.keys{font-size:.78em;color:var(--muted);margin-top:1.6em!important;line-height:2}
+.keys{font-size:.78em;color:var(--muted);margin-top:1.6em!important;line-height:2;display:flex;flex-wrap:wrap;column-gap:1em;row-gap:0}
 .keys kbd{margin-right:.25em}
-.keys span{margin-right:1em;white-space:nowrap}
+.keys span{white-space:nowrap}
+@media (max-width:620px){.keys{display:none}}
 figure{margin:0}
 figcaption{font-size:.9em;color:var(--muted);text-align:center;margin-top:.3em}
 
@@ -375,7 +380,6 @@ svg.fig.spec{max-height:24vh}
 body.study .xsteps .xstep.old>*{display:revert}
 .cols.quizc{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
 @media (max-width:880px){.cols.quizc{grid-template-columns:minmax(0,1fr)}.opts.mcq.one button{font-size:.7em}}
-.keys{display:flex;flex-wrap:wrap;column-gap:1em;row-gap:0}.keys span{margin-right:0}
 .fro{--c:var(--blue)}.ini{--c:var(--accent)}
 .cvw.s3d canvas{aspect-ratio:4/3;width:min(100%,calc(50vh*4/3));margin:0 auto;cursor:grab;touch-action:none}
 .cvw.s3d canvas:active{cursor:grabbing}
@@ -436,9 +440,9 @@ svg.fig.dom{max-height:46vh}
       <li data-go="sec-4"><span><b>Séries de Fourier</b><span class="small muted">Uma base ortogonal: escrever \(f\) como soma de senos.</span></span></li>
       <li data-go="sec-5"><span><b>Resolver a equação do calor</b><span class="small muted">Juntar tudo numa receita.</span></span></li>
       <li data-go="sec-6"><span><b>Exercícios</b><span class="small muted">Aleatórios, com resolução passo a passo.</span></span></li>
-      <li data-go="sec-7"><span><b>Resumo e exercícios para casa</b></span></li>
-      <li data-go="epiciclos"><span><b>Extra: epiciclos</b><span class="small muted">Desenhar com uma série de Fourier.</span></span></li>
+      <li data-go="sec-7"><span><b>Resumo e exercícios para casa</b><span class="small muted">O essencial da aula, exercícios para casa e respostas.</span></span></li>
     </ol>
+    <p class="small muted" data-go="epiciclos" style="cursor:pointer;margin:.5em 0 0 3.4em">No fim, como extra: <b>epiciclos</b>, desenhar com uma série de Fourier.</p>
   </div>
 </div>
 </section>
@@ -1060,9 +1064,9 @@ svg.fig.dom{max-height:46vh}
 </div>
 </section>
 
-<section class="slide" data-id="exercicio" data-title="Exercícios passo a passo" data-sec="Exercícios" data-w="exr">
+<section class="slide" data-id="exercicio" data-title="Exercício: calor e séries de senos" data-sec="Exercícios" data-w="exr">
 <div class="wrap">
-  <h2>Exercício passo a passo</h2>
+  <h2>Exercício passo a passo: equação do calor e séries de senos</h2>
   <div class="seg" data-out="fam" role="group" aria-label="Tipo de exercício"><button aria-pressed="true">Calor, \(f\) com senos</button><button aria-pressed="false">Série de senos</button><button aria-pressed="false">Calor, \(f\) qualquer</button></div>
   <div class="cols c46">
     <div class="panel">
@@ -1094,7 +1098,7 @@ svg.fig.dom{max-height:46vh}
 <!-- ================================================================ 7 -->
 <section class="slide secslide" data-id="sec-7" data-title="7 · Resumo e exercícios para casa" data-sec="Resumo">
 <div class="wrap">
-  <div class="sec-hero"><div class="sec-num">07</div><div><h2 class="sec-t">Resumo e exercícios para casa</h2></div></div>
+  <div class="sec-hero"><div class="sec-num">07</div><div><h2 class="sec-t">Resumo e exercícios para casa</h2><p class="sec-sub">O essencial da aula, exercícios para casa e respostas.</p></div></div>
   <ol class="sec-map" aria-label="Secções da aula"><li class="done">Equação do calor</li><li class="done">Separação de variáveis</li><li class="done">Somar soluções</li><li class="done">Séries de Fourier</li><li class="done">Resolver a equação</li><li class="done">Exercícios</li><li class="cur">Resumo</li></ol>
 </div>
 </section>
@@ -1121,10 +1125,10 @@ svg.fig.dom{max-height:46vh}
       <div class="box ex"><span class="k">1. Série de senos em \([0,1]\)</span>
         <ol type="a" class="hw c2"><li>\(f(x)=1-x\)</li><li>\(f(x)=x(1-x)\)</li><li>\(f(x)=3\)</li><li>\(f(x)=x^2\)</li></ol></div>
       <div class="box ex"><span class="k">2. Com a exponencial</span>Refaça 1(a) e 1(b) com \(b_n=2\Im\int_0^1f(x)e^{i\pi nx}dx\).</div>
-      <div class="box ex"><span class="k">4. Série de cossenos</span>Calcule a série de cossenos de \(f(x)=x\) em \([0,1]\) e compare com a série de senos (exemplo 2).</div>
+      <div class="box ex"><span class="k">3. Série de cossenos</span>Calcule a série de cossenos de \(f(x)=x\) em \([0,1]\) e compare com a série de senos (exemplo 2).</div>
     </div>
     <div>
-      <div class="box def"><span class="k">3. Equação do calor na barra</span>Resolva \(\partial_tu=\alpha\,\partial_x^2u\), \(u(t,0)=u(t,1)=0\), com:
+      <div class="box def"><span class="k">4. Equação do calor na barra</span>Resolva \(\partial_tu=\alpha\,\partial_x^2u\), \(u(t,0)=u(t,1)=0\), com:
         <ol type="a" class="hw"><li>\(\alpha=1\), \(u(0,x)=2\sen(\pi x)-\sen(3\pi x)\)</li><li>\(\alpha=2\), \(u(0,x)=\sen^3(\pi x)\) &nbsp;<span class="tiny muted">(\(\sen^3\theta=\frac{3\sen\theta-\sen3\theta}{4}\))</span></li><li>\(\alpha=1\), \(u(0,x)=x(1-x)\) (use 1(b))</li><li>\(\alpha=3\), \(u(0,x)=1\)</li></ol>
         Em cada caso, para \(t\) grande, qual é o termo que domina?</div>
     </div>
@@ -1141,17 +1145,18 @@ svg.fig.dom{max-height:46vh}
       <p><b>1(b)</b> \(b_n=\frac{8}{\pi^3n^3}\) (\(n\) ímpar), \(b_n=0\) (\(n\) par).</p>
       <p><b>1(c)</b> \(b_n=\frac{12}{\pi n}\) (\(n\) ímpar), \(b_n=0\) (\(n\) par).</p>
       <p><b>1(d)</b> \(b_n=\frac{2}{\pi n}-\frac{8}{\pi^3n^3}\) (\(n\) ímpar), \(b_n=-\frac{2}{\pi n}\) (\(n\) par).</p>
+      <p><b>2</b> Os mesmos \(b_n\) de 1(a) e 1(b).</p>
+      <p><b>3</b> \(\frac{a_0}{2}=\frac12\), \(a_n=-\frac{4}{\pi^2n^2}\) (\(n\) ímpar), \(a_n=0\) (\(n\) par):
+        \(\;x=\frac12-\frac{4}{\pi^2}\sum_{n\text{ ímpar}}\frac{\cos(n\pi x)}{n^2}\) em \([0,1]\). Converge mais depressa do que a série de senos: a extensão par é contínua.</p>
     </div>
     <div>
-      <p><b>3(a)</b> \(u=2e^{-\pi^2t}\sen(\pi x)-e^{-9\pi^2t}\sen(3\pi x)\).</p>
-      <p><b>3(b)</b> \(u=\frac34e^{-2\pi^2t}\sen(\pi x)-\frac14e^{-18\pi^2t}\sen(3\pi x)\).</p>
-      <p><b>3(c)</b> \(u=\frac{8}{\pi^3}\sum_{n\text{ ímpar}}\frac{e^{-n^2\pi^2t}}{n^3}\sen(n\pi x)\).</p>
-      <p><b>3(d)</b> \(u=\frac{4}{\pi}\sum_{n\text{ ímpar}}\frac{e^{-3n^2\pi^2t}}{n}\sen(n\pi x)\).</p>
+      <p><b>4(a)</b> \(u=2e^{-\pi^2t}\sen(\pi x)-e^{-9\pi^2t}\sen(3\pi x)\).</p>
+      <p><b>4(b)</b> \(u=\frac34e^{-2\pi^2t}\sen(\pi x)-\frac14e^{-18\pi^2t}\sen(3\pi x)\).</p>
+      <p><b>4(c)</b> \(u=\frac{8}{\pi^3}\sum_{n\text{ ímpar}}\frac{e^{-n^2\pi^2t}}{n^3}\sen(n\pi x)\).</p>
+      <p><b>4(d)</b> \(u=\frac{4}{\pi}\sum_{n\text{ ímpar}}\frac{e^{-3n^2\pi^2t}}{n}\sen(n\pi x)\).</p>
       <p>Em todos, \(u\to0\) e, para \(t\) grande, domina o termo com \(n=1\).</p>
     </div>
   </div>
-  <p class="small"><b>4</b> \(\frac{a_0}{2}=\frac12\), \(a_n=-\frac{4}{\pi^2n^2}\) (\(n\) ímpar), \(a_n=0\) (\(n\) par):
-    \(\;x=\frac12-\frac{4}{\pi^2}\sum_{n\text{ ímpar}}\frac{\cos(n\pi x)}{n^2}\) em \([0,1]\). Converge mais depressa do que a série de senos: a extensão par é contínua.</p>
 </div>
 </section>
 

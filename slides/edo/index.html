@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Matemática Computacional, Iscte Sintra: equações diferenciais ordinárias. As leis da física, problemas de valor inicial, oscilador com atrito e o método geral para equações lineares homogéneas de ordem n, com simulações interativas.">
+<meta name="description" content="Matemática Computacional, Iscte Sintra: equações diferenciais ordinárias. As leis da física, problemas de valor inicial, oscilador com atrito e o método geral para equações lineares homogéneas de ordem n, com simulações interativas, exercícios aleatórios com resolução passo a passo, exercícios para casa e respostas.">
 <style>:root{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}[hidden]{display:none!important}</style>
 <title>Equações diferenciais ordinárias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,6 +118,10 @@ ol.hw{margin:.25em 0 0;padding-left:1.5em;font-size:.9em}
 ol.hw li{margin:.12em 0}
 ol.hw.c2{columns:2;column-gap:1.6em}
 ol.hw.c2 li{break-inside:avoid}
+ol.hw.c3{columns:3;column-gap:1.2em}
+ol.hw.c3 li{break-inside:avoid}
+ol.hw.fr li{margin:.5em 0}
+@media (max-width:700px){ol.hw.c3{columns:2}}
 /* escolha múltipla com várias respostas */
 .opts.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em;margin:.6em 0}
 .opts.chips button{font-size:1em;min-height:2.6em;color:var(--ink);display:flex;align-items:center;justify-content:center}
@@ -205,9 +209,10 @@ svg.fig{width:100%;height:auto;display:block;max-height:52vh}
 .cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2em;align-items:center}
 @media (max-width:880px){.cover{grid-template-columns:minmax(0,1fr)}}
 .cover .date{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:500;color:var(--ink);margin-top:1em}
-.keys{font-size:.78em;color:var(--muted);margin-top:1.6em!important;line-height:2}
+.keys{font-size:.78em;color:var(--muted);margin-top:1.6em!important;line-height:2;display:flex;flex-wrap:wrap;column-gap:1em;row-gap:0}
 .keys kbd{margin-right:.25em}
-.keys span{margin-right:1em;white-space:nowrap}
+.keys span{white-space:nowrap}
+@media (max-width:620px){.keys{display:none}}
 figure{margin:0}
 figcaption{font-size:.9em;color:var(--muted);text-align:center;margin-top:.3em}
 
@@ -408,7 +413,7 @@ window.MathJax={
         <li data-go="sec-4"><span><b>O método geral</b><span class="small muted">Cinco passos, com um exemplo resolvido ao lado.</span></span></li>
         <li data-go="sec-5"><span><b>Porque é que o método funciona</b><span class="small muted">O operador \(D\), a dimensão do espaço das soluções, raízes múltiplas e complexas.</span></span></li>
         <li data-go="sec-6"><span><b>Exercícios</b><span class="small muted">Exercícios aleatórios com resolução, para praticar o método.</span></span></li>
-        <li data-go="sec-7"><span><b>Resumo e exercícios para casa</b></span></li>
+        <li data-go="sec-7"><span><b>Resumo e exercícios para casa</b><span class="small muted">O essencial da aula, exercícios para casa e respostas.</span></span></li>
       </ol>
   </div>
 </div>
@@ -417,7 +422,7 @@ window.MathJax={
 <section class="slide secslide" data-id="sec-1" data-title="1 · Equações diferenciais na física" data-sec="EDs na física">
 <div class="wrap">
   <div class="sec-hero"><div class="sec-num">01</div><div><h2 class="sec-t">Equações diferenciais na física</h2><p class="sec-sub">As leis da física escrevem-se com equações diferenciais. EDO e EDP.</p></div></div>
-  <ol class="sec-map" aria-label="Secções da aula"><li class="cur">EDs na física</li><li class="">O que é uma EDO</li><li class="">Ordem n e o oscilador</li><li class="">O método geral</li><li class="">Porque funciona</li><li class="">Exercícios</li><li class="">Resumo</li></ol>
+  <ol class="sec-map" aria-label="Secções da aula"><li class="cur">EDs na física</li><li>O que é uma EDO</li><li>Ordem n e o oscilador</li><li>O método geral</li><li>Porque funciona</li><li>Exercícios</li><li>Resumo</li></ol>
 </div>
 </section>
 
@@ -453,7 +458,7 @@ window.MathJax={
 <section class="slide secslide" data-id="sec-2" data-title="2 · O que é uma EDO" data-sec="O que é uma EDO">
 <div class="wrap">
   <div class="sec-hero"><div class="sec-num">02</div><div><h2 class="sec-t">O que é uma EDO</h2><p class="sec-sub">A sala com vento, problemas de valor inicial, existência e unicidade.</p></div></div>
-  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="cur">O que é uma EDO</li><li class="">Ordem n e o oscilador</li><li class="">O método geral</li><li class="">Porque funciona</li><li class="">Exercícios</li><li class="">Resumo</li></ol>
+  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="cur">O que é uma EDO</li><li>Ordem n e o oscilador</li><li>O método geral</li><li>Porque funciona</li><li>Exercícios</li><li>Resumo</li></ol>
 </div>
 </section>
 
@@ -543,7 +548,7 @@ window.MathJax={
 <section class="slide secslide" data-id="sec-3" data-title="3 · Ordem n e o oscilador harmónico" data-sec="Ordem n e o oscilador">
 <div class="wrap">
   <div class="sec-hero"><div class="sec-num">03</div><div><h2 class="sec-t">Ordem \(n\) e o oscilador harmónico</h2><p class="sec-sub">Sistemas de 1.ª ordem. A mola sem e com atrito, a partir da 2.ª lei de Newton, e as primeiras soluções exponenciais.</p></div></div>
-  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="done">O que é uma EDO</li><li class="cur">Ordem n e o oscilador</li><li class="">O método geral</li><li class="">Porque funciona</li><li class="">Exercícios</li><li class="">Resumo</li></ol>
+  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="done">O que é uma EDO</li><li class="cur">Ordem n e o oscilador</li><li>O método geral</li><li>Porque funciona</li><li>Exercícios</li><li>Resumo</li></ol>
 </div>
 </section>
 
@@ -672,7 +677,7 @@ window.MathJax={
 <section class="slide secslide" data-id="sec-4" data-title="4 · O método geral" data-sec="O método geral">
 <div class="wrap">
   <div class="sec-hero"><div class="sec-num">04</div><div><h2 class="sec-t">O método geral</h2><p class="sec-sub">Cinco passos para resolver \(x^{(n)}+a_{n-1}x^{(n-1)}+\cdots+a_0x=0\), com um exemplo resolvido ao lado.</p></div></div>
-  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="done">O que é uma EDO</li><li class="done">Ordem n e o oscilador</li><li class="cur">O método geral</li><li class="">Porque funciona</li><li class="">Exercícios</li><li class="">Resumo</li></ol>
+  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="done">O que é uma EDO</li><li class="done">Ordem n e o oscilador</li><li class="cur">O método geral</li><li>Porque funciona</li><li>Exercícios</li><li>Resumo</li></ol>
 </div>
 </section>
 
@@ -796,7 +801,7 @@ window.MathJax={
 <section class="slide secslide" data-id="sec-5" data-title="5 · Porque é que o método funciona" data-sec="Porque funciona">
 <div class="wrap">
   <div class="sec-hero"><div class="sec-num">05</div><div><h2 class="sec-t">Porque é que o método funciona</h2><p class="sec-sub">O operador \(D\), a dimensão do espaço das soluções, raízes múltiplas e raízes complexas.</p></div></div>
-  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="done">O que é uma EDO</li><li class="done">Ordem n e o oscilador</li><li class="done">O método geral</li><li class="cur">Porque funciona</li><li class="">Exercícios</li><li class="">Resumo</li></ol>
+  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="done">O que é uma EDO</li><li class="done">Ordem n e o oscilador</li><li class="done">O método geral</li><li class="cur">Porque funciona</li><li>Exercícios</li><li>Resumo</li></ol>
 </div>
 </section>
 
@@ -883,13 +888,13 @@ window.MathJax={
 <section class="slide secslide" data-id="sec-6" data-title="6 · Exercícios" data-sec="Exercícios">
 <div class="wrap">
   <div class="sec-hero"><div class="sec-num">06</div><div><h2 class="sec-t">Exercícios</h2><p class="sec-sub">Exercícios aleatórios com resolução: PVI, equações de 3.ª ordem, a tabela das raízes às funções e das soluções à equação.</p></div></div>
-  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="done">O que é uma EDO</li><li class="done">Ordem n e o oscilador</li><li class="done">O método geral</li><li class="done">Porque funciona</li><li class="cur">Exercícios</li><li class="">Resumo</li></ol>
+  <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="done">O que é uma EDO</li><li class="done">Ordem n e o oscilador</li><li class="done">O método geral</li><li class="done">Porque funciona</li><li class="cur">Exercícios</li><li>Resumo</li></ol>
 </div>
 </section>
 
 <section class="slide" data-id="exercicio" data-title="Exercício: EDO linear" data-sec="Exercícios" data-w="exr">
 <div class="wrap">
-  <h2>Exercício: EDO linear passo a passo</h2>
+  <h2>Exercício passo a passo: EDO linear</h2>
   <div class="seg" data-out="fam" role="group" aria-label="Tipo de exercício"><button aria-pressed="true">PVI de 2.ª ordem</button><button aria-pressed="false">3.ª ordem (Ruffini)</button></div>
   <div class="cols c46">
     <div class="panel">
@@ -961,7 +966,7 @@ window.MathJax={
 
 <section class="slide secslide" data-id="sec-7" data-title="7 · Resumo e exercícios para casa" data-sec="Resumo">
 <div class="wrap">
-  <div class="sec-hero"><div class="sec-num">07</div><div><h2 class="sec-t">Resumo e exercícios para casa</h2><p class="sec-sub">O essencial da aula e uma lista de exercícios para praticar.</p></div></div>
+  <div class="sec-hero"><div class="sec-num">07</div><div><h2 class="sec-t">Resumo e exercícios para casa</h2><p class="sec-sub">O essencial da aula, exercícios para casa e respostas.</p></div></div>
   <ol class="sec-map" aria-label="Secções da aula"><li class="done">EDs na física</li><li class="done">O que é uma EDO</li><li class="done">Ordem n e o oscilador</li><li class="done">O método geral</li><li class="done">Porque funciona</li><li class="done">Exercícios</li><li class="cur">Resumo</li></ol>
 </div>
 </section>
@@ -1019,12 +1024,34 @@ window.MathJax={
 </div>
 </section>
 
+<section class="slide" data-id="respostas" data-title="Respostas" data-sec="Resumo">
+<div class="wrap">
+  <h2>Respostas</h2>
+  <div class="cols small">
+    <div>
+      <p><b>1</b> (a) Ordem \(1\), não linear, não autónoma. (b) Ordem \(2\), não linear, autónoma. (c) Ordem \(3\), linear, não autónoma. (d) Ordem \(2\), linear, autónoma.</p>
+      <p><b>2</b> \(f(x)=3x^{2/3}\) não é \(C^1\) nem lipschitziana perto de \(x=0\), porque \(f'(x)=2x^{-1/3}\) não é limitada. O teorema de Picard–Lindelöf não se aplica.</p>
+      <p><b>3</b> \(A=\begin{pmatrix}0&amp;1\\-2&amp;-3\end{pmatrix}\) e \(\det(A-\lambda I)=\lambda^2+3\lambda+2\): os valores próprios são \(-1\) e \(-2\).</p>
+      <p><b>4</b> (a) \(c_1e^{2t}+c_2e^{3t}\). (b) \(c_1e^{3t}+c_2e^{-3t}\). (c) \(c_1\cos3t+c_2\sen3t\). (d) \(c_1+c_2e^{2t}\). (e) \(e^{-t}(c_1\cos2t+c_2\sen2t)\). (f) \(e^{2t}(c_1\cos3t+c_2\sen3t)\). (g) \((c_1+c_2t)\,e^{-3t}\). (h) \(e^{-t/2}\big(c_1\cos\frac{\sqrt3}{2}t+c_2\sen\frac{\sqrt3}{2}t\big)\).</p>
+      <p><b>5</b> (a) \(x=e^{-t}\sen t\). (b) \(x=e^{-t}\). (c) \(x=\cos2t+\sen2t\). (d) \(x=t\,e^{3t}\).</p>
+    </div>
+    <div>
+      <p><b>6</b> (a) \(c_1+c_2e^{t}+c_3e^{-t}\). (b) \((c_1+c_2t+c_3t^2)\,e^{t}\). (c) \(c_1e^{-t}+c_2\cos t+c_3\sen t\). (d) \(c_1e^{t}+c_2e^{-t}+c_3e^{2t}\). (e) \(c_1e^{t}+c_2e^{-t}+c_3\cos t+c_4\sen t\). (f) \((c_1+c_2t)\cos t+(c_3+c_4t)\sen t\). (g) \(c_1+c_2t+(c_3+c_4t)\,e^{t}\). (h) \((c_1+c_2t)\cos2t+(c_3+c_4t)\sen2t\).</p>
+      <p><b>7</b> \(x=\sen t\) e \(x=e^{t}\).</p>
+      <p><b>8</b> (a) \(x''+x'-6x=0\). (b) \(x''+2x'+x=0\). (c) \(x''-2x'+5x=0\). (d) \(x^{(4)}+x''=0\). (e) \(x'''-3x''+3x'-x=0\). (f) \(x'''+x''+9x'+9x=0\).</p>
+      <p><b>9</b> (a) \(0\le c\lt4\): as raízes são complexas quando \(c^2-16\lt0\). (b) \(k\gt0\): as raízes são \(-1\pm\sqrt{1-k}\). (c) As da forma \(c_1+c_3e^{-t}\), isto é, as de \(c_1+c_2e^{t}+c_3e^{-t}\) com \(c_2=0\).</p>
+    </div>
+  </div>
+</div>
+</section>
+
+
 </main>
 
 <nav class="bottombar" aria-label="Navegação">
   <div class="bb-in">
     <button class="nbtn round" id="bPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <span class="counter" id="counter">1 / 37</span>
+    <span class="counter" id="counter"></span>
     <button class="nbtn round" id="bNext" aria-label="Seguinte"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
     <span class="sp"></span>
     <button class="nbtn" id="bIdx" aria-label="Índice"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="lb">Índice</span></button>
@@ -1594,8 +1621,8 @@ function exA(){
   const h=1e-3,d1=t=>(xf(t+h)-xf(t-h))/(2*h),d2=t=>(xf(t+h)-2*xf(t)+xf(t-h))/(h*h),res=d2(0.7)+P*d1(0.7)+Q0*xf(0.7);
   if(Math.abs(xf(0)-x0)>1e-9||Math.abs(d1(0)-v0)>1e-4||Math.abs(res)>1e-3*(1+Math.abs(xf(0.7))*20))console.error('exA falhou',P,Q0,x0,v0,res);
   const enun='<p>Resolva o problema de valor inicial</p>\\['+eq+'=0,\\]\\[x(0)='+x0+',\\qquad x\'(0)='+v0+'.\\]';
-  const st=XS('Equação característica','\\['+polyTeX([Q0,P,1],lamT)+'=0\\]')+XS('Raízes','\\['+I.tex+'\\]')+XS('Solução geral','\\[x(t)='+gen2(I,1,2)+'\\]')
-    +XS('Condições iniciais','\\['+ic+'\\]\\[\\Longrightarrow\\quad c_1='+qT(c1)+',\\qquad c_2='+qT(c2)+'\\]')+XS('Solução do PVI','\\[x(t)='+sol+'\\]',true);
+  const st=XS('1. Equação característica','\\['+polyTeX([Q0,P,1],lamT)+'=0\\]')+XS('2. Raízes','\\['+I.tex+'\\]')+XS('3. Solução geral','\\[x(t)='+gen2(I,1,2)+'\\]')
+    +XS('4. Condições iniciais','\\['+ic+'\\]\\[\\Longrightarrow\\quad c_1='+qT(c1)+',\\qquad c_2='+qT(c2)+'\\]')+XS('5. Solução do PVI','\\[x(t)='+sol+'\\]',true);
   return{enun:enun,steps:st,check:{xf:xf,P:P,Q0:Q0,x0:x0,v0:v0}}}
 function exB(){let r,P,Q0,s1,s2,cplx=Math.random()<0.6;
   r=pick([-3,-2,-1,1,2,3]);
@@ -1613,11 +1640,11 @@ function exB(){let r,P,Q0,s1,s2,cplx=Math.random()<0.6;
   const mx=Math.max(...allRe),beh=mx<0?'Todas as raízes têm parte real negativa: todas as soluções tendem para \\(0\\) quando \\(t\\to+\\infty\\).':mx>0?'Há uma raiz com parte real positiva: há soluções que não são limitadas quando \\(t\\to+\\infty\\).':'Há uma raiz com parte real nula e as outras têm parte real negativa: as soluções ficam limitadas.';
   const eq=polyTeX(cf,derT);
   const enun='<p>Determine a solução geral de</p>\\['+eq+'=0.\\]<p class="small muted">Sugestão: procure uma raiz inteira entre os divisores do termo independente.</p>';
-  const st=XS('Equação característica','\\[p(\\lambda)='+polyTeX(cf,lamT)+'=0\\]')
-    +XS('Procurar uma raiz inteira','Os candidatos são os divisores de \\('+A0+'\\):\\[\\textstyle '+tests.join(',\\quad ')+'.\\]')
-    +XS('Regra de Ruffini','\\['+tab+'\\]\\[p(\\lambda)=('+linT(d,'\\lambda')+')\\left('+polyTeX([b2,b1,1],lamT)+'\\right)\\]')
-    +XS('Raízes do fator de grau 2','\\['+I.tex+'\\]')
-    +XS('Solução geral','\\[x(t)='+gs+'\\]<span class="small">'+beh+'</span>',true);
+  const st=XS('1. Equação característica','\\[p(\\lambda)='+polyTeX(cf,lamT)+'=0\\]')
+    +XS('2. Procurar uma raiz inteira','Os candidatos são os divisores de \\('+A0+'\\):\\[\\textstyle '+tests.join(',\\quad ')+'.\\]')
+    +XS('3. Regra de Ruffini','\\['+tab+'\\]\\[p(\\lambda)=('+linT(d,'\\lambda')+')\\left('+polyTeX([b2,b1,1],lamT)+'\\right)\\]')
+    +XS('4. Raízes do fator de grau 2','\\['+I.tex+'\\]')
+    +XS('5. Solução geral','\\[x(t)='+gs+'\\]<span class="small">'+beh+'</span>',true);
   return{enun:enun,steps:st,check:{cf:cf}}}
 W.exr={init(s){const seg=$('[data-out=fam]',s),bs=$$('button',seg),en=$('[data-out=enun]',s),box=$('[data-out=steps]',s);let fam=0;
   const sp=stepper(box,$('[data-act=next]',s),$('[data-act=all]',s));
