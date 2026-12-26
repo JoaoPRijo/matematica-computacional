@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Matemática Computacional, Iscte Sintra: funções complexas, exponencial, funções trigonométricas e hiperbólicas, logaritmo e potências, conjuntos abertos, limites e continuidade. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
+<title>2. Funções complexas · Matemática Computacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-tema="2">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 2 · Licenciatura em MATD</p>
+      <h1>Funções complexas</h1>
+      <p class="lead">Funções que recebem um número complexo e devolvem outro. Vamos prolongar a exponencial, o seno, o cosseno e o logaritmo a \(\C\) e estudar limites e continuidade.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="Uma quadrícula do plano transformada por uma função complexa"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:3em">Uma função complexa transforma pontos do plano noutros pontos do plano. Aqui, \(f(z)=z^2\) aplicada a uma quadrícula.</span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:62em">
+    <ol class="plan duas">
+      <li data-go="sec-funcoes"><span><b>Funções complexas</b><span class="small muted">Parte real, parte imaginária e representação com dois planos.</span></span></li>
+      <li data-go="sec-exponencial"><span><b>Exponencial</b><span class="small muted">Definição, propriedades, período e equações.</span></span></li>
+      <li data-go="sec-trigonometricas"><span><b>Funções trigonométricas e hiperbólicas</b><span class="small muted">Seno, cosseno, seno e cosseno hiperbólicos.</span></span></li>
+      <li data-go="sec-logaritmo"><span><b>Logaritmo e potências</b><span class="small muted">Valor principal do logaritmo e potências de expoente complexo.</span></span></li>
+      <li data-go="sec-topologia"><span><b>Conjuntos abertos, fechados e conexos</b><span class="small muted">Bolas, abertos, fechados, fecho e componentes conexas.</span></span></li>
+      <li data-go="sec-limites"><span><b>Limites e continuidade</b><span class="small muted">Limites no plano, caminhos e coordenadas polares.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Perguntas rápidas, flashcards, resumo e exercícios.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Funções a cores e duas demonstrações.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> convém dominar o <a href="../numeros-complexos/index.html#calcular-argumento">argumento principal</a>, a <a href="../numeros-complexos/index.html#forma-polar">forma polar</a> e o significado de <a href="../numeros-complexos/index.html#distancia">\(|z-w|\) como distância</a> (Tema 1).</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.1: FUNÇÕES COMPLEXAS -->
+<section class="slide secao" data-id="sec-funcoes" data-title="Funções complexas" data-sec="Funções complexas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.1</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 1 de 8</p>
+      <h1>Funções complexas</h1>
+      <p class="lead">Uma função complexa tem duas componentes reais. Para a ver, usam-se dois planos: o dos objetos e o das imagens.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="partes-uv" data-title="Parte real e parte imaginária de uma função" data-sec="Funções complexas">
+<div class="wrap">
+  <h2>Parte real e parte imaginária de uma função</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Seja \(\Omega\subset\C\). Uma função \(f:\Omega\to\C\) escreve-se na forma
+\[f(x+iy)=\az{u(x,y)}+i\,\rx{v(x,y)},\] com \(u\) e \(v\) reais. A função \(\az u\) é a <b>parte real</b> de \(f\) e \(\rx v\) é a <b>parte imaginária</b> de \(f\).</div>
+<div class="box nota step"><span class="k">Observação</span>Uma função complexa é o mesmo que uma função de \(\R^2\) em \(\R^2\), que a cada \((x,y)\) faz corresponder \((u,v)\).</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine as partes real e imaginária de \(f(z)=z^2\).</div>
+<div class="box ex step"><span class="k">Passo 1: substituir \(z=x+iy\)</span>\[f(x+iy)=(x+iy)^2=x^2+2ixy+i^2y^2\]</div>
+<div class="box ex step"><span class="k">Passo 2: separar</span>\[f(x+iy)=\az{(x^2-y^2)}+i\,\rx{2xy}\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[\az{u(x,y)=x^2-y^2},\qquad\rx{v(x,y)=2xy}\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-inverso" data-title="Exemplo: partes real e imaginária de 1/z" data-sec="Funções complexas">
+<div class="wrap">
+  <h2>Exemplo: partes real e imaginária de \(\frac1z\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine \(u\) e \(v\) para \(f(z)=\dfrac1z\), com \(z\neq0\).</div>
+<div class="box ex step"><span class="k">Passo 1: substituir</span>\[f(x+iy)=\frac1{x+iy}\]</div>
+<div class="box ex step"><span class="k">Passo 2: multiplicar pelo conjugado do denominador</span>\[\frac1{x+iy}=\frac{x-iy}{(x+iy)(x-iy)}=\frac{x-iy}{x^2+y^2}\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: separar</span>\[f(x+iy)=\az{\frac x{x^2+y^2}}+i\,\rx{\left(-\frac y{x^2+y^2}\right)}\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[\az{u=\frac x{x^2+y^2}},\qquad\rx{v=-\frac y{x^2+y^2}}\]</div>
+<div class="box erro step"><span class="k">Atenção</span>A função \(v\) não inclui o \(i\): é uma função real.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-uv" data-title="Exercício aleatório: partes real e imaginária" data-sec="Funções complexas" data-w="exuv">
+<div class="wrap">
+  <h2>Exercício aleatório: partes real e imaginária</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Substitua \(z=x+iy\) e \(\conj z=x-iy\), desenvolva e junte as parcelas com \(i\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="visualizar" data-title="Interpretação geométrica: a função z²" data-sec="Funções complexas" data-w="quad">
+<div class="wrap">
+  <h2>Interpretação geométrica: a função \(z^2\)</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">Dois planos</span>O gráfico de \(f:\C\to\C\) precisaria de 4 dimensões. Em vez dele, vemos para onde vão os pontos: \(z\) num plano e \(w=f(z)\) noutro.</div>
+<div class="box ex step"><span class="k">Na forma polar</span>Se \(z=\tq r\,e^{i\lr\theta}\), então \[z^2=\tq{r^2}\,e^{i\lr{2\theta}}:\] o módulo fica ao quadrado e o argumento <b>duplica</b>.</div>
+<div class="cursores"><label><span>ângulo do setor</span><input type="range" data-in="a" min="15" max="180" step="15" value="90"><b data-out="va"></b></label><label><span>raio \(r\)</span><input type="range" data-in="r" min="0.4" max="1.4" step="0.1" value="1"><b data-out="vr"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span>Com \(90^\circ\), um quarto de disco passa a meio disco. Com \(180^\circ\), a imagem já dá a volta completa.</div>
+</div><div><div class="dois"><figure><figcaption>plano de \(z\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Setor circular no plano de z"></svg></figure><figure><figcaption>plano de \(w=z^2\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Imagem do setor pela função z ao quadrado"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.2: EXPONENCIAL -->
+<section class="slide secao" data-id="sec-exponencial" data-title="Exponencial" data-sec="Exponencial">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.2</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 2 de 8</p>
+      <h1>Exponencial</h1>
+      <p class="lead">A exponencial complexa junta a exponencial real, o seno e o cosseno. Tem uma propriedade nova: é periódica.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exponencial" data-title="Definição da exponencial" data-sec="Exponencial">
+<div class="wrap">
+  <h2>Definição da exponencial</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Exponencial</span>Para \(z=\az x+i\rx y\), com \(x,y\in\R\),
+\[e^z=e^{\az x}\left(\cos\rx y+i\sen\rx y\right).\]</div>
+<div class="box prop step"><span class="k">Casos particulares</span><ul><li>Se \(y=0\), obtém-se a exponencial real \(e^x\).</li><li>Se \(x=0\), obtém-se a <b>fórmula de Euler</b>: \(e^{iy}=\cos y+i\sen y\), que já usámos na forma polar.</li></ul></div>
+<div class="box ex step"><span class="k">Valores importantes</span>\[e^{i\pi/2}=i,\qquad e^{i\pi}=-1,\qquad e^{2\pi i}=1\]</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Escreva na forma \(a+ib\) os números \(e^{1+i\frac\pi2}\) e \(e^{\ln2+i\frac\pi3}\).</div>
+<div class="box ex step"><span class="k">Resolução: primeiro número</span>\[e^{\az1+i\rx{\frac\pi2}}=e^{\az1}\left(\cos\rx{\tfrac\pi2}+i\sen\rx{\tfrac\pi2}\right)=e(0+i)=e\,i\]</div>
+<div class="box ex step"><span class="k">Resolução: segundo número</span>\[e^{\az{\ln2}+i\rx{\frac\pi3}}=\underbrace{e^{\az{\ln2}}}_{2}\left(\cos\rx{\tfrac\pi3}+i\sen\rx{\tfrac\pi3}\right)\] \[=2\left(\tfrac12+\tfrac{\sqrt3}2i\right)=1+\sqrt3\,i\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="propriedades-exponencial" data-title="Propriedades da exponencial" data-sec="Exponencial">
+<div class="wrap">
+  <h2>Propriedades da exponencial</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Módulo e argumento</span>Se \(z=x+iy\), a forma polar de \(e^z\) é \(\tq{e^x}\,e^{i\lr y}\). Logo
+\[|e^z|=\tq{e^{\Re z}}\qquad\text{e}\qquad\lr{\Im z}\ \text{é um argumento de}\ e^z.\]</div>
+<div class="box prop step"><span class="k">A exponencial nunca se anula</span>\(|e^z|=e^{\Re z}\gt 0\), logo \(e^z\neq0\) para todo o \(z\in\C\).</div>
+<div class="box prop step"><span class="k">Regras das potências</span>Para \(z,w\in\C\) e \(k\in\Z\):
+\[e^{z+w}=e^ze^w,\qquad e^{-z}=\frac1{e^z},\qquad(e^z)^k=e^{kz}.\]</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">Período \(2\pi i\)</span>Para todo o \(z\in\C\) e \(k\in\Z\), \[e^{z+2k\pi i}=e^z.\]</div>
+<div class="box nota step"><span class="k">Justificação</span>\(e^{z+2k\pi i}=e^z\,e^{2k\pi i}=e^z\left(\cos(2k\pi)+i\sen(2k\pi)\right)=e^z\).</div>
+<div class="box erro step"><span class="k">Atenção</span>Em \(\R\), \(e^a=e^b\) obriga a \(a=b\). Em \(\C\) isso é <b>falso</b>: por exemplo, \(e^{2\pi i}=e^0=1\). A exponencial complexa não é injetiva.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="equacao-exponencial" data-title="Exemplo: resolver eᶻ = −2" data-sec="Exponencial">
+<div class="wrap">
+  <h2>Exemplo: resolver \(e^z=-2\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine todas as soluções de \(e^z=-2\) em \(\C\).</div>
+<div class="box ex step"><span class="k">Passo 1: forma polar dos dois lados</span>Com \(z=x+iy\):
+\[\tq{e^x}\,e^{i\lr y}=\tq2\,e^{i\lr\pi}\]</div>
+<div class="box ex step"><span class="k">Passo 2: igualar os módulos</span>\[\tq{e^x=2}\iff x=\ln2\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: igualar os argumentos</span>Podem diferir de um múltiplo de \(2\pi\):
+\[\lr{y=\pi+2k\pi},\quad k\in\Z\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[z=\ln2+i(\pi+2k\pi),\qquad k\in\Z.\] Há infinitas soluções, todas na reta vertical \(\Re z=\ln2\) e separadas por \(2\pi i\).</div>
+<div class="box nota step"><span class="k">Observação</span>Em \(\R\), a equação \(e^x=-2\) não tem solução.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-exponencial" data-title="Exercício aleatório: exponencial" data-sec="Exponencial" data-w="exexp">
+<div class="wrap">
+  <h2>Exercício aleatório: exponencial</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Para resolver \(e^z=w\), escreva \(w\) na forma polar e compare módulos e argumentos.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="imagem-exponencial" data-title="Interpretação geométrica: a exponencial" data-sec="Exponencial" data-w="expmap">
+<div class="wrap">
+  <h2>Interpretação geométrica: a exponencial</h2>
+<div class="cols c46 mid"><div>
+<div class="box prop"><span class="k">Imagens de retas</span>Como \(e^z\) tem módulo \(\tq{e^x}\) e argumento \(\lr y\):<ul><li>a reta vertical \(x=a\) é transformada na circunferência de raio \(e^a\);</li><li>a reta horizontal \(y=b\) é transformada na semirreta de argumento \(b\), sem a origem.</li></ul></div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span><span data-out="nome"></span></span><input type="range" data-in="p" min="-1.5" max="1.5" step="0.1" value="0.5"><b data-out="vp"></b></label></div>
+<div class="ctrl"><button class="btn primary" data-act="play">▶ Percorrer a reta</button></div>
+<div class="box nota"><span class="k">Como explorar</span>Na reta vertical, cada vez que \(z\) sobe \(2\pi\), a imagem dá uma volta completa e volta ao mesmo ponto.</div>
+</div><div><div class="dois"><figure><figcaption>plano de \(z\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Reta no plano de z"></svg></figure><figure><figcaption>plano de \(w=e^z\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Imagem da reta pela exponencial"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.3: FUNÇÕES TRIGONOMÉTRICAS E HIPERBÓLICAS -->
+<section class="slide secao" data-id="sec-trigonometricas" data-title="Funções trigonométricas e hiperbólicas" data-sec="Funções trigonométricas e hiperbólicas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.3</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 3 de 8</p>
+      <h1>Funções trigonométricas e hiperbólicas</h1>
+      <p class="lead">O seno e o cosseno escrevem-se com exponenciais. Em \(\C\) deixam de ser limitados.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="seno-cosseno" data-title="Seno e cosseno em ℂ" data-sec="Funções trigonométricas e hiperbólicas">
+<div class="wrap">
+  <h2>Seno e cosseno em \(\C\)</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Ideia</span>Para \(x\) real, a fórmula de Euler dá
+\[e^{ix}=\cos x+i\sen x,\qquad e^{-ix}=\cos x-i\sen x.\] Somando, obtém-se \(2\cos x\). Subtraindo, obtém-se \(2i\sen x\).</div>
+<div class="box def step"><span class="k">Cosseno e seno de \(z\in\C\)</span>\[\cos z=\frac{e^{iz}+e^{-iz}}2,\qquad\sen z=\frac{e^{iz}-e^{-iz}}{2i}\]</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">O que se mantém</span><ul><li>Para \(z\) real, são as funções que já conhecemos.</li><li>Têm período \(2\pi\): \(\cos(z+2k\pi)=\cos z\) e \(\sen(z+2k\pi)=\sen z\).</li><li>São válidas as identidades habituais, por exemplo \(\sen^2z+\cos^2z=1\) e as fórmulas da soma.</li></ul></div>
+<div class="box ex step"><span class="k">Exemplo</span>\[\cos i=\frac{e^{i\cdot i}+e^{-i\cdot i}}2=\frac{e^{-1}+e}2\approx1{,}54\]</div>
+<div class="box erro step"><span class="k">Atenção</span>Em \(\C\), o cosseno pode ser maior do que \(1\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="hiperbolicas" data-title="Seno e cosseno hiperbólicos" data-sec="Funções trigonométricas e hiperbólicas">
+<div class="wrap">
+  <h2>Seno e cosseno hiperbólicos</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Definição</span>Para \(z\in\C\),
+\[\cosh z=\frac{e^z+e^{-z}}2,\qquad\senh z=\frac{e^z-e^{-z}}2.\]</div>
+<div class="box prop step"><span class="k">Relação com o seno e o cosseno</span>Para todo o \(z\in\C\),
+\[\cos(iz)=\cosh z,\qquad\sen(iz)=i\senh z.\]</div>
+<div class="box nota step"><span class="k">Justificação da primeira</span>Como \(i\cdot iz=-z\), \[\cos(iz)=\frac{e^{i\cdot iz}+e^{-i\cdot iz}}2=\frac{e^{-z}+e^z}2=\cosh z.\]</div>
+<div class="box prop step"><span class="k">Identidade</span>\(\cosh^2z-\senh^2z=1\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="hiper" role="img" aria-label="Gráficos do cosseno hiperbólico e do seno hiperbólico reais"></svg>
+<p class="small muted" style="text-align:center">Para \(x\) real, \(\cosh x\ge1\) e \(\senh x\) é ímpar.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="partes-seno-cosseno" data-title="Partes real e imaginária do seno e do cosseno" data-sec="Funções trigonométricas e hiperbólicas">
+<div class="wrap">
+  <h2>Partes real e imaginária do seno e do cosseno</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine as partes real e imaginária de \(\cos z\), com \(z=x+iy\).</div>
+<div class="box ex step"><span class="k">Passo 1: cosseno da soma</span>\[\cos(x+iy)=\cos x\cos(iy)-\sen x\sen(iy)\]</div>
+<div class="box ex step"><span class="k">Passo 2: usar as funções hiperbólicas</span>\(\cos(iy)=\cosh y\) e \(\sen(iy)=i\senh y\), logo
+\[\cos(x+iy)=\az{\cos x\cosh y}-i\,\rx{\sen x\senh y}\]</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Fórmulas</span>\[\cos(x+iy)=\cos x\cosh y-i\sen x\senh y\] \[\sen(x+iy)=\sen x\cosh y+i\cos x\senh y\]</div>
+<div class="box ex step"><span class="k">Exemplo</span>\[\sen\!\left(\tfrac\pi2+i\right)=\sen\tfrac\pi2\cosh1+i\cos\tfrac\pi2\senh1=\cosh1\]</div>
+<div class="box erro step"><span class="k">Atenção</span>Quando \(y\to\pm\infty\), \(\cosh y\to+\infty\): em \(\C\), o seno e o cosseno <b>não são limitados</b>.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="imagem-cosseno" data-title="Interpretação geométrica: o cosseno" data-sec="Funções trigonométricas e hiperbólicas" data-w="cosel">
+<div class="wrap">
+  <h2>Interpretação geométrica: o cosseno</h2>
+<div class="cols c46 mid"><div>
+<div class="box prop"><span class="k">Imagem de uma reta horizontal</span>Se \(y\) está fixo e \(x\) varia, os pontos \[\cos(x+iy)=\az{\cosh y\cos x}-i\,\rx{\senh y\sen x}\] percorrem uma elipse com semieixos \(\az{\cosh y}\) e \(\rx{|\senh y|}\).</div>
+<div class="cursores"><label><span>\(y\)</span><input type="range" data-in="y" min="-1.6" max="1.6" step="0.1" value="0.8"><b data-out="vy"></b></label><label><span>\(x\)</span><input type="range" data-in="x" min="0" max="6.3" step="0.05" value="0.6"><b data-out="vx"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span>Com \(y=0\), a elipse reduz-se ao segmento \([-1,1]\): é o cosseno real. Quanto mais longe do eixo real, maior é a elipse.</div>
+</div><div><div class="dois"><figure><figcaption>plano de \(z\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Reta horizontal no plano de z"></svg></figure><figure><figcaption>plano de \(w=\cos z\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Elipse, imagem da reta pelo cosseno"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="equacao-cosseno" data-title="Exemplo: resolver cos z = 2" data-sec="Funções trigonométricas e hiperbólicas">
+<div class="wrap">
+  <h2>Exemplo: resolver \(\cos z=2\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine todas as soluções de \(\cos z=2\) em \(\C\).</div>
+<div class="box ex step"><span class="k">Passo 1: substituir \(w=e^{iz}\)</span>\[\frac{w+\frac1w}2=2\iff w^2-4w+1=0\]</div>
+<div class="box ex step"><span class="k">Passo 2: resolver em \(w\)</span>\[w=\frac{4\pm\sqrt{16-4}}2=2\pm\sqrt3\]</div>
+<div class="box ex step"><span class="k">Passo 3: voltar a \(z=x+iy\)</span>\(e^{iz}=e^{-y}\,e^{ix}\) tem módulo \(\tq{e^{-y}}\) e argumento \(\lr x\). Como \(2\pm\sqrt3\gt 0\), o argumento é \(0\):
+\[\tq{e^{-y}=2\pm\sqrt3},\qquad\lr{x=2k\pi}.\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 4: calcular \(y\)</span>\(y=-\ln(2\pm\sqrt3)\). Como \((2+\sqrt3)(2-\sqrt3)=1\), os dois valores são simétricos:
+\[y=\pm\ln(2+\sqrt3).\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[z=2k\pi\pm i\ln(2+\sqrt3),\qquad k\in\Z.\]</div>
+<div class="box nota step"><span class="k">Passos do método</span><ol><li>Substituir \(w=e^{iz}\) e obter uma equação do 2.º grau.</li><li>Resolver em \(w\).</li><li>Resolver \(e^{iz}=w\) comparando módulos e argumentos.</li></ol></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-trigonometricas" data-title="Exercício aleatório: equações com seno e cosseno" data-sec="Funções trigonométricas e hiperbólicas" data-w="extrig">
+<div class="wrap">
+  <h2>Exercício aleatório: equações com seno e cosseno</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Com \(w=e^{iz}\), tem-se \(\cos z=\frac12\left(w+\frac1w\right)\) e \(\sen z=\frac1{2i}\left(w-\frac1w\right)\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.4: LOGARITMO E POTÊNCIAS -->
+<section class="slide secao" data-id="sec-logaritmo" data-title="Logaritmo e potências" data-sec="Logaritmo e potências">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.4</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 4 de 8</p>
+      <h1>Logaritmo e potências</h1>
+      <p class="lead">Como a exponencial é periódica, há infinitos números \(w\) com \(e^w=z\). É preciso escolher um deles.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="logaritmo" data-title="Logaritmo" data-sec="Logaritmo e potências">
+<div class="wrap">
+  <h2>Logaritmo</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Objetivo</span>Dado \(z\neq0\), encontrar \(w=s+it\) tal que \(e^w=z\).</div>
+<div class="box ex step"><span class="k">Resolução</span>Comparam-se as formas polares, \(\tq{e^s}\,e^{i\lr t}=\tq{|z|}\,e^{i\lr{\Arg z}}\):
+\[\tq{s=\ln|z|},\qquad\lr{t=\Arg z+2k\pi},\quad k\in\Z.\] Há infinitas soluções.</div>
+<div class="box nota step"><span class="k">Notação</span>Escrevemos \(\ln\) para o logaritmo real de números positivos. Outros autores usam \(\log\) para os dois.</div>
+</div>
+<div>
+<div class="box def step"><span class="k">Logaritmo principal</span>Para \(z\neq0\),
+\[\Log z=\tq{\ln|z|}+i\,\lr{\Arg z},\qquad\lr{\Arg z}\in\,]-\pi,\pi].\]</div>
+<div class="box ex step"><span class="k">Exemplos</span>\[\Log i=\ln1+i\frac\pi2=\frac\pi2i\] \[\Log(-3)=\ln3+i\pi\] \[\Log(-1-i)=\ln\sqrt2-\frac{3\pi}4i=\frac12\ln2-\frac{3\pi}4i\]</div>
+<div class="box prop step"><span class="k">Observação</span>Se \(x\gt 0\), \(\Log x=\ln x\). Em \(\C\), os números negativos também têm logaritmo.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-logaritmo" data-title="Exercício aleatório: logaritmo" data-sec="Logaritmo e potências" data-w="exlog">
+<div class="wrap">
+  <h2>Exercício aleatório: logaritmo</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">\(\ln\sqrt n=\frac12\ln n\) costuma simplificar o resultado.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="salto-logaritmo" data-title="O salto do logaritmo no semieixo real negativo" data-sec="Logaritmo e potências" data-w="logcirc">
+<div class="wrap">
+  <h2>O salto do logaritmo no semieixo real negativo</h2>
+<div class="cols c46 mid"><div>
+<div class="box prop"><span class="k">O que acontece perto de um número negativo</span>Se \(z\) se aproxima de \(-x\) (com \(x\gt 0\)):<ul><li>por cima, \(\Arg z\to\pi\) e \(\Log z\to\ln x+i\pi\);</li><li>por baixo, \(\Arg z\to-\pi\) e \(\Log z\to\ln x-i\pi\).</li></ul>O logaritmo salta \(2\pi i\) quando se atravessa o semieixo real negativo.</div>
+<div class="cursores"><label><span>ângulo</span><input type="range" data-in="t" min="0" max="720" step="5" value="150"><b data-out="vt"></b></label><label><span>módulo \(|z|\)</span><input type="range" data-in="r" min="0.4" max="3.6" step="0.1" value="2"><b data-out="vr"></b></label></div>
+<div class="ctrl"><button class="btn primary" data-act="play">▶ Dar uma volta</button></div>
+<div class="box nota"><span class="k">Como explorar</span>À esquerda, \(z\) roda sem saltos. À direita, \(\Log z\) sobe na vertical e, ao passar \(180^\circ\), salta de \(\pi\) para \(-\pi\).</div>
+</div><div><div class="dois"><figure><figcaption>plano de \(z\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Ponto z a rodar à volta da origem"></svg></figure><figure><figcaption>plano de \(\Log z\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Valor do logaritmo principal"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="cuidados-logaritmo" data-title="Cuidados com o logaritmo" data-sec="Logaritmo e potências">
+<div class="wrap">
+  <h2>Cuidados com o logaritmo</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">O que é sempre verdade</span>\[e^{\Log z}=z\qquad\text{para todo o }z\neq0.\]</div>
+<div class="box erro step"><span class="k">Pode ser falso: \(\Log(e^z)=z\)</span>Com \(z=3\pi i\):
+\[\Log(e^{3\pi i})=\Log(-1)=\pi i\neq3\pi i.\] A igualdade só é válida quando \(\Im z\in\,]-\pi,\pi]\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Pode ser falso: \(\Log(zw)=\Log z+\Log w\)</span>Com \(z=w=-1\):
+\[\Log\big((-1)(-1)\big)=\Log1=0,\] \[\Log(-1)+\Log(-1)=\pi i+\pi i=2\pi i.\]</div>
+<div class="box nota step"><span class="k">Justificação</span>Ao somar dois argumentos principais, o resultado pode sair do intervalo \(]-\pi,\pi]\). Nesse caso é preciso somar ou subtrair \(2\pi\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="potencias-complexas" data-title="Potências de expoente complexo" data-sec="Logaritmo e potências">
+<div class="wrap">
+  <h2>Potências de expoente complexo</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Potência</span>Para \(z\neq0\) e \(w\in\C\),
+\[z^w=e^{w\Log z}.\]</div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule \(2^i\) e \(i^i\).</div>
+<div class="box ex step"><span class="k">Resolução: \(2^i\)</span>\[2^i=e^{i\Log2}=e^{i\ln2}=\cos(\ln2)+i\sen(\ln2)\]</div>
+<div class="box ex step"><span class="k">Resolução: \(i^i\)</span>\[i^i=e^{i\Log i}=e^{i\cdot\frac\pi2i}=e^{-\pi/2}\approx0{,}21,\] que é um número real.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo: raiz quadrada</span>\[(-1)^{1/2}=e^{\frac12\Log(-1)}=e^{\frac12\pi i}=i\] Das duas raízes quadradas, a potência escolhe uma.</div>
+<div class="box erro step"><span class="k">Atenção: \((z^{w_1})^{w_2}\) pode ser diferente de \(z^{w_1w_2}\)</span>\[(-1)^{2i}=e^{2i\cdot\pi i}=e^{-2\pi},\] \[\left((-1)^2\right)^i=1^i=e^{i\cdot0}=1.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-potencias-complexas" data-title="Exercício aleatório: potências de expoente complexo" data-sec="Logaritmo e potências" data-w="exzw">
+<div class="wrap">
+  <h2>Exercício aleatório: potências de expoente complexo</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Comece sempre por calcular o logaritmo principal da base.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.5: CONJUNTOS ABERTOS, FECHADOS E CONEXOS -->
+<section class="slide secao" data-id="sec-topologia" data-title="Conjuntos abertos, fechados e conexos" data-sec="Conjuntos abertos, fechados e conexos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.5</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 5 de 8</p>
+      <h1>Conjuntos abertos, fechados e conexos</h1>
+      <p class="lead">Para falar de limites e de derivadas é preciso saber o que há à volta de cada ponto. É a isso que servem os conjuntos abertos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="abertos" data-title="Bolas e conjuntos abertos" data-sec="Conjuntos abertos, fechados e conexos" data-w="bola">
+<div class="wrap">
+  <h2>Bolas e conjuntos abertos</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Bola aberta</span>A <b>bola aberta</b> (ou disco aberto) de centro \(a\) e raio \(r\gt 0\) é
+\[B_r(a)=\{z\in\C:\ |z-a|\lt r\}.\]</div>
+<div class="box def step"><span class="k">Conjunto aberto</span>\(\Omega\subset\C\) é <b>aberto</b> se à volta de cada ponto \(z\in\Omega\) existe uma bola contida em \(\Omega\). Por outras palavras, \(\Omega\) não contém nenhum ponto da sua fronteira.</div>
+<div class="box def step"><span class="k">Conjunto fechado</span>\(\Omega\) é <b>fechado</b> se o complementar \(\C\setminus\Omega\) é aberto. Por outras palavras, \(\Omega\) contém toda a sua fronteira.</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="Ponto dentro de um disco aberto e a maior bola à volta dele"></svg>
+<div class="leituras" data-out="ro" style="justify-content:center"></div>
+<p class="tiny muted" style="text-align:center">Arraste \(z\): por mais perto que esteja da fronteira, ainda cabe uma bola à sua volta.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplos-abertos" data-title="Exemplos de conjuntos abertos e fechados" data-sec="Conjuntos abertos, fechados e conexos">
+<div class="wrap">
+  <h2>Exemplos de conjuntos abertos e fechados</h2>
+<div class="cols">
+<div>
+<table class="vals">
+<tr><th>Conjunto</th><th>Aberto</th><th>Fechado</th></tr>
+<tr><td>\(|z|\lt 1\)</td><td class="good">sim</td><td class="bad">não</td></tr>
+<tr class="step"><td>\(|z|\le1\)</td><td class="bad">não</td><td class="good">sim</td></tr>
+<tr class="step"><td>\(\Re z\gt 0\)</td><td class="good">sim</td><td class="bad">não</td></tr>
+<tr class="step"><td>\(0\lt |z-i|\le2\)</td><td class="bad">não</td><td class="bad">não</td></tr>
+<tr class="step"><td>\(\C\setminus\R_0^-\)</td><td class="good">sim</td><td class="bad">não</td></tr>
+<tr class="step"><td>\(\C\)</td><td class="good">sim</td><td class="good">sim</td></tr>
+</table>
+</div>
+<div>
+<div class="box nota step"><span class="k">Justificação do 4.º exemplo</span>Os pontos com \(|z-i|=2\) pertencem ao conjunto, mas estão na fronteira: não é aberto. O ponto \(i\) está na fronteira e não pertence ao conjunto: não é fechado.</div>
+<div class="box def step"><span class="k">Fecho</span>O <b>fecho</b> de \(A\) obtém-se juntando a \(A\) os pontos da fronteira. É o menor conjunto fechado que contém \(A\).</div>
+<div class="box ex step"><span class="k">Exemplo</span>O fecho de \(\{|z|\lt 1\}\) é \(\{|z|\le1\}\).</div>
+<div class="box erro step"><span class="k">Atenção</span>«Não aberto» não quer dizer «fechado»: um conjunto pode não ser nenhuma das duas coisas.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="conexos" data-title="Conjuntos conexos" data-sec="Conjuntos abertos, fechados e conexos">
+<div class="wrap">
+  <h2>Conjuntos conexos</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Conjunto aberto conexo</span>Um conjunto aberto é <b>conexo</b> se quaisquer dois dos seus pontos se podem unir por uma linha contida no conjunto. Tem uma só parte.</div>
+<div class="box def step"><span class="k">Componentes conexas</span>As <b>componentes conexas</b> de um conjunto são as partes separadas que o formam.</div>
+<div class="box ex step"><span class="k">Exemplo</span>A coroa circular \(1\lt |z|\lt 2\) é conexa, apesar de ter um «buraco».</div>
+<div class="box ex step"><span class="k">Exemplo</span>\(B_1(0)\cup B_1(3)\) não é conexo. Tem duas componentes conexas, \(B_1(0)\) e \(B_1(3)\).</div>
+</div>
+<div>
+<div class="dois"><figure><figcaption>conexo</figcaption><svg class="pl" viewBox="0 0 400 400" data-fig="coroa" role="img" aria-label="Coroa circular com uma linha que une dois pontos"></svg></figure><figure><figcaption>duas componentes conexas</figcaption><svg class="pl" viewBox="0 0 400 400" data-fig="duas" role="img" aria-label="Dois discos separados"></svg></figure></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-topologia" data-title="Exercício aleatório: classificar conjuntos" data-sec="Conjuntos abertos, fechados e conexos" data-w="banco" data-set="topo">
+<div class="wrap">
+  <h2>Exercício aleatório: classificar conjuntos</h2>
+<div class="cols c64">
+<div>
+<div class="panel">
+      <div class="qf" data-out="q" style="min-height:4.5em"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+</div>
+<div>
+<div class="box nota"><span class="k">Critérios</span><ul><li><b>Aberto:</b> não contém pontos da fronteira.</li><li><b>Fechado:</b> contém toda a fronteira.</li><li><b>Conexo:</b> tem uma só parte.</li></ul></div>
+<div class="box ideia"><span class="k">Sugestão</span>Desenhe o conjunto. Desigualdades estritas (\(\lt \), \(\gt \)) deixam a fronteira de fora; \(\le\) e \(\ge\) incluem-na.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.6: LIMITES E CONTINUIDADE -->
+<section class="slide secao" data-id="sec-limites" data-title="Limites e continuidade" data-sec="Limites e continuidade">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.6</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 6 de 8</p>
+      <h1>Limites e continuidade</h1>
+      <p class="lead">A definição é a de \(\R^2\), com \(|z-z_0|\) como distância. Agora podemos aproximar-nos de um ponto por infinitas direções.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="limite" data-title="Limite de uma função" data-sec="Limites e continuidade" data-w="epsdel">
+<div class="wrap">
+  <h2>Limite de uma função</h2>
+<div class="cols c46 mid"><div>
+<div class="box def"><span class="k">Limite</span>Seja \(z_0\) um ponto do fecho de \(\Omega\) que não está isolado. O limite de \(f\) em \(z_0\) é \(w\) se, para cada \(\varepsilon\gt 0\), existe \(\delta\gt 0\) tal que
+\[0\lt |z-z_0|\lt \lr\delta\ \Rightarrow\ |f(z)-w|\lt \az\varepsilon.\] Escreve-se \(\displaystyle\lim_{z\to z_0}f(z)=w\).</div>
+<div class="box ideia step"><span class="k">Em palavras</span>\(f(z)\) fica tão perto de \(w\) quanto quisermos, desde que \(z\) esteja suficientemente perto de \(z_0\).</div>
+<div class="box prop step"><span class="k">Partes real e imaginária</span>\(f\to w\) se e só se \(u\to\Re w\) e \(v\to\Im w\). São válidas as regras habituais para somas, produtos e quocientes.</div>
+<div class="cursores"><label><span>escolher \(\varepsilon\)</span><input type="range" data-in="e" min="0.3" max="3" step="0.1" value="1.6"><b data-out="ve"></b></label></div>
+</div><div><div class="dois"><figure><figcaption>\(|z-z_0|\lt \delta\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Disco de raio delta à volta de z0"></svg></figure><figure><figcaption>\(|z^2-z_0^2|\lt \varepsilon\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Disco de raio épsilon à volta da imagem"></svg></figure></div><p class="tiny muted" style="text-align:center">Exemplo com \(f(z)=z^2\) e \(z_0=1+\frac12i\). A laranja, a imagem do disco de raio \(\delta\) fica dentro do disco de raio \(\varepsilon\).</p></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-limite" data-title="Exemplo: limite com uma indeterminação" data-sec="Limites e continuidade">
+<div class="wrap">
+  <h2>Exemplo: limite com uma indeterminação</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule \(\displaystyle\lim_{z\to i}\frac{z^2+1}{z-i}\).</div>
+<div class="box ex step"><span class="k">Passo 1: verificar a indeterminação</span>Em \(z=i\), o numerador é \(i^2+1=0\) e o denominador também é \(0\).</div>
+<div class="box ex step"><span class="k">Passo 2: fatorizar o numerador</span>As raízes de \(z^2+1\) são \(i\) e \(-i\):
+\[z^2+1=(z-i)(z+i)\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: simplificar</span>Para \(z\neq i\),
+\[\frac{z^2+1}{z-i}=\frac{(z-i)(z+i)}{z-i}=z+i.\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[\lim_{z\to i}\frac{z^2+1}{z-i}=i+i=2i\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="caminhos" data-title="Limites e caminhos" data-sec="Limites e continuidade" data-w="cam">
+<div class="wrap">
+  <h2>Limites e caminhos</h2>
+<div class="cols c46 mid"><div>
+<div class="box prop"><span class="k">Critério para o limite não existir</span>Se \(f(z)\) se aproxima de valores diferentes quando \(z\to z_0\) por dois caminhos diferentes, o limite não existe.</div>
+<div class="box erro step"><span class="k">Enunciado</span>Mostre que \(\displaystyle\lim_{z\to0}\frac{\conj z}z\) não existe.</div>
+<div class="box ex step"><span class="k">Eixo real, \(z=x\)</span>\[\frac{\conj z}z=\frac xx=1\]</div>
+<div class="box ex step"><span class="k">Eixo imaginário, \(z=iy\)</span>\[\frac{\conj z}z=\frac{-iy}{iy}=-1\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>Os dois valores são diferentes, logo o limite não existe. Na direção \(\theta\), o quociente é \(e^{-2i\theta}\).</div>
+</div><div><div class="dois"><figure><figcaption>\(z\to0\) na direção \(\theta\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Ponto z a aproximar-se da origem numa direção"></svg></figure><figure><figcaption>valor de \(\conj z/z\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Valor do quociente na circunferência unitária"></svg></figure></div><div class="cursores"><label><span>direção \(\theta\)</span><input type="range" data-in="t" min="0" max="180" step="5" value="30"><b data-out="vt"></b></label></div><p class="tiny muted" style="text-align:center">Mude a direção: o valor do quociente muda com ela.</p></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="continuidade" data-title="Continuidade" data-sec="Limites e continuidade">
+<div class="wrap">
+  <h2>Continuidade</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Função contínua</span>\(f\) é <b>contínua</b> em \(z_0\) se \[\lim_{z\to z_0}f(z)=f(z_0).\] É contínua em \(\Omega\) se é contínua em todos os pontos de \(\Omega\).</div>
+<div class="box prop step"><span class="k">Operações</span>Somas, produtos, quocientes (com denominador não nulo) e composições de funções contínuas são contínuas.</div>
+</div>
+<div>
+<table class="vals step">
+<tr><th>Função</th><th>É contínua em</th></tr>
+<tr><td>polinómios, \(\conj z\), \(|z|\), \(\Re z\), \(\Im z\)</td><td>\(\C\)</td></tr>
+<tr><td>\(e^z\), \(\sen z\), \(\cos z\), \(\senh z\), \(\cosh z\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\dfrac1z\)</td><td>\(\C\setminus\{0\}\)</td></tr>
+<tr><td>\(\Log z\)</td><td>\(\C\setminus\R_0^-\)</td></tr>
+</table>
+<div class="box nota step"><span class="k">Justificação para \(\Log z\)</span>Já vimos que o logaritmo salta \(2\pi i\) quando se atravessa o semieixo real negativo. Nos pontos desse semieixo, o limite não existe.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-continuidade" data-title="Exemplo: continuidade com coordenadas polares" data-sec="Limites e continuidade">
+<div class="wrap">
+  <h2>Exemplo: continuidade com coordenadas polares</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Mostre que é contínua em \(z=0\) a função
+\[f(z)=\begin{cases}\dfrac{(\Re z)^2}{|z|}&amp;\text{se }z\neq0\\[2mm]0&amp;\text{se }z=0\end{cases}\]</div>
+<div class="box ideia step"><span class="k">Ideia</span>Escrever \(z=\tq r\,e^{i\lr\theta}\). Então \(z\to0\) é o mesmo que \(\tq r\to0\), para qualquer \(\lr\theta\).</div>
+<div class="box ex step"><span class="k">Passo 1: coordenadas polares</span>\(\Re z=\tq r\cos\lr\theta\) e \(|z|=\tq r\), logo
+\[f(z)=\frac{\tq{r^2}\cos^2\lr\theta}{\tq r}=\tq r\cos^2\lr\theta.\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 2: majorar</span>Como \(0\le\cos^2\lr\theta\le1\),
+\[|f(z)|=\tq r\cos^2\lr\theta\le\tq r.\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>Quando \(\tq r\to0\), \(f(z)\to0=f(0)\), seja qual for o ângulo. Logo \(f\) é contínua em \(0\).</div>
+<div class="box nota step"><span class="k">Como decidir em geral</span>Se sobra uma potência de \(r\) a multiplicar uma função limitada de \(\theta\), o limite é \(0\). Se só sobra \(\theta\), o valor depende da direção e o limite não existe.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-limites" data-title="Exercício aleatório: limites" data-sec="Limites e continuidade" data-w="exlim">
+<div class="wrap">
+  <h2>Exercício aleatório: limites</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Nos limites em \(0\), use \(x=r\cos\theta\), \(y=r\sen\theta\), \(z=re^{i\theta}\) e \(\conj z=re^{-i\theta}\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.7: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.7</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 7 de 8</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas" data-title="Perguntas rápidas: funções complexas" data-sec="Resumo e treino" data-w="mcq" data-set="geral">
+<div class="wrap">
+  <h2>Perguntas rápidas: funções complexas</h2>
+<div class="panel">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3.2em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">Anterior</button><button class="btn primary" data-act="next">Pergunta seguinte</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+<div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que são \(u\) e \(v\) em \(f=u+iv\)?</div></div><div class="fc-b"><div>As partes real e imaginária de \(f\). As duas são funções reais.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se define \(e^{x+iy}\)?</div></div><div class="fc-b"><div>\(e^x(\cos y+i\sen y)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o módulo de \(e^z\)?</div></div><div class="fc-b"><div>\(e^{\Re z}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o período da exponencial?</div></div><div class="fc-b"><div>\(2\pi i\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Para que \(z\) é \(e^z=0\)?</div></div><div class="fc-b"><div>Para nenhum: \(|e^z|=e^{\Re z}\gt 0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se define \(\cos z\)?</div></div><div class="fc-b"><div>\(\dfrac{e^{iz}+e^{-iz}}2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\(\cos(iy)\) é igual a…?</div></div><div class="fc-b"><div>\(\cosh y\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se define \(\Log z\)?</div></div><div class="fc-b"><div>\(\ln|z|+i\Arg z\), com \(\Arg z\in\,]-\pi,\pi]\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto vale \(\Log(-1)\)?</div></div><div class="fc-b"><div>\(\pi i\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se define \(z^w\)?</div></div><div class="fc-b"><div>\(e^{w\Log z}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é um conjunto aberto?</div></div><div class="fc-b"><div>Um conjunto em que cada ponto tem à volta uma bola contida no conjunto.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se mostra que um limite não existe?</div></div><div class="fc-b"><div>Com dois caminhos que dão valores diferentes.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Funções complexas</h3><p class="small">\(f(x+iy)=u(x,y)+iv(x,y)\). Para encontrar \(u\) e \(v\), substitui-se \(z=x+iy\) e separam-se as partes.</p></div>
+<div class="card" style="--c:var(--teal)"><h3>Exponencial</h3><p class="small">\(e^{x+iy}=e^x(\cos y+i\sen y)\). Módulo \(e^x\), argumento \(y\), período \(2\pi i\). Nunca se anula.</p></div>
+<div class="card" style="--c:var(--purple)"><h3>Seno e cosseno</h3><p class="small">\(\cos z=\frac{e^{iz}+e^{-iz}}2\), \(\sen z=\frac{e^{iz}-e^{-iz}}{2i}\). Período \(2\pi\). Não são limitados em \(\C\).</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Logaritmo e potências</h3><p class="small">\(\Log z=\ln|z|+i\Arg z\) e \(z^w=e^{w\Log z}\). O logaritmo salta no semieixo real negativo.</p></div>
+<div class="card" style="--c:var(--green)"><h3>Conjuntos</h3><p class="small">Aberto: não contém pontos da fronteira. Fechado: contém a fronteira toda. Conexo: tem uma só parte.</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Limites</h3><p class="small">Dois caminhos com valores diferentes: o limite não existe. Em \(0\), usa-se \(z=re^{i\theta}\) e faz-se \(r\to0\).</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols c64">
+<div>
+<div class="box erro"><span class="k">1. Partes real e imaginária</span>Determine \(u\) e \(v\):<div class="alineas"><span>a) \(f(z)=z^2+\conj z\)</span><span>b) \(f(z)=z^3\)</span><span>c) \(f(z)=z\,e^z\)</span></div></div>
+<div class="box erro"><span class="k">2. Exponencial</span>Resolva em \(\C\):<div class="alineas"><span>a) \(e^z=1\)</span><span>b) \(e^z=1+\sqrt3\,i\)</span><span>c) \(e^{2z}=-1\)</span></div></div>
+<div class="box erro"><span class="k">3. Seno e cosseno</span><div class="alineas"><span>a) Resolva \(\sen z=0\).</span><span>b) Resolva \(\cos z=1\).</span><span>c) Escreva \(\sen(\pi+i)\) com funções hiperbólicas.</span></div></div>
+<div class="box erro"><span class="k">4. Logaritmo e potências</span>Calcule:<div class="alineas"><span>a) \(\Log(1+i)\)</span><span>b) \(\Log(-2i)\)</span><span>c) \((1+i)^i\)</span><span>d) \(3^{2-i}\)</span></div></div>
+<div class="box erro"><span class="k">5. Limites</span>Calcule, se existirem:<div class="alineas"><span>a) \(\displaystyle\lim_{z\to2i}\frac{z^2+4}{z-2i}\)</span><span>b) \(\displaystyle\lim_{z\to0}\frac{\Re z}{z}\)</span></div></div>
+</div>
+<div>
+<div class="box nota solucoes step"><span class="k">Soluções (para confirmar)</span><ol class="small"><li>a) \(u=x^2-y^2+x\), \(v=2xy-y\); b) \(u=x^3-3xy^2\), \(v=3x^2y-y^3\); c) \(u=e^x(x\cos y-y\sen y)\), \(v=e^x(x\sen y+y\cos y)\).</li><li>Com \(k\in\Z\): a) \(z=2k\pi i\); b) \(z=\ln2+i\left(\frac\pi3+2k\pi\right)\); c) \(z=i\left(\frac\pi2+k\pi\right)\).</li><li>Com \(k\in\Z\): a) \(z=k\pi\); b) \(z=2k\pi\); c) \(-i\senh1\).</li><li>a) \(\frac12\ln2+\frac\pi4i\); b) \(\ln2-\frac\pi2i\); c) \(e^{-\pi/4}\left(\cos\frac{\ln2}2+i\sen\frac{\ln2}2\right)\); d) \(9\left(\cos(\ln3)-i\sen(\ln3)\right)\).</li><li>a) \(4i\); b) não existe: vale \(1\) no eixo real e \(0\) no eixo imaginário.</li></ol></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">6. Módulo de exponenciais</span>Mostre que \(|e^{iz}|=e^{-\Im z}\). Para que números \(z\) é que \(|e^{iz}|=1\)?</div>
+<div class="box erro"><span class="k">7. Zeros do cosseno</span>Com \(z=x+iy\), mostre que \(|\cos z|^2=\cos^2x+\senh^2y\) e conclua que o cosseno só tem zeros reais.</div>
+<div class="box erro"><span class="k">8. Conjuntos</span>Diga se cada conjunto é aberto, fechado e conexo:<div class="alineas"><span>a) \(1\lt |z|\le3\)</span><span>b) \(|\Im z|\gt 1\)</span><span>c) \(\Re z\ge\Im z\)</span></div></div>
+</div>
+<div>
+<div class="box erro"><span class="k">9. Continuidade</span>Estude a continuidade em \(z=0\) da função que vale \(0\) em \(z=0\) e, para \(z\neq0\):<div class="alineas"><span>a) \(\dfrac{x^3+iy^3}{x^2+y^2}\)</span><span>b) \(\dfrac{xy}{x^2+y^2}\)</span></div></div>
+<div class="box erro"><span class="k">10. Verdadeiro ou falso</span>Indique, justificando:<div class="alineas"><span>a) \(|\sen z|\le1\) para todo o \(z\in\C\).</span><span>b) \(\Log(z^2)=2\Log z\) para todo o \(z\neq0\).</span><span>c) \(\conj{e^z}=e^{\conj z}\) para todo o \(z\in\C\).</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota solucoes"><span class="k">Soluções (para confirmar)</span><ol start="6"><li>\(iz=-y+ix\), logo \(|e^{iz}|=e^{\Re(iz)}=e^{-y}\). É igual a \(1\) se e só se \(z\) é real.</li><li>\(|\cos z|^2=\cos^2x\cosh^2y+\sen^2x\senh^2y\). Como \(\cosh^2y=1+\senh^2y\) e \(\cos^2x+\sen^2x=1\), fica \(|\cos z|^2=\cos^2x+\senh^2y\). Só é \(0\) se \(\cos x=0\) e \(y=0\), ou seja, \(z=\frac\pi2+k\pi\) com \(k\in\Z\).</li><li>a) Nem aberto nem fechado; conexo. b) Aberto; não é conexo (duas componentes: \(\Im z\gt 1\) e \(\Im z\lt -1\)). c) Fechado; conexo.</li><li>a) Em coordenadas polares fica \(r(\cos^3\theta+i\sen^3\theta)\), que tende para \(0\): é contínua. b) Fica \(\cos\theta\sen\theta\), que depende de \(\theta\): não é contínua.</li><li>a) Falso: \(|\sen(iy)|=|\senh y|\) não é limitado. b) Falso: com \(z=-1\), \(\Log(z^2)=0\) e \(2\Log z=2\pi i\). c) Verdadeiro: os dois lados são iguais a \(e^x(\cos y-i\sen y)\).</li></ol></div>
+</div>
+</section>
+
+<!-- SECÇÃO 2.8: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">2.8</p>
+    <div>
+      <p class="kicker">Tema 2 · Secção 8 de 8</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: uma forma de desenhar funções complexas com cores, a regra da exponencial da soma e uma demonstração com \(\varepsilon\) e \(\delta\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="cores" data-title="Aplicação: desenhar funções complexas com cores" data-sec="Explorar em casa" data-w="cores">
+<div class="wrap">
+  <h2>Aplicação: desenhar funções complexas com cores</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box ideia"><span class="k">Como se lê a figura</span>Cada ponto \(z\) do plano é pintado com uma cor que depende de \(w=f(z)\):<ul><li>a <b>cor</b> indica o argumento de \(w\) (a mesma cor, o mesmo argumento);</li><li>as <b>faixas</b> de claro e escuro indicam o módulo: muda de faixa sempre que \(|w|\) duplica.</li></ul></div>
+<div class="seg" data-out="seg"></div>
+<div class="box nota"><span class="k">O que se está a ver</span><span data-out="leg" style="display:block;min-height:4.4em"></span></div>
+</div>
+<div>
+<div class="dcw" style="max-width:min(100%,60vh)"><canvas width="380" height="380" aria-label="Função complexa representada com cores"></canvas></div>
+<p class="tiny muted" style="text-align:center">\(-3\le\Re z\le3\) e \(-3\le\Im z\le3\)</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-exponencial" data-title="Demonstração: exponencial da soma" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: exponencial da soma</h2>
+<div class="box erro"><span class="k">Objetivo</span>Mostrar que \(e^{z+w}=e^z\,e^w\) para quaisquer \(z=a+ib\) e \(w=c+id\).</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: usar a definição</span>\[e^ze^w=e^a(\cos b+i\sen b)\;e^c(\cos d+i\sen d)\]</div>
+<div class="box ex step"><span class="k">Passo 2: juntar as exponenciais reais</span>Para números reais já se sabe que \(e^ae^c=e^{a+c}\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: multiplicar as partes trigonométricas</span>Na forma polar, os argumentos somam-se:
+\[(\cos b+i\sen b)(\cos d+i\sen d)=\cos(b+d)+i\sen(b+d)\]</div>
+<div class="box ex step"><span class="k">Passo 4: concluir</span>\[e^ze^w=e^{a+c}\big(\cos(b+d)+i\sen(b+d)\big)=e^{z+w}\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-continuidade" data-title="Demonstração: z² é contínua" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: \(z^2\) é contínua</h2>
+<div class="box erro"><span class="k">Objetivo</span>Dado \(z_0\in\C\) e \(\varepsilon\gt 0\), encontrar \(\delta\gt 0\) tal que \(|z-z_0|\lt \delta\) implica \(|z^2-z_0^2|\lt \varepsilon\).</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: fatorizar</span>\[|z^2-z_0^2|=|z-z_0|\,|z+z_0|\]</div>
+<div class="box ex step"><span class="k">Passo 2: majorar o segundo fator</span>Se \(|z-z_0|\lt \delta\), então
+\[|z+z_0|=|z-z_0+2z_0|\le|z-z_0|+2|z_0|\lt \delta+2|z_0|.\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: juntar</span>\[|z^2-z_0^2|\lt \delta\,(\delta+2|z_0|)\]</div>
+<div class="box ex step"><span class="k">Passo 4: escolher \(\delta\)</span>Quando \(\delta\to0\), o lado direito tende para \(0\). Basta tomar \(\delta\le1\) e \(\delta\le\dfrac{\varepsilon}{1+2|z_0|}\), porque então
+\[\delta(\delta+2|z_0|)\le\delta(1+2|z_0|)\le\varepsilon.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
+Object.assign(MCQS,{
+ geral:[
+  ["Se \\(f(z)=\\conj z^{\\,2}\\), a parte imaginária de \\(f\\) é…", ["\\(2xy\\)", "\\(-2xy\\)", "\\(x^2-y^2\\)", "\\(-2ixy\\)"], 1, "\\((x-iy)^2=x^2-y^2-2ixy\\). A parte imaginária é \\(v=-2xy\\)."],
+  ["\\(e^{2+i\\pi}\\) é igual a…", ["\\(e^2\\)", "\\(-e^2\\)", "\\(e^2i\\)", "\\(2-1\\)"], 1, "\\(e^{2+i\\pi}=e^2(\\cos\\pi+i\\sen\\pi)=-e^2\\)."],
+  ["O módulo de \\(e^{3-4i}\\) é…", ["\\(5\\)", "\\(e^5\\)", "\\(e^3\\)", "\\(e^{-4}\\)"], 2, "\\(|e^z|=e^{\\Re z}=e^3\\). A parte imaginária só muda o argumento."],
+  ["As soluções de \\(e^z=i\\) são…", ["só \\(z=\\frac\\pi2i\\)", "\\(z=\\frac\\pi2+2k\\pi\\), com \\(k\\in\\Z\\)", "\\(z=\\left(\\frac\\pi2+2k\\pi\\right)i\\), com \\(k\\in\\Z\\)", "não existem"], 2, "Módulo: \\(e^x=1\\), logo \\(x=0\\). Argumento: \\(y=\\frac\\pi2+2k\\pi\\)."],
+  ["Em \\(\\C\\), a equação \\(\\sen z=5\\)…", ["não tem solução", "tem uma solução", "tem infinitas soluções", "só tem soluções reais"], 2, "Em \\(\\C\\) o seno não é limitado: \\(w=e^{iz}\\) dá uma equação do 2.º grau, que tem sempre solução. O período \\(2\\pi\\) dá infinitas."],
+  ["\\(\\Log(-e)\\) é igual a…", ["\\(-1\\)", "não existe", "\\(1+\\pi i\\)", "\\(1-\\pi i\\)"], 2, "\\(|-e|=e\\) e \\(\\Arg(-e)=\\pi\\), logo \\(\\Log(-e)=\\ln e+i\\pi=1+\\pi i\\)."],
+  ["\\(\\Log(e^{2\\pi i})\\) é igual a…", ["\\(0\\)", "\\(2\\pi i\\)", "\\(1\\)", "\\(-2\\pi i\\)"], 0, "\\(e^{2\\pi i}=1\\) e \\(\\Log1=0\\). O logaritmo não desfaz sempre a exponencial."],
+  ["O conjunto \\(\\{z\\in\\C:\\ 1\\le|z|\\lt 2\\}\\) é…", ["aberto", "fechado", "nem aberto nem fechado", "aberto e fechado"], 2, "Contém a circunferência \\(|z|=1\\), mas não contém a circunferência \\(|z|=2\\): só tem parte da fronteira."],
+  ["\\(\\displaystyle\\lim_{z\\to0}\\frac z{|z|}\\)…", ["é \\(0\\)", "é \\(1\\)", "não existe", "é \\(i\\)"], 2, "Com \\(z=re^{i\\theta}\\), o quociente é \\(e^{i\\theta}\\), que depende da direção."],
+  ["Em que pontos é descontínua a função \\(\\Log z\\)?", ["em todos os números reais", "nos números reais negativos", "só em \\(z=0\\)", "em nenhum ponto de \\(\\C\\setminus\\{0\\}\\)"], 1, "Em \\(z=0\\) não está definida. Nos reais negativos, o argumento principal salta de \\(\\pi\\) para \\(-\\pi\\)."]]});
+
+const COR={az:'var(--blue)',rx:'var(--purple)',tq:'var(--teal)',lr:'var(--accent)',cz:'var(--muted)',vd:'var(--green)'};
+const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
+const FT='fill:none;stroke-dasharray:6 5;';
+const cheio=(c,p)=>'fill:color-mix(in srgb,'+c+' '+(p||18)+'%,transparent);stroke:'+c+';stroke-width:2.2';
+
+/* ---------- capa: quadrícula transformada por z → z² ---------- */
+W.capa={init(s){const P=PlanoC($('svg.pl',s),[-2.6,2.6,-2.6,2.6],{noGrid:true});let raf=0,t0=0;
+  const R=1.4,K=[];for(let k=0;k<=7;k++)K.push(k*R/7);
+  const f=(z,t)=>{const w=cmul(z,z);return[z.re+(w.re-z.re)*t,z.im+(w.im-z.im)*t]};
+  function draw(t){P.clear();K.forEach((k,j)=>{P.curva(q=>f(C(k,q),t),0,R,'fill:none;stroke:var(--blue);stroke-width:'+(j===0||j===7?2.6:1.3),30);P.curva(q=>f(C(q,k),t),0,R,'fill:none;stroke:var(--purple);stroke-width:'+(j===0||j===7?2.6:1.3),30)});
+    P.dot(f(C(1,1),t),COR.lr,6)}
+  const loop=n=>{t0=t0||n;const u=((n-t0)/1000)%9;draw(u<1?0:u<4?ease((u-1)/3):u<5.5?1:u<8.5?1-ease((u-5.5)/3):0);raf=requestAnimationFrame(loop)};draw(RM?1:0);
+  s._enter=()=>{if(!RM){cancelAnimationFrame(raf);t0=0;raf=requestAnimationFrame(loop)}};s._leave=()=>cancelAnimationFrame(raf)}};
+
+/* ---------- partes real e imaginária ---------- */
+W.exuv={init(s){exAleat(s,null,()=>{const t=rnd(6),a=nz(4),b=nz(4);
+  if(t===0){const v=somaT([[2,'xy'],[-a,'y']]);return{en:TX`Determine \(u\) e \(v\) para \(f(z)=z^2${sg(a).replace(/^([+-])1$/,'$1')}\conj z\).`,
+    h:XS('1. Substituir',TX`\[f(x+iy)=(x+iy)^2${sg(a).replace(/^([+-])1$/,'$1')}(x-iy)\]`)+XS('2. Desenvolver',TX`\[=x^2+2ixy-y^2+(${somaT([[a,'x'],[-a,'iy']])})\]`)+XS('3. Separar as partes',TX`\[\az{u(x,y)=x^2-y^2${sg(a).replace(/^([+-])1$/,'$1')}x},\qquad\rx{v(x,y)=${v}}\]`,true)}}
+  if(t===1){return{en:TX`Determine \(u\) e \(v\) para \(f(z)=${somaT([[a,'z^2'],[b,'i\\,z']])}\).`,
+    h:XS('1. Substituir',TX`\[f(x+iy)=${a===1?'':a===-1?'-':a}(x+iy)^2${sg(b).replace(/^([+-])1$/,'$1')}i(x+iy)\]`)+XS('2. Desenvolver',TX`\[=${somaT([[a,'x^2'],[2*a,'ixy'],[-a,'y^2'],[b,'ix'],[-b,'y']])}\]`)+XS('3. Separar as partes',TX`\[\az{u(x,y)=${somaT([[a,'x^2'],[-a,'y^2'],[-b,'y']])}},\qquad\rx{v(x,y)=${somaT([[2*a,'xy'],[b,'x']])}}\]`,true)}}
+  if(t===2){return{en:TX`Determine \(u\) e \(v\) para \(f(z)=z\,\conj z${sg(a).replace(/^([+-])1$/,'$1')}z\).`,
+    h:XS('1. Substituir',TX`\[f(x+iy)=(x+iy)(x-iy)${sg(a).replace(/^([+-])1$/,'$1')}(x+iy)\]`)+XS('2. Desenvolver',TX`\[=x^2+y^2+(${somaT([[a,'x'],[a,'iy']])})\]`)+XS('3. Separar as partes',TX`\[\az{u(x,y)=${somaT([[1,'x^2'],[1,'y^2'],[a,'x']])}},\qquad\rx{v(x,y)=${somaT([[a,'y']])}}\]`,true)}}
+  if(t===3){return{en:TX`Determine \(u\) e \(v\) para \(f(z)=(${giT(a,b)})\,z^2\).`,
+    h:XS('1. Usar o quadrado',TX`\[(x+iy)^2=(x^2-y^2)+2ixy\]`)+XS('2. Multiplicar',TX`\[(${giT(a,b)})\big((x^2-y^2)+2ixy\big)=${a===1?'':a===-1?'-':a}(x^2-y^2)${sg(2*a)}ixy${sg(b).replace(/^([+-])1$/,'$1')}i(x^2-y^2)${sg(-2*b)}xy\]`)+XS('3. Separar as partes',TX`\[\az{u(x,y)=${somaT([[a,'x^2'],[-a,'y^2'],[-2*b,'xy']])}},\qquad\rx{v(x,y)=${somaT([[b,'x^2'],[-b,'y^2'],[2*a,'xy']])}}\]`,true)}}
+  if(t===4){return{en:TX`Determine \(u\) e \(v\) para \(f(z)=\dfrac{1}{z${sg(a)}}\).`,
+    h:XS('1. Substituir',TX`\[f(x+iy)=\frac1{(x${sg(a)})+iy}\]`)+XS('2. Multiplicar pelo conjugado do denominador',TX`\[=\frac{(x${sg(a)})-iy}{(x${sg(a)})^2+y^2}\]`)+XS('3. Separar as partes',TX`\[\az{u=\frac{x${sg(a)}}{(x${sg(a)})^2+y^2}},\qquad\rx{v=-\frac{y}{(x${sg(a)})^2+y^2}}\]`,true)}}
+  return{en:TX`Determine \(u\) e \(v\) para \(f(z)=${Math.abs(a)===1?(a<0?'-':''):a}\Re z${sg(b).replace(/^([+-])1$/,'$1')}\,z^2\).`,
+    h:XS('1. Substituir',TX`\[f(x+iy)=${somaT([[a,'x']])}${sg(b).replace(/^([+-])1$/,'$1')}(x+iy)^2\]`)+XS('2. Desenvolver',TX`\[=${somaT([[a,'x'],[b,'x^2'],[2*b,'ixy'],[-b,'y^2']])}\]`)+XS('3. Separar as partes',TX`\[\az{u(x,y)=${somaT([[b,'x^2'],[-b,'y^2'],[a,'x']])}},\qquad\rx{v(x,y)=${somaT([[2*b,'xy']])}}\]`,true)}})}};
+
+/* ---------- z² com dois planos ---------- */
+W.quad={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-2.1,2.1,-2.1,2.1],{marcas:1}),Q=PlanoC(v[1],[-2.1,2.1,-2.1,2.1],{marcas:1}),ro=$('[data-out=ro]',s);let A=Math.PI/2,r=1;
+  const setor=(P,a,r,c)=>{const L=[[0,0]];for(let k=0;k<=60;k++)L.push([r*Math.cos(a*k/60),r*Math.sin(a*k/60)]);P.path(L,cheio(c),null,true)};
+  function draw(){P.clear();Q.clear();setor(P,A,r,'var(--blue)');setor(Q,2*A,r*r,'var(--accent)');[1/3,2/3].forEach(q=>{P.seg([0,0],[r*Math.cos(q*A),r*Math.sin(q*A)],'stroke:var(--blue);stroke-width:1.2;opacity:.6');Q.seg([0,0],[r*r*Math.cos(2*q*A),r*r*Math.sin(2*q*A)],'stroke:var(--accent);stroke-width:1.2;opacity:.6')});
+    const z=[r*Math.cos(A),r*Math.sin(A)],w=[r*r*Math.cos(2*A),r*r*Math.sin(2*A)];P.dot(z,COR.az,6);P.txt([z[0]*1.12,z[1]*1.12],'z',COR.az,-6,4);Q.dot(w,COR.lr,6);Q.txt([w[0]+Math.cos(2*A)*.25,w[1]+Math.sin(2*A)*.25],'w',COR.lr,-6,6);
+    ro.innerHTML=lerH('z','raio '+fx(r,1)+', ângulo '+fx(A*180/Math.PI,0)+'°','blue')+lerH('w','raio '+fx(r*r,2)+', ângulo '+fx(2*A*180/Math.PI,0)+'°','accent')}
+  cursor(s,'a',x=>{A=x*Math.PI/180;draw()},x=>x+'°').f();cursor(s,'r',x=>{r=x;draw()},x=>fx(x,1)).f()}};
+
+/* ---------- exponencial ---------- */
+/* logaritmo real de √n em TeX */
+const lnR=n=>{if(n===1)return'0';const r=Math.round(Math.sqrt(n));return r*r===n?'\\ln'+r:'\\tfrac12\\ln'+n};
+const ANG=[2,3,4,6,8,9,10,12,-2,-3,-4,-6,-8,-9,-10];
+W.exexp={init(s){exAleat(s,[['val','Calcular'],['eq','Resolver']],t=>{
+  if(t==='val'){const a=pick([['1','e',0],['2','e^2',0],['-1','e^{-1}',0],['\\ln2','2',2],['\\ln3','3',3],['\\ln4','4',4],['0','1',1]]),n=pick(ANG),[c,q]=csT(n),A=angT(n,12);
+    const fim=a[2]?cartP(a[2],1,n).t:null,g=c==='0'?(q==='1'?a[1]+'\\,i':'-'+a[1]+'\\,i'):q==='0'?'-'+a[1]:null;
+    return{en:TX`Escreva \(e^{${a[0]==='0'?'':a[0]}${A[0]==='-'?'-i'+A.slice(1):(a[0]==='0'?'':'+')+'i'+A}}\) na forma \(a+ib\).`,
+      h:XS('1. Identificar as partes',TX`\(\az{x=${a[0]}}\) e \(\rx{y=${A}}\).`)
+       +XS('2. Usar a definição',TX`\[e^{\az{${a[0]}}}\left(\cos\left(\rx{${A}}\right)+i\sen\left(\rx{${A}}\right)\right)=${a[1]}\left(${c}+i\left(${q}\right)\right)\]`)
+       +XS('3. Resultado',TX`\[${fim||g||a[1]+'\\left('+c+(q[0]==='-'?q:'+'+q)+'\\,i\\right)'}\]`,true)}}
+  const w=notavel(pick(ANG),1+rnd(3)),L=lnR(w.r2);
+  return{en:TX`Resolva \(e^z=${w.z}\) em \(\C\).`,
+    h:XS('1. Forma polar',TX`\(|${w.z}|=${w.rT}\) e o argumento principal é \(${w.aT}\), logo \[\tq{e^x}\,e^{i\lr y}=\tq{${w.rT}}\;e^{\lr{${angE(w.n,12)}}}.\]`)
+     +XS('2. Módulos',TX`\[\tq{e^x=${w.rT}}\iff x=\ln${w.rT}${w.rT==='1'?'=0':L==='\\ln'+w.rT?'':'='+L}\]`)
+     +XS('3. Argumentos',TX`\[\lr{y=${w.aT}+2k\pi},\qquad k\in\Z\]`)
+     +XS('4. Soluções',TX`\[z=${L==='0'?'':L+'+'}i\left(${w.aT}+2k\pi\right),\qquad k\in\Z\]`,true)}})}};
+
+W.expmap={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-7,7,-7,7],{marcas:2}),Q=PlanoC(v[1],[-5,5,-5,5],{marcas:2}),ro=$('[data-out=ro]',s),nome=$('[data-out=nome]',s);let md='v',p=.5,t=1,stop=null;
+  const cu=$('[data-in=p]',s);
+  const z=()=>md==='v'?[p,t]:[t,p];
+  function draw(){P.clear();Q.clear();const a=z(),w=cexp(C(a[0],a[1]));
+    if(md==='v'){P.seg([p,-9],[p,9],'stroke:var(--teal);stroke-width:2.6');Q.circ([0,0],Math.exp(p),'fill:none;stroke:var(--teal);stroke-width:2.6');for(let k=-1;k<=1;k++){const y=t+2*Math.PI*k;if(k&&Math.abs(y)<7)P.dot([p,y],COR.cz,4)}}
+    else{P.seg([-9,p],[9,p],'stroke:var(--accent);stroke-width:2.6');Q.seg([0,0],[12*Math.cos(p),12*Math.sin(p)],'stroke:var(--accent);stroke-width:2.6');S('circle',{cx:200,cy:200,r:5,class:'hole'},Q.dyn)}
+    P.dot(a,COR.az,7);P.txt(a,'z',COR.az,10,-8);if(Math.hypot(w.re,w.im)<9){Q.pt(w,COR.az,7);Q.rot(w,'w',COR.az,10,-8)}
+    ro.innerHTML=lerH('z',fc(a[0],a[1],2),'blue')+lerH('|w| = eˣ',fx(Math.exp(a[0]),2),'teal')+lerH('argumento',fx(a[1],2),'accent')}
+  const c=cursor(s,'p',x=>{p=md==='v'?x:x*2;draw()},x=>fx(md==='v'?x:x*2,1));
+  segBtns($('[data-out=seg]',s),[['v','Reta vertical'],['h','Reta horizontal']],k=>{stop&&stop();md=k;t=k==='v'?1:.5;nome.innerHTML=k==='v'?'<i>x</i> = <i>a</i>':'<i>y</i> = <i>b</i>';c.f()},'v');nome.innerHTML='<i>x</i> = <i>a</i>';c.f();
+  $('[data-act=play]',s).addEventListener('click',()=>{stop&&stop();const a=md==='v'?-6.28:-4,b=md==='v'?6.28:1.55;stop=animate(md==='v'?6000:3500,u=>{t=a+(b-a)*u;draw()})});s._leave=()=>stop&&stop()}};
+
+/* ---------- seno e cosseno ---------- */
+FIGS.hiper=v=>{const P=PlanoC(v,[-3.2,3.2,-3.2,3.2],{marcas:0,eixos:['x','y']});P.curva(t=>[t,Math.cosh(t)],-2,2,'fill:none;stroke:var(--blue);stroke-width:3');P.curva(t=>[t,Math.sinh(t)],-2,2,'fill:none;stroke:var(--purple);stroke-width:3');P.txt([-1.55,2.5],'cosh x',COR.az,6,-4);P.txt([-1.5,-2.2],'senh x',COR.rx,14,12);P.dot([0,1],COR.az,5);P.txt([0,1],'1',COR.az,-18,18)};
+W.cosel={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-1,7,-4,4],{marcas:1}),Q=PlanoC(v[1],[-3,3,-3,3],{marcas:1}),ro=$('[data-out=ro]',s);let x=.6,y=.8;
+  function draw(){P.clear();Q.clear();P.seg([-2,y],[9,y],'stroke:var(--teal);stroke-width:2.4');P.dot([x,y],COR.lr,7);P.txt([x,y],'z',COR.lr,8,-10);
+    Q.curva(t=>[Math.cosh(y)*Math.cos(t),-Math.sinh(y)*Math.sin(t)],0,2*Math.PI,'fill:none;stroke:var(--teal);stroke-width:2.4',140);Q.seg([0,0],[Math.cosh(y),0],'stroke:var(--blue);stroke-width:4');Q.seg([0,0],[0,Math.abs(Math.sinh(y))],'stroke:var(--purple);stroke-width:4');
+    const w=ccos(C(x,y));Q.pt(w,COR.lr,7);Q.rot(w,'cos z',COR.lr,10,-10);ro.innerHTML=lerH('cosh y',fx(Math.cosh(y),2),'blue')+lerH('|senh y|',fx(Math.abs(Math.sinh(y)),2),'purple')+lerH('cos z',fC(w,2),'accent')}
+  cursor(s,'y',q=>{y=q;draw()},q=>fx(q,1)).f();cursor(s,'x',q=>{x=q;draw()},q=>fx(q,2)).f()}};
+W.extrig={init(s){exAleat(s,[['cos','Cosseno'],['sen','Seno']],t=>{const m=2+rnd(4),sn=Math.random()<.35?-1:1,c=Q(sn*(m*m+1),2*m),b=qT(Q(sn*(m*m+1),m));/* w = ±m, ±1/m */
+  if(t==='cos')return{en:TX`Resolva \(\cos z=${qT(c)}\) em \(\C\).`,
+    h:XS('1. Substituir \\(w=e^{iz}\\)',TX`\[\frac{w+\frac1w}2=${qT(c)}\iff w^2${sn>0?'-':'+'}${qT(Q(m*m+1,m))}\,w+1=0\]`)
+     +XS('2. Resolver em \\(w\\)',TX`O produto das raízes é \(1\) e a soma é \(${b}\): \[w=${sn*m}\quad\text{ou}\quad w=${qT(Q(sn,m))}\]`)
+     +XS('3. Voltar a \\(z=x+iy\\)',TX`\(e^{iz}=e^{-y}\,e^{ix}\). Módulos: \(e^{-y}=${m}\) ou \(e^{-y}=\frac1{${m}}\), logo \(y=\mp\ln${m}\). Argumentos: \(x=${sn>0?'2k\\pi':'\\pi+2k\\pi'}\).`)
+     +XS('4. Soluções',TX`\[z=${sn>0?'2k\\pi':'\\pi+2k\\pi'}\pm i\ln${m},\qquad k\in\Z\]`,true)};
+  return{en:TX`Resolva \(\sen z=${qT(c)}\) em \(\C\).`,
+    h:XS('1. Substituir \\(w=e^{iz}\\)',TX`\[\frac{w-\frac1w}{2i}=${qT(c)}\iff w^2${sn>0?'-':'+'}${qT(Q(m*m+1,m))}\,i\,w-1=0\]`)
+     +XS('2. Resolver em \\(w\\)',TX`Com \(w=i\,t\), a equação passa a \(t^2${sn>0?'-':'+'}${qT(Q(m*m+1,m))}\,t+1=0\), cujas raízes são \(t=${sn*m}\) e \(t=${qT(Q(sn,m))}\). Logo \[w=${sn<0?'-':''}${m}i\quad\text{ou}\quad w=${sn<0?'-':''}\frac{i}{${m}}.\]`)
+     +XS('3. Voltar a \\(z=x+iy\\)',TX`\(e^{iz}=e^{-y}\,e^{ix}\). Módulos: \(e^{-y}=${m}\) ou \(e^{-y}=\frac1{${m}}\), logo \(y=\mp\ln${m}\). Argumentos: \(x=${sn>0?'\\frac{\\pi}{2}':'-\\frac{\\pi}{2}'}+2k\pi\).`)
+     +XS('4. Soluções',TX`\[z=${sn>0?'\\frac{\\pi}{2}':'-\\frac{\\pi}{2}'}+2k\pi\pm i\ln${m},\qquad k\in\Z\]`,true)}})}};
+
+/* ---------- logaritmo e potências ---------- */
+W.exlog={init(s){exAleat(s,null,()=>{const w=notavel(pick(ANG.concat([12,-6,6])),1+rnd(4)),L=lnR(w.r2);return{en:TX`Calcule \(\Log(${w.z})\).`,
+  h:XS('1. Módulo',TX`\[|z|=${w.rT}\]`)+XS('2. Argumento principal',argPasso(w))
+   +XS('3. Logaritmo principal',TX`\[\Log(${w.z})=\tq{\ln${w.rT.length>1&&w.rT[0]!=='\\'?'('+w.rT+')':w.rT}}+i\,\lr{\left(${w.aT}\right)}=${L==='0'?'':L.replace('\\tfrac','\\frac')}${piT(G(Q(0),Q(w.n,12))).replace(/^(?!-)/,L==='0'?'':'+')}\]`,true)}})}};
+W.logcirc={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-4,4,-4,4],{marcas:1}),Q=PlanoC(v[1],[-4,4,-4,4],{marcas:1}),ro=$('[data-out=ro]',s);let g=150,r=2,stop=null;
+  function draw(){P.clear();Q.clear();const t=g*Math.PI/180,z=cpol(r,t),A=Math.atan2(Math.sin(t),Math.cos(t))||0,a=Math.abs(A+Math.PI)<1e-9?Math.PI:A,L=Math.log(r);
+    P.seg([-9,0],[0,0],'stroke:var(--red);stroke-width:4;opacity:.75');P.circ([0,0],r,FT+'stroke:var(--muted);stroke-width:1.3');P.vet(z,COR.az,2.6,'z');arcoEm(P,[0,0],0,a,36,'stroke:var(--accent);stroke-width:2.6;fill:none');
+    [Math.PI,-Math.PI].forEach(y=>Q.seg([-9,y],[9,y],'stroke:var(--red);stroke-width:2;stroke-dasharray:6 5;opacity:.8'));Q.txt([-4,Math.PI],'π','var(--red)',8,-7);Q.txt([-4,-Math.PI],'−π','var(--red)',8,20);
+    Q.seg([L,-Math.PI],[L,Math.PI],'stroke:var(--muted);stroke-width:1.3;stroke-dasharray:6 5');Q.dot([L,a],COR.lr,7);Q.txt([L,a],'Log z',COR.lr,12,6);
+    ro.innerHTML=lerH('ln|z|',fx(L,2),'teal')+lerH('Arg z',fx(a,2)+' ('+fx(a*180/Math.PI,0)+'°)','accent')}
+  const c=cursor(s,'t',x=>{g=x;draw()},x=>x+'°');c.f();cursor(s,'r',x=>{r=x;draw()},x=>fx(x,1)).f();
+  $('[data-act=play]',s).addEventListener('click',()=>{stop&&stop();const g0=g>355?g-360:g;stop=animate(5000,u=>c.set(Math.round(g0+360*u)))});s._leave=()=>stop&&stop()}};
+W.exzw={init(s){exAleat(s,null,()=>{const base=pick([[6,1],[-6,1],[12,1],[3,1],[-3,1],[9,1],[0,2],[0,3],[6,2],[4,1],[2,1]]),[p,q]=pick([[0,1],[0,2],[0,-1],[1,1],[1,-1],[2,1],[0,-2],[2,-1]]),z=notavel(base[0],base[1]);
+  const w=giT(p,q),L=lnR(z.r2).replace('\\tfrac','\\frac'),R=Math.round(Math.sqrt(z.r2)),pf=R*R===z.r2,ln=pf?'\\ln'+R:'\\ln'+z.r2,cl=pf?Q(1):Q(1,2);/* Log z = cl·ln + iθ */
+  const zero=z.r2===1,th=Q(z.n,12),A=qmul(Q(p),cl),B=qmul(Q(-q),th),I1=qmul(Q(p),th),I2=qmul(Q(q),cl);
+  const re=somaT([[zero?0:A,ln],[B,'\\pi']]),im=somaT([[I1,'\\pi'],[zero?0:I2,ln]]);
+  const Lz=TX`${L==='0'?'':L}${z.n===0?'':piT(G(Q(0),th)).replace(/^(?!-)/,L==='0'?'':'+')}`;
+  const [pc,pB]=potR(z.r2,p),mod=(p&&!zero?raizT(pc*pc*pB):'')+(B.n?(p&&!zero?'\\,':'')+'e^{'+angT(B.n,B.d).replace(/\\frac\{(.*?)\}\{(.*?)\}/,'$1/$2')+'}':'')||'1';
+  let fim;if(im==='0')fim=mod;else if(zero||I2.n===0){const n12=I1.n*12/I1.d;const[c,d]=csT(n12);fim=(c==='0'?(mod==='1'?'':mod+'\\,')+'':'')+(c==='0'?(d==='1'?'i':'i'):d==='0'?mod:mod==='1'?c+(d[0]==='-'?d:'+'+d)+'\\,i':mod+'\\left('+c+(d[0]==='-'?d:'+'+d)+'\\,i\\right)');if(c==='0'&&d==='-1')fim='-'+fim;if(d==='0'&&c==='-1')fim='-'+fim}
+  else fim=(mod==='1'?'':mod)+'\\left(\\cos\\left('+im+'\\right)+i\\sen\\left('+im+'\\right)\\right)';
+  return{en:TX`Calcule \(${z.z.length>1?'('+z.z+')':z.z}^{${w}}\).`,
+    h:XS('1. Logaritmo principal da base',TX`\(|z|=${z.rT}\) e \(\Arg z=${z.aT}\), logo \[\Log z=${Lz||'0'}.\]`)
+     +XS('2. Multiplicar pelo expoente',TX`\[${w.length>2||p?'('+w+')':w}\left(${Lz||'0'}\right)=${re==='0'?'':re}${im==='0'?'':(re==='0'?'':'+')+'i\\left('+im+'\\right)'}\]`)
+     +XS('3. Exponencial',TX`\[${z.z.length>1?'('+z.z+')':z.z}^{${w}}=${fim}\]`,true)}})}};
+
+/* ---------- conjuntos ---------- */
+W.bola={init(s){const P=PlanoC($('svg.pl',s),[-3,3,-3,3],{marcas:1}),ro=$('[data-out=ro]',s),R=2;let z=[1,.8];
+  function draw(){P.clear();const m=Math.hypot(...z);P.circ([0,0],R,'fill:color-mix(in srgb,var(--blue) 12%,transparent);stroke:var(--blue);stroke-width:2.4;stroke-dasharray:7 6');P.txt([-1.55,-1.55],'Ω',COR.az,-26,14);
+    if(m<R-1e-9)P.circ(z,R-m,'fill:color-mix(in srgb,var(--accent) 20%,transparent);stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4');P.txt(z,'z','var(--ink)',11,-9);P.handle(z);
+    ro.innerHTML=m<R-1e-9?lerH('|z|',fx(m,2))+lerH('raio da bola',fx(R-m,2),'accent'):'<b>z está na fronteira ou fora: não pertence a Ω.</b>'}
+  dragPts(P,[{get:()=>z,set:p=>{const m=Math.hypot(...p);z=m>1.99?[p[0]*1.99/m,p[1]*1.99/m]:p}}],draw,false);draw()}};
+const coroaD=(P,a,b,st)=>S('path',{d:[b,a].map(r=>'M'+(200+r*P.U)+' '+P.Y(0)+'A'+r*P.U+' '+r*P.U+' 0 1 0 '+(200-r*P.U)+' '+P.Y(0)+'A'+r*P.U+' '+r*P.U+' 0 1 0 '+(200+r*P.U)+' '+P.Y(0)+'Z').join(''),style:st+';fill-rule:evenodd'},P.dyn);
+FIGS.coroa=v=>{const P=PlanoC(v,[-2.6,2.6,-2.6,2.6],{marcas:1});coroaD(P,1,2,'fill:color-mix(in srgb,var(--blue) 18%,transparent);stroke:var(--blue);stroke-width:2;stroke-dasharray:7 6');const L=[];for(let k=0;k<=40;k++){const a=Math.PI*(1.05-.95*k/40);L.push([1.5*Math.cos(a),1.5*Math.sin(a)])}P.path(L,'fill:none;stroke:var(--accent);stroke-width:2.6');P.dot(L[0],COR.lr,6);P.dot(L[40],COR.lr,6)};
+FIGS.duas=v=>{const P=PlanoC(v,[-1.6,4.6,-3.1,3.1],{marcas:1});[[0,0],[3,0]].forEach(c=>P.circ(c,1,'fill:color-mix(in srgb,var(--blue) 18%,transparent);stroke:var(--blue);stroke-width:2;stroke-dasharray:7 6'));P.seg([.3,.4],[2.7,.4],'stroke:var(--red);stroke-width:2.4;stroke-dasharray:6 5');P.dot([.3,.4],COR.lr,6);P.dot([2.7,.4],COR.lr,6);P.txt([1.5,.4],'sai do conjunto','var(--red)',-50,-12,null,'')};
+BANCOS.topo={gen(){const A=['Aberto','Fechado','Nem aberto nem fechado'],S2=['Conexo','Não é conexo'],a=1+rnd(3),b=a+1+rnd(2),c=nz(3),sc=giT(0,c),L=[
+  [TX`\(|z-${pn(a)}|\lt ${b}\)`,0,'A fronteira é a circunferência, que não pertence ao conjunto.'],[TX`\(|z${c<0?'+':'-'}${giT(0,Math.abs(c))}|\leq ${b}\)`,1,'Contém toda a fronteira, que é a circunferência.'],
+  [TX`\(${a}\leq|z|\lt ${b}\)`,2,TX`Contém a circunferência de raio \(${a}\), mas não a de raio \(${b}\).`],[TX`\(\Re z\geq ${c}\)`,1,'A reta que é a fronteira pertence ao conjunto.'],[TX`\(\Im z\lt ${c}\)`,0,'A reta que é a fronteira não pertence ao conjunto.'],
+  [TX`\(0\lt|z|\leq ${a}\)`,2,TX`Falta o ponto \(0\) da fronteira, mas a circunferência pertence ao conjunto.`],[TX`\(|z|=${a}\)`,1,'O conjunto é igual à sua fronteira, logo contém-na toda.'],[TX`\(\C\setminus\{${sc}\}\)`,0,'A fronteira é só o ponto retirado, que não pertence ao conjunto.'],
+  [TX`\(|z|\gt ${a}\)`,0,'A circunferência da fronteira não pertence ao conjunto.'],[TX`\(\Re z\gt 0\ \text{ e }\ \Im z\geq0\)`,2,'Contém uma das semirretas da fronteira, mas não a outra.'],
+  [TX`\(${a}\lt|z|\lt ${b}\)`,0,'É conexo: quaisquer dois pontos da coroa podem unir-se à volta do buraco.',S2],[TX`\(|\Re z|\gt ${a}\)`,1,TX`Tem duas componentes: \(\Re z\gt ${a}\) e \(\Re z\lt -${a}\).`,S2],[TX`\(\C\setminus\R_0^-\)`,0,'Pode unir-se qualquer par de pontos contornando a origem pela direita.',S2],
+  [TX`\(\C\setminus\R\)`,1,'Tem duas componentes: o semiplano de cima e o semiplano de baixo.',S2],[TX`\(\C\setminus\{0\}\)`,0,'Retirar um ponto não separa o plano.',S2],[TX`\(B_1(0)\cup B_1(${2+a})\)`,1,TX`Os dois discos não se tocam, porque a distância entre os centros é \(${2+a}\gt2\).`,S2]],it=pick(L);
+  return[(it[3]?'O conjunto dos \\(z\\in\\C\\) dado por ':'Classifique o conjunto dos \\(z\\in\\C\\) dado por ')+'<span class="nw">'+it[0]+(it[3]?'</span> é conexo?':'.</span>'),it[1],it[2],it[3]||A]}};
+
+/* ---------- limites ---------- */
+W.epsdel={init(s){const v=$$('svg.pl',s),z0=C(1,.5),w0=cmul(z0,z0),P=PlanoC(v[0],[-1,3,-1.5,2.5],{marcas:1}),Q=PlanoC(v[1],[-2.5,4,-2.25,4.25],{marcas:1}),m=cabs(z0);
+  cursor(s,'e',e=>{P.clear();Q.clear();const d=Math.sqrt(m*m+e)-m;P.pt(z0,COR.lr,5);P.circ(z0,d,'fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:2');P.rot(z0,'z₀',COR.lr,8,-8);
+    Q.circ(w0,e,'fill:color-mix(in srgb,var(--blue) 14%,transparent);stroke:var(--blue);stroke-width:2.2');const L=[];for(let k=0;k<=80;k++){const z=cadd(z0,cpol(d,2*Math.PI*k/80)),w=cmul(z,z);L.push([w.re,w.im])}Q.path(L,'fill:color-mix(in srgb,var(--accent) 26%,transparent);stroke:var(--accent);stroke-width:2',null,true);Q.pt(w0,COR.az,5);Q.rot(w0,'z₀²',COR.az,8,-8);
+    P.txt([-1,2.5],'δ = '+fx(d,2),COR.lr,14,24);Q.txt([-2.5,4.25],'ε = '+fx(e,1),COR.az,14,24)},e=>fx(e,1)).f()}};
+W.cam={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-2,2,-2,2],{marcas:1}),Q=PlanoC(v[1],[-1.6,1.6,-1.6,1.6],{marcas:1});let t=Math.PI/6,q=1,raf=0;
+  function draw(){P.clear();Q.clear();const u=[Math.cos(t),Math.sin(t)];P.line(u,'stroke:var(--muted);stroke-width:1.4;stroke-dasharray:6 5');P.dot([1.8*q*u[0],1.8*q*u[1]],COR.lr,7);P.txt([1.8*q*u[0],1.8*q*u[1]],'z',COR.lr,10,-8);arcoEm(P,[0,0],0,t,28,'stroke:var(--accent);stroke-width:2;fill:none');
+    Q.circ([0,0],1,FT+'stroke:var(--muted);stroke-width:1.3');Q.dot([Math.cos(2*t),-Math.sin(2*t)],COR.az,8);Q.txt([Math.cos(2*t)*1.25,-Math.sin(2*t)*1.25],fc(Math.cos(2*t),-Math.sin(2*t),2),COR.az,-34,6)}
+  cursor(s,'t',x=>{t=x*Math.PI/180;draw()},x=>x+'°').f();let t0=0;const loop=n=>{t0=t0||n;q=1-((n-t0)/2600)%1;draw();raf=requestAnimationFrame(loop)};
+  s._enter=()=>{if(!RM){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}};s._leave=()=>cancelAnimationFrame(raf)}};
+W.exlim={init(s){exAleat(s,[['fat','Indeterminação 0/0'],['pol','Em 0, com coordenadas polares']],t=>{
+  if(t==='fat'){const a=rnd(5)-2,b=nz(3),z0=giT(a,b),z1=giT(a,-b),N=polyT(1,-2*a,a*a+b*b,'z');return{en:TX`Calcule \(\displaystyle\lim_{z\to ${z0}}\frac{${N}}{${zm(G(a,b))}}\).`,
+    h:XS('1. Raízes do numerador',TX`\(${N}=0\) tem as raízes \(${z0}\) e \(${z1}\) (conjugadas, porque os coeficientes são reais).`)
+     +XS('2. Fatorizar e simplificar',TX`\[\frac{(${zm(G(a,b))})(${zm(G(a,-b))})}{${zm(G(a,b))}}=${zm(G(a,-b))}\qquad(z\neq ${z0})\]`)
+     +XS('3. Limite',TX`\[${a?'('+z0+')':z0}${a===0?sg(b).replace(/^([+-])1$/,'$1')+'i':clean('-('+z1+')')}=${giT(0,2*b)}\]`,true)}}
+  const F=[['\\dfrac{x^2}{|z|}','\\frac{r^2\\cos^2\\theta}{r}','r\\cos^2\\theta',1,'\\cos^2\\theta'],['\\dfrac{xy}{|z|^2}','\\frac{r^2\\cos\\theta\\sen\\theta}{r^2}','\\cos\\theta\\sen\\theta',0,['\\theta=0','0','\\theta=\\frac{\\pi}{4}','\\frac12']],
+   ['\\dfrac{\\conj z^{\\,2}}{|z|}','\\frac{r^2e^{-2i\\theta}}{r}','r\\,e^{-2i\\theta}',1,'e^{-2i\\theta}'],['\\dfrac{\\conj z^{\\,2}}{z^2}','\\frac{r^2e^{-2i\\theta}}{r^2e^{2i\\theta}}','e^{-4i\\theta}',0,['\\theta=0','1','\\theta=\\frac{\\pi}{4}','-1']],
+   ['\\dfrac{x^3-iy^3}{|z|^2}','\\frac{r^3\\cos^3\\theta-i\\,r^3\\sen^3\\theta}{r^2}','r\\left(\\cos^3\\theta-i\\sen^3\\theta\\right)',1,'\\cos^3\\theta-i\\sen^3\\theta'],['\\dfrac{z\\,|z|}{\\conj z}','\\frac{r\\,e^{i\\theta}\\,r}{r\\,e^{-i\\theta}}','r\\,e^{2i\\theta}',1,'e^{2i\\theta}'],
+   ['\\dfrac{\\Re z}{|z|}','\\frac{r\\cos\\theta}{r}','\\cos\\theta',0,['\\theta=0','1','\\theta=\\pi','-1']],['\\dfrac{x^2-y^2}{|z|^2}','\\frac{r^2(\\cos^2\\theta-\\sen^2\\theta)}{r^2}','\\cos^2\\theta-\\sen^2\\theta',0,['\\theta=0','1','\\theta=\\frac{\\pi}{2}','-1']],
+   ['\\dfrac{xy^2}{|z|^2}','\\frac{r^3\\cos\\theta\\sen^2\\theta}{r^2}','r\\cos\\theta\\sen^2\\theta',1,'\\cos\\theta\\sen^2\\theta'],['\\dfrac{z^2}{|z|^2}','\\frac{r^2e^{2i\\theta}}{r^2}','e^{2i\\theta}',0,['\\theta=0','1','\\theta=\\frac{\\pi}{2}','-1']],['\\dfrac{z\\,\\Im z}{|z|}','\\frac{r\\,e^{i\\theta}\\;r\\sen\\theta}{r}','r\\,e^{i\\theta}\\sen\\theta',1,'e^{i\\theta}\\sen\\theta']];
+  const f=pick(F);return{en:TX`Estude \(\displaystyle\lim_{z\to0}${f[0]}\), com \(z=x+iy\).`,
+    h:XS('1. Coordenadas polares',TX`Com \(z=re^{i\theta}\), \[${f[0].replace('\\dfrac','\\frac')}=${f[1]}=${f[2]}.\]`)
+     +(f[3]?XS('2. Majorar',TX`O fator \(${f[4]}\) é limitado, e \(r\to0\).`)+XS('3. Conclusão',TX`O limite existe e é \(0\), seja qual for a direção \(\theta\).`,true)
+      :XS('2. Comparar duas direções',TX`O resultado não depende de \(r\), só de \(\theta\): com \(${f[4][0]}\) dá \(${f[4][1]}\) e com \(${f[4][2]}\) dá \(${f[4][3]}\).`)+XS('3. Conclusão','Há duas direções com valores diferentes, logo o limite não existe.',true))}})}};
+
+/* ---------- funções com cores ---------- */
+W.cores={init(s){const cv=$('canvas',s),x=cv.getContext('2d'),N=cv.width,leg=$('[data-out=leg]',s);let feito=false,k='z';
+  const F={z:[z=>z,'\\(f(z)=z\\): serve de legenda. A cor de cada ponto é o argumento, por isso as cores dão uma volta completa à origem.'],q:[z=>cmul(z,z),'\\(f(z)=z^2\\): à volta de \\(0\\) as cores repetem-se duas vezes, porque o argumento duplica.'],i:[z=>cdiv(C(1),z),'\\(f(z)=\\frac1z\\): as cores rodam no sentido contrário, porque o argumento de \\(\\frac1z\\) é o simétrico do argumento de \\(z\\).'],e:[cexp,'\\(f(z)=e^z\\): faixas horizontais de cor que se repetem de \\(2\\pi\\) em \\(2\\pi\\) na vertical. É o período \\(2\\pi i\\).'],s:[csin,'\\(f(z)=\\sen z\\): os zeros estão no eixo real, em \\(k\\pi\\). Para cima e para baixo, o módulo cresce como uma exponencial.'],l:[clog,'\\(f(z)=\\Log z\\): vê-se um corte no semieixo real negativo, onde a função salta. O zero está em \\(z=1\\).']};
+  function pinta(){const f=F[k][0],im=x.createImageData(N,N),D=im.data;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const w=f(C(-3+6*(i+.5)/N,3-6*(j+.5)/N)),h=carg(w)/(2*Math.PI)*6,m=Math.log2(Math.max(1e-12,cabs(w))),b=.62+.38*(m-Math.floor(m)),q=4*(j*N+i);
+      const c=a=>{let t=((h+a)%6+6)%6;return t<1?t:t<3?1:t<4?4-t:0};D[q]=255*b*(.18+.8*c(2));D[q+1]=255*b*(.2+.72*c(0));D[q+2]=255*b*(.24+.74*c(4));D[q+3]=255}x.putImageData(im,0,0)}
+  segBtns($('[data-out=seg]',s),[['z','\\(z\\)'],['q','\\(z^2\\)'],['i','\\(\\frac1z\\)'],['e','\\(e^z\\)'],['s','\\(\\sen z\\)'],['l','\\(\\Log z\\)']],v=>{k=v;setTeX(leg,F[k][1]);pinta()});setTeX(leg,F.z[1]);
+  s._enter=()=>{if(!feito){feito=true;setTimeout(pinta,30)}}}};
+start();
+</script>
+</body>
+</html>

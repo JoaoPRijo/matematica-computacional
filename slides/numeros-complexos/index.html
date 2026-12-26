@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Matemática Computacional, Iscte Sintra: operações com números complexos, plano complexo, módulo e argumento, forma polar, fórmula de De Moivre, raízes, conjugado e conjuntos do plano. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
+<title>1. Números complexos · Matemática Computacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<style>
+table.casos tr{transition:background .25s}
+table.casos tr.hl td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.dcw .sobre{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.dcw canvas{touch-action:none}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-tema="1">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 1 · Licenciatura em MATD</p>
+      <h1>Números complexos</h1>
+      <p class="lead">Um conjunto de números onde a equação \(x^2+1=0\) tem solução. Vamos aprender a calcular com eles, a representá-los no plano e a obter potências e raízes de forma rápida.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="Pontos do plano a rodar à volta da origem"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:3em">Cada número complexo é um ponto do plano, e as operações passam a ter um significado geométrico.</span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:62em">
+    <ol class="plan duas">
+      <li data-go="sec-conjunto"><span><b>O conjunto dos números complexos</b><span class="small muted">Unidade imaginária, parte real e parte imaginária.</span></span></li>
+      <li data-go="sec-operacoes"><span><b>Operações na forma algébrica</b><span class="small muted">Soma, produto, divisão e potências de \(i\).</span></span></li>
+      <li data-go="sec-plano"><span><b>Módulo e argumento</b><span class="small muted">Plano complexo, módulo e argumento principal.</span></span></li>
+      <li data-go="sec-polar"><span><b>Forma polar</b><span class="small muted">A notação \(re^{i\theta}\), produto e quociente.</span></span></li>
+      <li data-go="sec-potencias"><span><b>Potências e raízes</b><span class="small muted">Fórmula de De Moivre e raízes de índice \(k\).</span></span></li>
+      <li data-go="sec-conjugado"><span><b>Conjugado e polinómios</b><span class="small muted">Conjugado, equações do 2.º grau e pares de raízes.</span></span></li>
+      <li data-go="sec-conjuntos"><span><b>Distância e conjuntos do plano</b><span class="small muted">Desigualdade triangular, circunferências, discos e retas.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Perguntas rápidas, flashcards, resumo e exercícios.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Uma identidade trigonométrica, uma demonstração e o conjunto de Mandelbrot.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> convém saber resolver equações do 2.º grau e recordar o seno, o cosseno e a tangente dos ângulos \(\frac{\pi}{6}\), \(\frac{\pi}{4}\) e \(\frac{\pi}{3}\).</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.1: O CONJUNTO DOS NÚMEROS COMPLEXOS -->
+<section class="slide secao" data-id="sec-conjunto" data-title="O conjunto dos números complexos" data-sec="O conjunto dos números complexos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.1</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 1 de 9</p>
+      <h1>O conjunto dos números complexos</h1>
+      <p class="lead">A equação \(x^2+1=0\) não tem soluções reais. Vamos construir um conjunto maior, onde passa a ter.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="equacoes" data-title="Equações que pedem novos números" data-sec="O conjunto dos números complexos">
+<div class="wrap">
+  <h2>Equações que pedem novos números</h2>
+<div class="cols mid">
+<div>
+<p>Os conjuntos de números foram sendo alargados para que certas equações passassem a ter solução.</p>
+<table class="vals trex">
+<tr><th>Equação</th><th>Solução</th><th>Conjunto</th></tr>
+<tr><td>\(x+3=1\)</td><td>\(x=-2\)</td><td>inteiros, \(\Z\)</td></tr>
+<tr class="step"><td>\(2x=1\)</td><td>\(x=\frac12\)</td><td>racionais, \(\mathbb Q\)</td></tr>
+<tr class="step"><td>\(x^2=2\)</td><td>\(x=\pm\sqrt2\)</td><td>reais, \(\R\)</td></tr>
+<tr class="step hl"><td>\(x^2=-1\)</td><td>nenhuma em \(\R\)</td><td>falta um conjunto</td></tr>
+</table>
+</div>
+<div>
+<div class="box ideia step"><span class="k">Ideia</span>Juntar aos números reais um novo número \(i\) que verifique \[i^2=-1\] e manter todas as regras habituais da soma e do produto.</div>
+<div class="box nota step"><span class="k">O que se ganha</span>No novo conjunto, todos os polinómios não constantes têm raízes. Este resultado chama-se <b>teorema fundamental da álgebra</b> e vai ser justificado no Tema 5.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="definicao" data-title="Definição do conjunto ℂ" data-sec="O conjunto dos números complexos">
+<div class="wrap">
+  <h2>Definição do conjunto \(\C\)</h2>
+<div class="box def"><span class="k">Números complexos</span>O conjunto \(\C\) dos números complexos é o conjunto \(\R^2\) dos pares de números reais, com as operações
+\[\begin{aligned}(a,b)+(c,d)&amp;=(a+c,\;b+d)\\(a,b)\cdot(c,d)&amp;=(ac-bd,\;ad+bc)\end{aligned}\]</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Exemplo: soma</span>\[(5,4)+(3,2)=(8,6)\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo: produto</span>\[(2,1)\cdot(-1,6)=(-2-6,\;12-1)=(-8,11)\]</div>
+</div>
+</div>
+<div class="box nota step"><span class="k">Observação</span>A soma é a dos vetores do plano. O produto é novo, e é ele que vai permitir resolver \(x^2=-1\).</div>
+</div>
+</section>
+
+<section class="slide" data-id="unidade-imaginaria" data-title="A unidade imaginária" data-sec="O conjunto dos números complexos">
+<div class="wrap">
+  <h2>A unidade imaginária</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Unidade imaginária</span>Identificamos o par \((a,0)\) com o número real \(a\) e chamamos <b>unidade imaginária</b> ao par
+\[i=(0,1).\]</div>
+<div class="box ex step"><span class="k">Cálculo de \(i^2\)</span>\[i^2=(0,1)\cdot(0,1)=(0-1,\;0+0)=(-1,0)=-1\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Escrever \((a,b)\) com \(i\)</span>\[a+ib=(a,0)+(0,1)\cdot(b,0)=(a,0)+(0,b)=(a,b)\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>Todo o número complexo se escreve na forma \(a+ib\), com \(a\) e \(b\) reais:
+\[\C=\{\az a+i\rx b:\ a,b\in\R\},\qquad i^2=-1.\] Daqui em diante usamos sempre esta forma, em vez dos pares.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="partes" data-title="Parte real e parte imaginária" data-sec="O conjunto dos números complexos">
+<div class="wrap">
+  <h2>Parte real e parte imaginária</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Definição</span>Se \(z=\az a+i\rx b\), com \(a,b\in\R\), então \(\az a\) é a <b>parte real</b> de \(z\) e \(\rx b\) é a <b>parte imaginária</b> de \(z\):
+\[\Re z=\az a,\qquad \Im z=\rx b.\]</div>
+<table class="vals step">
+<tr><th>\(z\)</th><th>\(\Re z\)</th><th>\(\Im z\)</th><th></th></tr>
+<tr><td>\(2+3i\)</td><td>\(\az2\)</td><td>\(\rx3\)</td><td></td></tr>
+<tr><td>\(4-i\)</td><td>\(\az4\)</td><td>\(\rx{-1}\)</td><td></td></tr>
+<tr><td>\(-5\)</td><td>\(\az{-5}\)</td><td>\(\rx0\)</td><td class="small muted">é um número real</td></tr>
+<tr><td>\(2i\)</td><td>\(\az0\)</td><td>\(\rx2\)</td><td class="small muted">é um imaginário puro</td></tr>
+</table>
+</div>
+<div>
+<div class="box erro step"><span class="k">Atenção</span>A parte imaginária é um número <b>real</b>: \(\Im(2+3i)=3\), e não \(3i\).</div>
+<div class="box prop step"><span class="k">Igualdade</span>Dois números complexos são iguais se e só se têm a mesma parte real e a mesma parte imaginária.</div>
+<div class="box ex step"><span class="k">Exemplo</span>Se \(x,y\in\R\) e \((x+y)+i(x-y)=5+i\), então
+\[\az{x+y=5}\quad\text{e}\quad\rx{x-y=1},\] ou seja, \(x=3\) e \(y=2\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.2: OPERAÇÕES NA FORMA ALGÉBRICA -->
+<section class="slide secao" data-id="sec-operacoes" data-title="Operações na forma algébrica" data-sec="Operações na forma algébrica">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.2</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 2 de 9</p>
+      <h1>Operações na forma algébrica</h1>
+      <p class="lead">Calcula-se com \(a+ib\) como se fosse um polinómio em \(i\). Só há uma regra nova: \(i^2=-1\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="somar-multiplicar" data-title="Somar e multiplicar" data-sec="Operações na forma algébrica">
+<div class="wrap">
+  <h2>Somar e multiplicar</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Regras</span>\[(a+ib)+(c+id)=(\az{a+c})+i(\rx{b+d})\] \[(a+ib)(c+id)=(\az{ac-bd})+i(\rx{ad+bc})\] Não é preciso decorar a segunda: basta usar a propriedade distributiva e trocar \(i^2\) por \(-1\).</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Escreva \((2+i)(-1+6i)\) na forma \(a+ib\).</div>
+<div class="box ex step"><span class="k">Passo 1: propriedade distributiva</span>\[(2+i)(-1+6i)=-2+12i-i+6\lr{i^2}\]</div>
+<div class="box ex step"><span class="k">Passo 2: usar \(i^2=-1\)</span>\[-2+12i-i+6\cdot(\lr{-1})\]</div>
+<div class="box ex step"><span class="k">Passo 3: juntar as partes</span>\[\az{(-2-6)}+i\rx{(12-1)}=-8+11i\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="dividir" data-title="Dividir números complexos" data-sec="Operações na forma algébrica">
+<div class="wrap">
+  <h2>Dividir números complexos</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Ideia</span>O produto \((c+id)(c-id)\) é sempre um número real:
+\[(c+id)(c-id)=c^2-i^2d^2=\tq{c^2+d^2}.\]</div>
+<div class="box prop step"><span class="k">Passos para dividir</span><ol><li>Multiplicar o numerador e o denominador por \(c-id\).</li><li>No denominador fica \(\tq{c^2+d^2}\), que é real.</li><li>Calcular o numerador e separar as partes real e imaginária.</li></ol></div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Escreva \(\dfrac1i\) e \(\dfrac{2+i}{1-i}\) na forma \(a+ib\).</div>
+<div class="box ex step"><span class="k">Resolução: primeira fração</span>\[\frac1i=\frac{1\cdot(-i)}{i\cdot(-i)}=\frac{-i}{1}=-i\]</div>
+<div class="box ex step"><span class="k">Resolução: segunda fração</span>\[\begin{aligned}\frac{2+i}{1-i}&amp;=\frac{(2+i)(1+i)}{(1-i)(1+i)}=\frac{2+2i+i+i^2}{\tq{1^2+1^2}}\\&amp;=\frac{1+3i}{\tq2}=\az{\frac12}+\rx{\frac32}i\end{aligned}\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-operacoes" data-title="Exercício aleatório: operações em ℂ" data-sec="Operações na forma algébrica" data-w="exop">
+<div class="wrap">
+  <h2>Exercício aleatório: operações em \(\C\)</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Faça primeiro os cálculos no papel e só depois avance nos passos.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="potencias-i" data-title="Potências de i" data-sec="Operações na forma algébrica" data-w="rodai">
+<div class="wrap">
+  <h2>Potências de \(i\)</h2>
+<div class="cols mid">
+<div>
+<table class="vals">
+<tr><th>\(i^0\)</th><th>\(i^1\)</th><th>\(i^2\)</th><th>\(i^3\)</th><th>\(i^4\)</th><th>\(i^5\)</th><th>\(i^6\)</th><th>\(i^7\)</th></tr>
+<tr><td>\(1\)</td><td>\(i\)</td><td>\(-1\)</td><td>\(-i\)</td><td>\(1\)</td><td>\(i\)</td><td>\(-1\)</td><td>\(-i\)</td></tr>
+</table>
+<div class="box prop step"><span class="k">Potências de \(i\)</span>As potências repetem-se de 4 em 4, porque \(i^4=1\). Se \(r\) é o resto da divisão de \(n\) por \(4\), então
+\[i^n=i^r.\]</div>
+<div class="box ex step"><span class="k">Exemplo</span>\(27=4\cdot6+\lr3\), logo \(i^{27}=i^{\lr3}=-i\).</div>
+<div class="box ex step"><span class="k">Exemplo: expoente negativo</span>\[i^{-5}=\frac1{i^5}=\frac1i=-i\]</div>
+</div>
+<div>
+<svg class="pl md" viewBox="0 0 400 400" aria-label="As quatro potências de i no plano"></svg>
+<div class="ctrl" style="justify-content:center"><button class="btn" data-act="menos">− 1</button><span class="mono" data-out="n" style="min-width:12em;text-align:center"></span><button class="btn primary" data-act="mais">+ 1</button></div>
+<div class="box nota"><span class="k">Como explorar</span>Aumente o expoente: cada multiplicação por \(i\) avança um quarto de volta.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-potencias-i" data-title="Exercício aleatório: simplificar com potências de i" data-sec="Operações na forma algébrica" data-w="expi">
+<div class="wrap">
+  <h2>Exercício aleatório: simplificar com potências de \(i\)</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Comece sempre por simplificar as potências de \(i\) e só depois faça a divisão.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.3: MÓDULO E ARGUMENTO -->
+<section class="slide secao" data-id="sec-plano" data-title="Módulo e argumento" data-sec="Módulo e argumento">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.3</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 3 de 9</p>
+      <h1>Módulo e argumento</h1>
+      <p class="lead">O número \(a+ib\) é o ponto \((a,b)\) do plano. A distância à origem e o ângulo com o eixo real também o identificam.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="plano-complexo" data-title="Plano complexo e módulo" data-sec="Módulo e argumento" data-w="planoz">
+<div class="wrap">
+  <h2>Plano complexo e módulo</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Plano complexo</span>O número \(z=\az a+i\rx b\) é representado pelo ponto \((\az a,\rx b)\). No eixo horizontal está a parte real e no vertical a parte imaginária.</div>
+<div class="box def step"><span class="k">Módulo</span>O <b>módulo</b> de \(z=\az a+i\rx b\) é a distância de \(z\) à origem:
+\[\tq{|z|}=\sqrt{\az a^2+\rx b^2}.\]</div>
+<div class="box ex step"><span class="k">Exemplo</span>\[|3+4i|=\sqrt{9+16}=5\qquad\text{e}\qquad|-2i|=\sqrt{0+4}=2\]</div>
+<div class="box nota step"><span class="k">Observação</span>Num triângulo retângulo, os catetos são menores ou iguais à hipotenusa: \(|\Re z|\le|z|\) e \(|\Im z|\le|z|\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="Ponto z que se pode arrastar no plano complexo"></svg>
+<div class="leituras" data-out="ro" style="justify-content:center"></div>
+<p class="tiny muted" style="text-align:center">Arraste o ponto \(z\).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="argumento" data-title="Argumento" data-sec="Módulo e argumento" data-w="voltas">
+<div class="wrap">
+  <h2>Argumento</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Argumento</span>Se \(z\neq0\), um <b>argumento</b> de \(z\) é um ângulo \(\lr\theta\) (em radianos), medido a partir do semieixo real positivo, tal que
+\[z=\tq{|z|}\cos\lr\theta+i\,\tq{|z|}\sen\lr\theta.\]</div>
+<div class="box prop step"><span class="k">Há infinitos argumentos</span>Se \(\lr\theta\) é um argumento de \(z\), também \(\lr\theta+2k\pi\) é, para qualquer \(k\in\Z\): dar uma volta completa leva ao mesmo ponto.</div>
+<div class="box def step"><span class="k">Argumento principal</span>O <b>argumento principal</b>, \(\Arg z\), é o único argumento que está no intervalo \(]-\pi,\pi]\). Escrevemos \(\arg z\) para um argumento qualquer.</div>
+<div class="box nota step"><span class="k">Notação</span>Outros autores usam outras notações, por exemplo \(\arg z\in[0,2\pi[\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="Argumentos do mesmo ponto com voltas completas"></svg>
+<div class="seg" data-out="seg" style="justify-content:center"></div>
+<div class="leituras" data-out="ro" style="justify-content:center"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="calcular-argumento" data-title="Como calcular o argumento principal" data-sec="Módulo e argumento" data-w="argcaso">
+<div class="wrap">
+  <h2>Como calcular o argumento principal</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Argumento principal de \(z=a+ib\neq0\)</span>
+<table class="vals casos" data-out="tab">
+<tr data-c="0"><td>\(a\gt 0\)</td><td>1.º ou 4.º quadrante</td><td>\(\tgi\!\left(\frac ba\right)\)</td></tr>
+<tr data-c="1"><td>\(a\lt 0,\ b\ge0\)</td><td>2.º quadrante</td><td>\(\tgi\!\left(\frac ba\right)+\pi\)</td></tr>
+<tr data-c="2"><td>\(a\lt 0,\ b\lt 0\)</td><td>3.º quadrante</td><td>\(\tgi\!\left(\frac ba\right)-\pi\)</td></tr>
+<tr data-c="3"><td>\(a=0,\ b\gt 0\)</td><td>semieixo imaginário positivo</td><td>\(\frac{\pi}2\)</td></tr>
+<tr data-c="4"><td>\(a=0,\ b\lt 0\)</td><td>semieixo imaginário negativo</td><td>\(-\frac{\pi}2\)</td></tr>
+</table></div>
+<div class="box erro step"><span class="k">Atenção</span>A calculadora dá \(\tgi\) em \(\left]-\frac\pi2,\frac\pi2\right[\), ou seja, só serve diretamente para o 1.º e o 4.º quadrantes. Represente sempre o ponto antes de calcular.</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="Ponto z e o caso da tabela que se aplica"></svg>
+<div class="leituras" data-out="ro" style="justify-content:center"></div>
+<p class="tiny muted" style="text-align:center">Arraste \(z\): a linha da tabela que se aplica fica destacada.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-argumento" data-title="Exemplo: módulo e argumento no 1.º quadrante" data-sec="Módulo e argumento">
+<div class="wrap">
+  <h2>Exemplo: módulo e argumento no 1.º quadrante</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule o módulo e o argumento principal de \(z=2+2\sqrt3\,i\).</div>
+<div class="box ex step"><span class="k">Passo 1: módulo</span>\[\tq{|z|}=\sqrt{2^2+(2\sqrt3)^2}=\sqrt{4+12}=\tq4\]</div>
+<div class="box ex step"><span class="k">Passo 2: quadrante</span>\(a=2\gt 0\) e \(b=2\sqrt3\gt 0\): 1.º quadrante. Não é preciso corrigir o ângulo.</div>
+<div class="box ex step"><span class="k">Passo 3: argumento</span>\[\lr{\Arg z}=\tgi\!\left(\frac{2\sqrt3}2\right)=\tgi(\sqrt3)=\lr{\frac\pi3}\]</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="arg1" role="img" aria-label="O ponto 2 + 2√3 i, no 1.º quadrante"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-argumento-2" data-title="Exemplo: argumento no 3.º quadrante" data-sec="Módulo e argumento">
+<div class="wrap">
+  <h2>Exemplo: argumento no 3.º quadrante</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule o módulo e o argumento principal de \(z=-1-i\).</div>
+<div class="box ex step"><span class="k">Passo 1: módulo</span>\[\tq{|z|}=\sqrt{(-1)^2+(-1)^2}=\tq{\sqrt2}\]</div>
+<div class="box ex step"><span class="k">Passo 2: quadrante</span>\(a\lt 0\) e \(b\lt 0\): 3.º quadrante. É preciso subtrair \(\pi\).</div>
+<div class="box ex step"><span class="k">Passo 3: argumento</span>\[\lr{\Arg z}=\tgi\!\left(\frac{-1}{-1}\right)-\pi=\frac\pi4-\pi=\lr{-\frac{3\pi}4}\]</div>
+<div class="box nota step"><span class="k">Verificação</span>Sem a correção, obtinha-se \(\frac\pi4\), que é o argumento do ponto simétrico, \(1+i\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="arg2" role="img" aria-label="O ponto −1 − i, no 3.º quadrante, e o ponto simétrico 1 + i"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-argumento" data-title="Exercício aleatório: argumento principal" data-sec="Módulo e argumento" data-w="banco" data-set="arg">
+<div class="wrap">
+  <h2>Exercício aleatório: argumento principal</h2>
+<div class="cols c64">
+<div>
+<div class="panel">
+      <div class="qf" data-out="q" style="min-height:4.5em"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+</div>
+<div>
+<div class="box nota"><span class="k">Ângulos mais usados</span>
+<table class="vals">
+<tr><th>\(\alpha\)</th><th>\(0\)</th><th>\(\frac\pi6\)</th><th>\(\frac\pi4\)</th><th>\(\frac\pi3\)</th><th>\(\frac\pi2\)</th></tr>
+<tr><td>\(\sen\alpha\)</td><td>\(0\)</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(1\)</td></tr>
+<tr><td>\(\cos\alpha\)</td><td>\(1\)</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td><td>\(0\)</td></tr>
+<tr><td>\(\tan\alpha\)</td><td>\(0\)</td><td>\(\frac{\sqrt3}3\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>n.d.</td></tr>
+</table></div>
+<div class="box ideia"><span class="k">Sugestão</span>Imagine o ponto no plano. O quadrante elimina logo quase todas as opções.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.4: FORMA POLAR -->
+<section class="slide secao" data-id="sec-polar" data-title="Forma polar" data-sec="Forma polar">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.4</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 4 de 9</p>
+      <h1>Forma polar</h1>
+      <p class="lead">Um número complexo não nulo fica determinado pelo módulo e por um argumento. É a forma mais prática para multiplicar e dividir.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="forma-polar" data-title="Forma polar" data-sec="Forma polar" data-w="euler">
+<div class="wrap">
+  <h2>Forma polar</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Notação \(e^{i\theta}\)</span>Para \(\theta\in\R\), escrevemos \[e^{i\lr\theta}=\az{\cos\lr\theta}+i\,\rx{\sen\lr\theta}.\] É o ponto da circunferência de centro \(0\) e raio \(1\) com argumento \(\lr\theta\).</div>
+<div class="box def step"><span class="k">Forma polar</span>Se \(\tq r=|z|\) e \(\lr\theta\) é um argumento de \(z\ne0\), então
+\[z=\tq r\,e^{i\lr\theta}.\] A forma \(z=a+ib\) chama-se <b>forma cartesiana</b> (ou algébrica).</div>
+<div class="box ex step"><span class="k">Exemplo</span>Para \(z=1+i\): \(|z|=\sqrt2\) e \(\Arg z=\frac\pi4\), logo \(z=\sqrt2\,e^{i\pi/4}\).</div>
+<div class="box nota step"><span class="k">Igualdade na forma polar</span>\(r_1e^{i\theta_1}=r_2e^{i\theta_2}\) (com \(r_1,r_2\gt 0\)) se e só se \(r_1=r_2\) e \(\theta_1-\theta_2=2k\pi\), com \(k\in\Z\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="O ponto da circunferência unitária com argumento teta"></svg>
+<div class="cursores"><label><span>argumento \(\theta\)</span><input type="range" data-in="t" min="-12" max="12" step="1" value="4"><b data-out="vt"></b></label></div>
+<div class="leituras" data-out="ro" style="justify-content:center"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-polar" data-title="Exemplo: passar para a forma polar" data-sec="Forma polar">
+<div class="wrap">
+  <h2>Exemplo: passar para a forma polar</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Escreva \(z=-\sqrt3-i\) na forma polar.</div>
+<div class="box ex step"><span class="k">Passo 1: módulo</span>\[\tq{|z|}=\sqrt{(-\sqrt3)^2+(-1)^2}=\sqrt{3+1}=\tq2\]</div>
+<div class="box ex step"><span class="k">Passo 2: argumento</span>3.º quadrante:
+\[\lr{\Arg z}=\tgi\!\left(\frac{-1}{-\sqrt3}\right)-\pi=\frac\pi6-\pi=\lr{-\frac{5\pi}6}\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[z=\tq2\,e^{-i\lr{5\pi/6}}\] Também se pode escrever \(2\,e^{i7\pi/6}\), porque \(-\frac{5\pi}6+2\pi=\frac{7\pi}6\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="pol1" role="img" aria-label="O ponto −√3 − i com o módulo e o argumento"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="polar-eixos" data-title="Forma polar dos pontos dos eixos" data-sec="Forma polar">
+<div class="wrap">
+  <h2>Forma polar dos pontos dos eixos</h2>
+<div class="cols mid">
+<div>
+<div class="box ideia"><span class="k">Ideia</span>Quando \(z\) está num dos eixos, não é preciso calcular nada: basta ver a figura.</div>
+<table class="vals trex step">
+<tr><th>\(z\)</th><th>módulo</th><th>\(\Arg z\)</th><th>forma polar</th></tr>
+<tr><td>\(5\)</td><td>\(\tq5\)</td><td>\(\lr0\)</td><td>\(5\,e^{i0}\)</td></tr>
+<tr><td>\(2i\)</td><td>\(\tq2\)</td><td>\(\lr{\frac\pi2}\)</td><td>\(2\,e^{i\pi/2}\)</td></tr>
+<tr><td>\(-5\)</td><td>\(\tq5\)</td><td>\(\lr{\pi}\)</td><td>\(5\,e^{i\pi}\)</td></tr>
+<tr><td>\(-2i\)</td><td>\(\tq2\)</td><td>\(\lr{-\frac\pi2}\)</td><td>\(2\,e^{-i\pi/2}\)</td></tr>
+</table>
+<div class="box erro step"><span class="k">Atenção</span>O módulo nunca é negativo. O sinal de \(-5\) está no argumento: \(-5=5\,e^{i\pi}\). Em particular, \(e^{i\pi}=-1\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="eixos" role="img" aria-label="Os pontos 5, 2i, −5 e −2i nos eixos"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-polar" data-title="Exercício aleatório: forma polar e forma cartesiana" data-sec="Forma polar" data-w="expol">
+<div class="wrap">
+  <h2>Exercício aleatório: forma polar e forma cartesiana</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Confirme sempre o quadrante com um pequeno desenho.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="produto-polar" data-title="Produto e quociente na forma polar" data-sec="Forma polar">
+<div class="wrap">
+  <h2>Produto e quociente na forma polar</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Produto e quociente</span>Se \(z_1=\tq{r_1}e^{i\lr{\theta_1}}\) e \(z_2=\tq{r_2}e^{i\lr{\theta_2}}\), então
+\[z_1z_2=\tq{r_1r_2}\,e^{i(\lr{\theta_1+\theta_2})}\] e, se \(z_2\neq0\), \[\frac{z_1}{z_2}=\tq{\frac{r_1}{r_2}}\,e^{i(\lr{\theta_1-\theta_2})}.\]</div>
+<div class="box ideia step"><span class="k">Em palavras</span>No produto, multiplicam-se os módulos e somam-se os argumentos. No quociente, dividem-se os módulos e subtraem-se os argumentos.</div>
+</div>
+<div>
+<div class="box nota step"><span class="k">Justificação do produto</span>Multiplicando \(\cos\theta_1+i\sen\theta_1\) por \(\cos\theta_2+i\sen\theta_2\), obtém-se
+\[\az{(\cos\theta_1\cos\theta_2-\sen\theta_1\sen\theta_2)}\] \[+\,i\,\rx{(\sen\theta_1\cos\theta_2+\cos\theta_1\sen\theta_2)},\] que são as fórmulas do cosseno e do seno da soma:
+\[\az{\cos(\theta_1+\theta_2)}+i\,\rx{\sen(\theta_1+\theta_2)}.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-produto-polar" data-title="Exemplo: produto e quociente" data-sec="Forma polar">
+<div class="wrap">
+  <h2>Exemplo: produto e quociente</h2>
+<div class="box erro"><span class="k">Enunciado</span>Calcule, na forma polar, o produto e o quociente de \(z_1=1+i\) por \(z_2=1+\sqrt3\,i\).</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: forma polar</span>\[z_1=\tq{\sqrt2}\,e^{i\lr{\pi/4}},\qquad z_2=\tq2\,e^{i\lr{\pi/3}}\]</div>
+<div class="box ex step"><span class="k">Passo 2: produto</span>\[z_1z_2=\tq{\sqrt2\cdot2}\;e^{i\left(\lr{\frac\pi4+\frac\pi3}\right)}=2\sqrt2\,e^{i7\pi/12}\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: quociente</span>\[\frac{z_1}{z_2}=\tq{\frac{\sqrt2}2}\;e^{i\left(\lr{\frac\pi4-\frac\pi3}\right)}=\frac{\sqrt2}2\,e^{-i\pi/12}\]</div>
+<div class="box nota step"><span class="k">Observação</span>Na forma polar bastou somar e subtrair frações. Na forma cartesiana seria preciso multiplicar e dividir com quatro parcelas.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="rodar-esticar" data-title="Interpretação geométrica: multiplicar é rodar e esticar" data-sec="Forma polar" data-w="rodar">
+<div class="wrap">
+  <h2>Interpretação geométrica: multiplicar é rodar e esticar</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Multiplicar por \(w=\tq r\,e^{i\lr\theta}\)</span>Cada ponto \(z\) roda um ângulo \(\lr\theta\) à volta da origem e a sua distância à origem fica multiplicada por \(\tq r\).</div>
+<div class="cursores"><label><span>módulo \(r\)</span><input type="range" data-in="r" min="0.4" max="1.6" step="0.1" value="1"><b data-out="vr"></b></label>
+<label><span>argumento \(\theta\)</span><input type="range" data-in="t" min="-12" max="12" step="1" value="6"><b data-out="vt"></b></label></div>
+<div class="ctrl"><button class="btn primary" data-act="play">▶ Multiplicar por \(w\)</button><button class="btn" data-act="i">\(w=i\)</button><button class="btn" data-act="m">\(w=-1\)</button></div>
+<div class="leituras" data-out="ro"></div>
+<div class="box nota"><span class="k">Como explorar</span>Com \(r=1\) a figura só roda. Com \(\theta=0\) só aumenta ou diminui. O caso \(w=i\) roda \(90^\circ\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="Uma figura e a sua imagem quando se multiplica por w"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.5: POTÊNCIAS E RAÍZES -->
+<section class="slide secao" data-id="sec-potencias" data-title="Potências e raízes" data-sec="Potências e raízes">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.5</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 5 de 9</p>
+      <h1>Potências e raízes</h1>
+      <p class="lead">Na forma polar, uma potência calcula-se num só passo. O caminho inverso dá todas as raízes de um número complexo.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="de-moivre" data-title="Fórmula de De Moivre" data-sec="Potências e raízes">
+<div class="wrap">
+  <h2>Fórmula de De Moivre</h2>
+<div class="cols">
+<div>
+<div class="box ideia"><span class="k">Ideia</span>Elevar a \(k\) é multiplicar \(k\) fatores iguais: os módulos multiplicam-se e os argumentos somam-se.
+\[z^2=\tq{r^2}e^{i\lr{2\theta}},\qquad z^3=\tq{r^3}e^{i\lr{3\theta}},\ \dots\]</div>
+<div class="box prop step"><span class="k">Fórmula de De Moivre</span>Se \(z=\tq r\,e^{i\lr\theta}\) e \(k\in\N\), então \[z^k=\tq{r^k}\,e^{i\lr{k\theta}}.\] Com \(r=1\): \((\cos\theta+i\sen\theta)^k=\cos(k\theta)+i\sen(k\theta)\).</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule \((1+i)^8\).</div>
+<div class="box ex step"><span class="k">Passo 1: forma polar</span>\[1+i=\tq{\sqrt2}\,e^{i\lr{\pi/4}}\]</div>
+<div class="box ex step"><span class="k">Passo 2: fórmula de De Moivre</span>\[(1+i)^8=\tq{(\sqrt2)^8}\,e^{i\lr{8\cdot\pi/4}}=\tq{16}\,e^{i\lr{2\pi}}\]</div>
+<div class="box ex step"><span class="k">Passo 3: forma cartesiana</span>\(2\pi\) é uma volta completa, logo \(e^{i2\pi}=1\) e \[(1+i)^8=16.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-potencias" data-title="Exercício aleatório: potências" data-sec="Potências e raízes" data-w="expot">
+<div class="wrap">
+  <h2>Exercício aleatório: potências</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Passe para a forma polar, aplique a fórmula de De Moivre e reduza o ângulo ao intervalo \(]-\pi,\pi]\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-raizes" data-title="Exemplo: raízes cúbicas de i" data-sec="Potências e raízes">
+<div class="wrap">
+  <h2>Exemplo: raízes cúbicas de \(i\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine todos os números complexos \(w\) tais que \(w^3=i\).</div>
+<div class="box ex step"><span class="k">Passo 1: forma polar</span>Escrevemos \(w=\tq\rho\,e^{i\lr\varphi}\) e \(i=\tq1\,e^{i\lr{\pi/2}}\). A equação passa a
+\[\tq{\rho^3}\,e^{i\lr{3\varphi}}=\tq1\,e^{i\lr{\pi/2}}.\]</div>
+<div class="box ex step"><span class="k">Passo 2: comparar</span>Os módulos são iguais e os argumentos diferem de um múltiplo de \(2\pi\):
+\[\tq{\rho^3=1},\qquad\lr{3\varphi=\frac\pi2+2j\pi}.\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: resolver</span>\[\tq{\rho=1},\qquad\lr{\varphi=\frac{\pi/2+2j\pi}3}\]</div>
+<div class="box ex step"><span class="k">Passo 4: dar valores a \(j\)</span><table class="vals"><tr><th>\(j\)</th><th>\(\varphi\)</th><th>\(w\)</th></tr>
+<tr><td>\(0\)</td><td>\(\lr{\frac\pi6}\)</td><td>\(\frac{\sqrt3}2+\frac12i\)</td></tr>
+<tr><td>\(1\)</td><td>\(\lr{\frac{5\pi}6}\)</td><td>\(-\frac{\sqrt3}2+\frac12i\)</td></tr>
+<tr><td>\(2\)</td><td>\(\lr{\frac{3\pi}2}\)</td><td>\(-i\)</td></tr></table></div>
+<div class="box nota step"><span class="k">Conclusão</span>Com \(j=3\) obtém-se \(\frac\pi6+2\pi\), que é outra vez a primeira. Há exatamente três raízes cúbicas.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="raizes" data-title="Raízes de índice k" data-sec="Potências e raízes" data-w="polig">
+<div class="wrap">
+  <h2>Raízes de índice \(k\)</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Raízes de índice \(k\)</span>Se \(z=\tq r\,e^{i\lr\theta}\neq0\) e \(k\in\N\), há exatamente \(k\) números \(w\) com \(w^k=z\):
+\[w_j=\tq{\sqrt[k]r}\;e^{i\lr{\frac{\theta+2j\pi}k}},\qquad j=0,1,\dots,k-1.\]</div>
+<div class="box prop step"><span class="k">Interpretação geométrica</span>As raízes estão na circunferência de centro \(0\) e raio \(\tq{\sqrt[k]r}\), separadas por ângulos iguais a \(\lr{\frac{2\pi}k}\). Para \(k\ge3\) são os vértices de um polígono regular.</div>
+<div class="cursores"><label><span>índice \(k\)</span><input type="range" data-in="k" min="2" max="8" step="1" value="5"><b data-out="vk"></b></label>
+<label><span>módulo \(r\) de \(z\)</span><input type="range" data-in="r" min="0.2" max="2" step="0.1" value="1"><b data-out="vr"></b></label>
+<label><span>argumento de \(z\)</span><input type="range" data-in="t" min="-12" max="12" step="1" value="0"><b data-out="vt"></b></label></div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="Raízes de índice k nos vértices de um polígono regular"></svg>
+<div class="leituras" data-out="ro" style="justify-content:center"></div>
+<p class="tiny muted" style="text-align:center">A laranja, o número \(z\). A azul, as raízes.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-raizes-2" data-title="Exemplo: resolver uma equação com raízes" data-sec="Potências e raízes">
+<div class="wrap">
+  <h2>Exemplo: resolver uma equação com raízes</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Resolva a equação \(z^4+16=0\) em \(\C\).</div>
+<div class="box ex step"><span class="k">Passo 1: isolar a potência</span>\[z^4=-16=\tq{16}\,e^{i\lr\pi}\]</div>
+<div class="box ex step"><span class="k">Passo 2: fórmula das raízes com \(k=4\)</span>\[z_j=\tq{\sqrt[4]{16}}\;e^{i\lr{\frac{\pi+2j\pi}4}}=\tq2\,e^{i\lr{\frac{(2j+1)\pi}4}},\qquad j=0,1,2,3\]</div>
+<div class="box ex step"><span class="k">Passo 3: forma cartesiana</span>Os argumentos são \(\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4\), logo as soluções são
+\[\sqrt2+\sqrt2i,\ \ -\sqrt2+\sqrt2i,\ \ -\sqrt2-\sqrt2i,\ \ \sqrt2-\sqrt2i.\]</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="raiz4" role="img" aria-label="As quatro soluções de z⁴ = −16, vértices de um quadrado"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-raizes" data-title="Exercício aleatório: raízes" data-sec="Potências e raízes" data-w="exrz">
+<div class="wrap">
+  <h2>Exercício aleatório: raízes</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">O número de raízes é sempre igual ao índice. Antes do último passo, tente marcar as raízes no plano: ficam igualmente espaçadas numa circunferência.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.6: CONJUGADO E POLINÓMIOS -->
+<section class="slide secao" data-id="sec-conjugado" data-title="Conjugado e polinómios" data-sec="Conjugado e polinómios">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.6</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 6 de 9</p>
+      <h1>Conjugado e polinómios</h1>
+      <p class="lead">Trocar o sinal da parte imaginária é uma operação simples, que explica a divisão e a forma das raízes dos polinómios reais.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="conjugado" data-title="Conjugado" data-sec="Conjugado e polinómios" data-w="conj">
+<div class="wrap">
+  <h2>Conjugado</h2>
+<div class="cols mid">
+<div>
+<div class="box def"><span class="k">Conjugado</span>O <b>conjugado</b> de \(z=a+ib\) é \[\conj z=a-ib.\] No plano, é o ponto simétrico em relação ao eixo real. Na forma polar, se \(z=re^{i\theta}\), então \(\conj z=re^{-i\theta}\).</div>
+<div class="box prop step"><span class="k">Propriedades</span>Para quaisquer \(z,w\in\C\):
+\[z\conj z=|z|^2,\qquad\conj{z+w}=\conj z+\conj w,\qquad\conj{z\,w}=\conj z\;\conj w,\] \[\az{\Re z}=\frac{z+\conj z}2,\qquad\rx{\Im z}=\frac{z-\conj z}{2i}.\]</div>
+<div class="box nota step"><span class="k">Justificação de \(z\conj z=|z|^2\)</span>\((a+ib)(a-ib)=a^2+b^2\). É por isso que, na divisão, se multiplica pelo conjugado do denominador: \(\dfrac1z=\dfrac{\conj z}{|z|^2}\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="O ponto z e o seu conjugado, simétricos em relação ao eixo real"></svg>
+<div class="leituras" data-out="ro" style="justify-content:center"></div>
+<p class="tiny muted" style="text-align:center">Arraste o ponto \(z\).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="segundo-grau" data-title="Equações do 2.º grau com discriminante negativo" data-sec="Conjugado e polinómios">
+<div class="wrap">
+  <h2>Equações do 2.º grau com discriminante negativo</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Fórmula resolvente em \(\C\)</span>Se \(a,b,c\in\R\) e \(\Delta=b^2-4ac\lt 0\), as soluções de \(az^2+bz+c=0\) são
+\[z=\frac{-b\pm i\sqrt{|\Delta|}}{2a},\] porque \((i\sqrt{|\Delta|})^2=-|\Delta|=\Delta\).</div>
+<div class="box erro step"><span class="k">Enunciado</span>Resolva \(z^2+2z+5=0\).</div>
+<div class="box ex step"><span class="k">Resolução</span>\[z=\frac{-2\pm\sqrt{4-20}}2=\frac{-2\pm4i}2=-1\pm2i\]</div>
+<div class="box nota step"><span class="k">Observação</span>As duas soluções são conjugadas uma da outra.</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="quad" role="img" aria-label="As soluções −1+2i e −1−2i, simétricas em relação ao eixo real"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="raizes-conjugadas" data-title="Raízes de polinómios com coeficientes reais" data-sec="Conjugado e polinómios">
+<div class="wrap">
+  <h2>Raízes de polinómios com coeficientes reais</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Raízes aos pares</span>Seja \(p\) um polinómio com coeficientes <b>reais</b>. Se \(p(z)=0\), então \(p(\conj z)=0\): as raízes não reais aparecem aos pares de conjugados.</div>
+<div class="box nota step"><span class="k">Justificação</span>Com coeficientes reais, o conjugado de uma soma de parcelas \(a_kz^k\) é a soma de \(a_k\conj z^{\,k}\), logo \(\conj{p(z)}=p(\conj z)\). Se \(p(z)=0\), então \(p(\conj z)=\conj0=0\).</div>
+<div class="box nota step"><span class="k">Observação</span>Um polinómio de grau \(n\) tem \(n\) raízes em \(\C\), contando as repetidas.</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Verifique que \(1+i\) é raiz de \(p(z)=z^3-z^2+2\) e determine as outras raízes.</div>
+<div class="box ex step"><span class="k">Passo 1: verificar</span>\((1+i)^2=2i\) e \((1+i)^3=-2+2i\), logo \(p(1+i)=-2+2i-2i+2=0\).</div>
+<div class="box ex step"><span class="k">Passo 2: usar o conjugado</span>Os coeficientes são reais, logo \(1-i\) também é raiz. As duas dão o fator
+\[(z-1-i)(z-1+i)=(z-1)^2+1=z^2-2z+2.\]</div>
+<div class="box ex step"><span class="k">Passo 3: fatorizar</span>\(p(z)=(z^2-2z+2)(z+1)\). As raízes são \(1+i\), \(1-i\) e \(-1\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-polinomios" data-title="Exercício aleatório: raízes de polinómios" data-sec="Conjugado e polinómios" data-w="expoly">
+<div class="wrap">
+  <h2>Exercício aleatório: raízes de polinómios</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">No 3.º grau, a raiz dada e a conjugada formam um fator do 2.º grau com coeficientes reais.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.7: DISTÂNCIA E CONJUNTOS DO PLANO -->
+<section class="slide secao" data-id="sec-conjuntos" data-title="Distância e conjuntos do plano" data-sec="Distância e conjuntos do plano">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.7</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 7 de 9</p>
+      <h1>Distância e conjuntos do plano</h1>
+      <p class="lead">O módulo de uma diferença é uma distância. Com ele descrevem-se circunferências, discos e retas.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="desigualdade-triangular" data-title="Propriedades do módulo" data-sec="Distância e conjuntos do plano" data-w="triang">
+<div class="wrap">
+  <h2>Propriedades do módulo</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Propriedades</span>Para quaisquer \(z,w\in\C\):<ol><li>\(|z|\ge0\), e \(|z|=0\) se e só se \(z=0\);</li><li>\(|zw|=|z|\,|w|\);</li><li>\(|z+w|\le|z|+|w|\) (<b>desigualdade triangular</b>).</li></ol></div>
+<div class="box nota step"><span class="k">Interpretação geométrica</span>Num triângulo, cada lado é menor ou igual à soma dos outros dois. Há igualdade quando \(z\) e \(w\) têm a mesma direção e o mesmo sentido.</div>
+<div class="box erro step"><span class="k">Atenção</span>Em \(\C\) não há ordem: não faz sentido escrever \(z\lt w\). Só se comparam módulos, que são números reais.</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="Triângulo com lados z, w e z + w"></svg>
+<div class="leituras" data-out="ro" style="justify-content:center"></div>
+<p class="tiny muted" style="text-align:center">Arraste \(z\) e \(z+w\).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="distancia" data-title="Distância, circunferências e discos" data-sec="Distância e conjuntos do plano">
+<div class="wrap">
+  <h2>Distância, circunferências e discos</h2>
+<div class="cols mid">
+<div>
+<div class="box prop"><span class="k">Distância</span>\(|z-w|\) é a distância entre os pontos \(z\) e \(w\).</div>
+<div class="box prop step"><span class="k">Conjuntos definidos por uma distância</span><table class="vals">
+<tr><td>\(|z-a|=r\)</td><td>circunferência de centro \(a\) e raio \(r\)</td></tr>
+<tr><td>\(|z-a|\lt r\)</td><td>interior dessa circunferência (disco)</td></tr>
+<tr><td>\(|z-a|\gt r\)</td><td>exterior dessa circunferência</td></tr></table></div>
+<div class="box erro step"><span class="k">Enunciado</span>Descreva os conjuntos \(|z-1|=2\) e \(|z+i|\leq1\).</div>
+<div class="box ex step"><span class="k">Resolução</span>\(|z-\lr1|=\tq2\): circunferência de centro \(1\) e raio \(2\).<br>\(|z+i|=|z-(\lr{-i})|\leq\tq1\): disco de centro \(-i\) e raio \(1\), com a fronteira.</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="circ2" role="img" aria-label="Circunferência de centro 1 e raio 2 e disco de centro −i e raio 1"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-mediatriz" data-title="Exemplo: pontos à mesma distância de dois pontos" data-sec="Distância e conjuntos do plano">
+<div class="wrap">
+  <h2>Exemplo: pontos à mesma distância de dois pontos</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Descreva o conjunto \(\{z\in\C:\ |z-i|=|z+1|\}\).</div>
+<div class="box ex step"><span class="k">Interpretação</span>São os pontos à mesma distância de \(\lr i\) e de \(\lr{-1}\), ou seja, a mediatriz do segmento que une esses dois pontos.</div>
+<div class="box ex step"><span class="k">Confirmação com \(z=x+iy\)</span>\[x^2+(y-1)^2=(x+1)^2+y^2\] \[x^2+y^2-2y+1=x^2+2x+1+y^2\] \[-2y=2x\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>É a reta \(y=-x\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="medi" role="img" aria-label="Mediatriz do segmento entre i e −1"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-regiao" data-title="Exemplo: região definida por duas condições" data-sec="Distância e conjuntos do plano">
+<div class="wrap">
+  <h2>Exemplo: região definida por duas condições</h2>
+<div class="cols mid">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Represente no plano o conjunto \(\{z\in\C:\ \Re z\gt 1\ \text{e}\ |z|\lt 2\}\).</div>
+<div class="box ex step"><span class="k">Passo 1: primeira condição</span>\(\Re z\gt 1\): pontos à direita da reta vertical \(x=1\), sem a reta.</div>
+<div class="box ex step"><span class="k">Passo 2: segunda condição</span>\(|z|\lt 2\): interior da circunferência de centro \(0\) e raio \(2\).</div>
+<div class="box ex step"><span class="k">Passo 3: interseção</span>São os pontos que verificam as duas condições. As fronteiras desenham-se a tracejado, porque não pertencem ao conjunto.</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="regiao" role="img" aria-label="Parte do disco de raio 2 à direita da reta x = 1"></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-conjuntos" data-title="Exercício aleatório: identificar o conjunto" data-sec="Distância e conjuntos do plano" data-w="conjuntos">
+<div class="wrap">
+  <h2>Exercício aleatório: identificar o conjunto</h2>
+<div class="cols mid">
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="Conjunto do plano complexo a identificar"></svg>
+<p class="tiny muted" style="text-align:center">Linha cheia: a fronteira pertence ao conjunto. Tracejado: não pertence.</p>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Que condição define o conjunto a azul?</div>
+<div class="qopts" data-out="opts"></div>
+<div class="fb" data-out="fb"></div>
+<div class="ctrl"><button class="btn primary" data-act="new">Novo conjunto</button><span class="mono small muted" data-out="score"></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.8: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.8</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 8 de 9</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas" data-title="Perguntas rápidas: números complexos" data-sec="Resumo e treino" data-w="mcq" data-set="geral">
+<div class="wrap">
+  <h2>Perguntas rápidas: números complexos</h2>
+<div class="panel">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3.2em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">Anterior</button><button class="btn primary" data-act="next">Pergunta seguinte</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+<div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto vale \(i^2\)?</div></div><div class="fc-b"><div>\(-1\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a parte imaginária de \(4-7i\)?</div></div><div class="fc-b"><div>\(-7\) (um número real, sem o \(i\)).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se escreve \(\dfrac1i\) na forma \(a+ib\)?</div></div><div class="fc-b"><div>\(-i\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula \(i^n\)?</div></div><div class="fc-b"><div>Usa-se o resto \(r\) da divisão de \(n\) por \(4\): \(i^n=i^r\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula \(|a+ib|\)?</div></div><div class="fc-b"><div>\(\sqrt{a^2+b^2}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Em que intervalo está o argumento principal?</div></div><div class="fc-b"><div>\(]-\pi,\pi]\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a forma polar de \(-1\)?</div></div><div class="fc-b"><div>\(e^{i\pi}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se multiplica na forma polar?</div></div><div class="fc-b"><div>Multiplicam-se os módulos e somam-se os argumentos.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz a fórmula de De Moivre?</div></div><div class="fc-b"><div>\((re^{i\theta})^k=r^ke^{ik\theta}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quantas raízes de índice \(5\) tem \(z\neq0\)?</div></div><div class="fc-b"><div>Cinco, nos vértices de um pentágono regular.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>A que é igual \(z\conj z\)?</div></div><div class="fc-b"><div>\(|z|^2\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Se \(2-3i\) é raiz de um polinómio real, que outra raiz tem?</div></div><div class="fc-b"><div>\(2+3i\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Forma cartesiana</h3><p class="small">\(z=a+ib\) com \(i^2=-1\). \(\Re z=a\) e \(\Im z=b\). Para dividir, multiplica-se pelo conjugado do denominador.</p></div>
+<div class="card" style="--c:var(--teal)"><h3>Módulo e argumento</h3><p class="small">\(|z|=\sqrt{a^2+b^2}\). \(\Arg z\in\,]-\pi,\pi]\): \(\tgi\left(\frac ba\right)\) com correção de \(\pm\pi\) quando \(a\lt 0\).</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Forma polar</h3><p class="small">\(z=re^{i\theta}\), com \(e^{i\theta}=\cos\theta+i\sen\theta\). No produto, multiplicam-se os módulos e somam-se os argumentos.</p></div>
+<div class="card" style="--c:var(--green)"><h3>Potências e raízes</h3><p class="small">\(z^k=r^ke^{ik\theta}\). As \(k\) raízes são \(\sqrt[k]r\,e^{i(\theta+2j\pi)/k}\), com \(j=0,\dots,k-1\).</p></div>
+<div class="card" style="--c:var(--purple)"><h3>Conjugado</h3><p class="small">\(\conj z=a-ib\) e \(z\conj z=|z|^2\). Com coeficientes reais, as raízes não reais aparecem aos pares de conjugados.</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Conjuntos</h3><p class="small">\(|z-w|\) é a distância. \(|z-a|=r\) é uma circunferência, \(|z-a|=|z-b|\) é uma mediatriz. \(|z+w|\le|z|+|w|\).</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols c64">
+<div>
+<div class="box erro"><span class="k">1. Operações</span>Escreva na forma \(a+ib\):<div class="alineas"><span>a) \((2+3i)(1-i)\)</span><span>b) \(\dfrac{1+2i}{3-4i}\)</span><span>c) \((1+i)^2\)</span><span>d) \(i^{27}+i^{-5}\)</span></div></div>
+<div class="box erro"><span class="k">2. Forma polar</span>Escreva na forma polar:<div class="alineas"><span>a) \(-1+i\)</span><span>b) \(-\sqrt3+i\)</span><span>c) \(-2i\)</span><span>d) \(-5\)</span></div></div>
+<div class="box erro"><span class="k">3. Potências e raízes</span><div class="alineas"><span>a) Calcule \((1-\sqrt3\,i)^6\).</span><span>b) Determine as raízes cúbicas de \(-8\) e represente-as.</span></div></div>
+<div class="box erro"><span class="k">4. Polinómios</span>Resolva \(z^2-4z+13=0\). Sabendo que \(2i\) é raiz de \(p(z)=z^3-3z^2+4z-12\), determine as outras raízes.</div>
+</div>
+<div>
+<div class="box nota solucoes step"><span class="k">Soluções (para confirmar)</span><ol class="small"><li>a) \(5+i\); b) \(-\frac15+\frac25i\); c) \(2i\); d) \(-i-i=-2i\).</li><li>a) \(\sqrt2\,e^{i3\pi/4}\); b) \(2\,e^{i5\pi/6}\); c) \(2\,e^{-i\pi/2}\); d) \(5\,e^{i\pi}\).</li><li>a) \(64\); b) \(1+\sqrt3\,i\), \(-2\) e \(1-\sqrt3\,i\).</li><li>\(2\pm3i\). As outras raízes são \(-2i\) e \(3\).</li></ol></div>
+<div class="box ideia"><span class="k">Exercícios aleatórios</span><a data-go="aleatorio-operacoes" href="#aleatorio-operacoes">Operações</a>, <a data-go="aleatorio-potencias-i" href="#aleatorio-potencias-i">potências de \(i\)</a>, <a data-go="aleatorio-polar" href="#aleatorio-polar">forma polar</a>, <a data-go="aleatorio-potencias" href="#aleatorio-potencias">potências</a>, <a data-go="aleatorio-raizes" href="#aleatorio-raizes">raízes</a> e <a data-go="aleatorio-polinomios" href="#aleatorio-polinomios">polinómios</a> geram sempre exemplos novos.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">5. Soma de potências</span>Calcule \(1+i+i^2+\dots+i^{10}\).</div>
+<div class="box erro"><span class="k">6. Partes real e imaginária</span>Se \(z=x+iy\neq1\), escreva as partes real e imaginária de \(\dfrac{z}{z-1}\) em função de \(x\) e \(y\).</div>
+<div class="box erro"><span class="k">7. Raízes de índice 5</span>Sejam \(z=2+2\sqrt3\,i\) e \(w=3\,e^{i4\pi/3}\). Determine as raízes de índice \(5\) de \(\dfrac zw\).</div>
+</div>
+<div>
+<div class="box erro"><span class="k">8. Conjuntos</span>Descreva geometricamente:<div class="alineas"><span>a) \(|z-2+i|=3\)</span><span>b) \(|z|=|z-2|\)</span><span>c) \(1\lt |z|\leq2\)</span></div></div>
+<div class="box erro"><span class="k">9. Verdadeiro ou falso</span>Indique, justificando, se a afirmação é verdadeira para todos os \(z,w\in\C\):<div class="alineas"><span>a) \(|z+w|=|z|+|w|\)</span><span>b) Se \(|z|=1\), então \(\dfrac1z=\conj z\).</span><span>c) \(\Re(zw)=\Re z\,\Re w\)</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota solucoes"><span class="k">Soluções (para confirmar)</span><ol start="5"><li>Cada quatro potências consecutivas somam \(0\). Sobram \(i^8+i^9+i^{10}=1+i-1=i\).</li><li>Multiplicando pelo conjugado do denominador: \(\Re\dfrac z{z-1}=\dfrac{x^2-x+y^2}{(x-1)^2+y^2}\) e \(\Im\dfrac z{z-1}=\dfrac{-y}{(x-1)^2+y^2}\).</li><li>\(z=4\,e^{i\pi/3}\), logo \(\dfrac zw=\dfrac43e^{-i\pi}\). As raízes são \(\sqrt[5]{\dfrac43}\;e^{i(-\pi+2j\pi)/5}\), com \(j=0,1,2,3,4\).</li><li>a) Circunferência de centro \(2-i\) e raio \(3\). b) Reta vertical \(x=1\). c) Coroa circular entre as circunferências de raios \(1\) e \(2\), com a de raio \(2\) incluída.</li><li>a) Falso: com \(z=1\) e \(w=-1\), \(|z+w|=0\) e \(|z|+|w|=2\). b) Verdadeiro: \(\dfrac1z=\dfrac{\conj z}{|z|^2}=\conj z\). c) Falso: com \(z=w=i\), \(\Re(zw)=-1\) e \(\Re z\,\Re w=0\).</li></ol></div>
+</div>
+</section>
+
+<!-- SECÇÃO 1.9: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">1.9</p>
+    <div>
+      <p class="kicker">Tema 1 · Secção 9 de 9</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: como a fórmula de De Moivre dá identidades trigonométricas, porque é que a desigualdade triangular é verdadeira e um conjunto famoso criado com números complexos.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="cosseno-triplo" data-title="Aplicação: uma fórmula para cos(3θ)" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Aplicação: uma fórmula para \(\cos(3\theta)\)</h2>
+<div class="box erro"><span class="k">Objetivo</span>Mostrar que \(\cos(3\theta)=4\cos^3\theta-3\cos\theta\) com a fórmula de De Moivre. Abreviamos \(c=\cos\theta\) e \(s=\sen\theta\).</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: fórmula de De Moivre</span>\[(c+is)^3=\az{\cos(3\theta)}+i\,\rx{\sen(3\theta)}\]</div>
+<div class="box ex step"><span class="k">Passo 2: desenvolver o cubo</span>\[c^3+3c^2(is)+3c(is)^2+(is)^3\] \[=\az{(c^3-3cs^2)}+i\,\rx{(3c^2s-s^3)}\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: igualar as partes reais</span>\[\cos(3\theta)=c^3-3cs^2\]</div>
+<div class="box ex step"><span class="k">Passo 4: usar \(s^2=1-c^2\)</span>\[\cos(3\theta)=c^3-3c(1-c^2)=4c^3-3c\]</div>
+<div class="box prop step"><span class="k">Observação</span>As partes imaginárias dão, sem mais trabalho, \(\sen(3\theta)=3\sen\theta-4\sen^3\theta\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-triangular" data-title="Demonstração: desigualdade triangular" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: desigualdade triangular</h2>
+<div class="box erro"><span class="k">Objetivo</span>Mostrar que \(|z+w|\le|z|+|w|\) para quaisquer \(z,w\in\C\).</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: elevar ao quadrado</span>\[|z+w|^2=(z+w)(\conj z+\conj w)=|z|^2+z\conj w+\conj zw+|w|^2\]</div>
+<div class="box ex step"><span class="k">Passo 2: juntar as parcelas do meio</span>\(\conj zw\) é o conjugado de \(z\conj w\), e a soma de um número com o seu conjugado é o dobro da parte real:
+\[z\conj w+\conj zw=2\Re(z\conj w)\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: majorar</span>A parte real nunca é maior do que o módulo:
+\[2\Re(z\conj w)\le2|z\conj w|=2|z||w|\]</div>
+<div class="box ex step"><span class="k">Passo 4: concluir</span>\[|z+w|^2\le|z|^2+2|z||w|+|w|^2=(|z|+|w|)^2\] Como os dois lados são positivos, basta aplicar a raiz quadrada.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mandelbrot" data-title="Aplicação: o conjunto de Mandelbrot" data-sec="Explorar em casa" data-w="mandel">
+<div class="wrap">
+  <h2>Aplicação: o conjunto de Mandelbrot</h2>
+<div class="cols c46 mid">
+<div>
+<p>Escolhe-se um número \(c\in\C\), começa-se em \(z_0=0\) e repete-se
+\[z_{n+1}=z_n^2+c.\]</p>
+<div class="box prop"><span class="k">Regra</span>Se os pontos \(z_0,z_1,z_2,\dots\) nunca se afastam muito da origem, \(c\) pertence ao conjunto de Mandelbrot (zona escura). Se \(|z_n|\) passar de \(2\), os pontos afastam-se para sempre e \(c\) fica de fora.</div>
+<div class="box nota"><span class="k">Como explorar</span>Clique na figura, ou arraste, para escolher \(c\). A linha une os primeiros pontos \(z_1,z_2,\dots\) As cores indicam quantos passos são precisos para ultrapassar \(|z|=2\).</div>
+<div class="leituras" data-out="ro"></div>
+<div class="ctrl"><button class="btn" data-act="a">\(c=-1\)</button><button class="btn" data-act="b">\(c=i\)</button><button class="btn" data-act="c">\(c=\frac12\)</button></div>
+</div>
+<div>
+<div class="dcw" style="max-width:min(100%,62vh)"><canvas width="420" height="420" aria-label="Conjunto de Mandelbrot"></canvas><svg class="sobre" viewBox="0 0 400 400"></svg></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
+Object.assign(MCQS,{
+ geral:[
+  ["Qual é a parte imaginária de \\(z=(2-i)^2\\)?", ["\\(4\\)", "\\(-4i\\)", "\\(-4\\)", "\\(3\\)"], 2, "\\((2-i)^2=4-4i+i^2=3-4i\\). A parte imaginária é o número real \\(-4\\)."],
+  ["\\(\\dfrac{5}{1+2i}\\) é igual a…", ["\\(1-2i\\)", "\\(5-10i\\)", "\\(1+2i\\)", "\\(\\frac53\\)"], 0, "\\(\\dfrac{5(1-2i)}{(1+2i)(1-2i)}=\\dfrac{5(1-2i)}5=1-2i\\)."],
+  ["\\(i^{102}\\) é igual a…", ["\\(1\\)", "\\(i\\)", "\\(-1\\)", "\\(-i\\)"], 2, "\\(102=4\\cdot25+2\\), logo \\(i^{102}=i^2=-1\\)."],
+  ["O argumento principal de \\(-3+3i\\) é…", ["\\(-\\frac\\pi4\\)", "\\(\\frac\\pi4\\)", "\\(\\frac{3\\pi}4\\)", "\\(-\\frac{3\\pi}4\\)"], 2, "O ponto está no 2.º quadrante: \\(\\tgi(-1)+\\pi=-\\frac\\pi4+\\pi=\\frac{3\\pi}4\\)."],
+  ["A forma polar de \\(-4\\) é…", ["\\(-4\\,e^{i0}\\)", "\\(4\\,e^{i\\pi}\\)", "\\(4\\,e^{-i\\pi/2}\\)", "\\(-4\\,e^{i\\pi}\\)"], 1, "O módulo é \\(4\\) e o argumento é \\(\\pi\\). O módulo nunca é negativo."],
+  ["Multiplicar por \\(-i\\) corresponde a rodar…", ["\\(90^\\circ\\) no sentido positivo", "\\(90^\\circ\\) no sentido negativo", "\\(180^\\circ\\)", "\\(45^\\circ\\) no sentido negativo"], 1, "\\(-i=e^{-i\\pi/2}\\): o módulo é \\(1\\) e o argumento é \\(-\\frac\\pi2\\)."],
+  ["\\(\\left(\\sqrt2\\,e^{i\\pi/8}\\right)^4\\) é igual a…", ["\\(4\\)", "\\(-4i\\)", "\\(4i\\)", "\\(\\sqrt2\\,i\\)"], 2, "\\((\\sqrt2)^4\\,e^{i4\\pi/8}=4\\,e^{i\\pi/2}=4i\\)."],
+  ["As raízes quadradas de \\(-9\\) são…", ["\\(3\\) e \\(-3\\)", "só \\(3i\\)", "\\(3i\\) e \\(-3i\\)", "não existem"], 2, "\\((3i)^2=(-3i)^2=-9\\). Um número não nulo tem sempre duas raízes quadradas."],
+  ["Um polinómio do 3.º grau com coeficientes reais tem as raízes \\(1+2i\\) e \\(4\\). A terceira raiz é…", ["\\(-4\\)", "\\(1-2i\\)", "\\(-1-2i\\)", "não se pode saber"], 1, "As raízes não reais aparecem aos pares de conjugados."],
+  ["O conjunto \\(|z+2i|=1\\) é…", ["a circunferência de centro \\(2i\\) e raio \\(1\\)", "a circunferência de centro \\(-2i\\) e raio \\(1\\)", "o disco de centro \\(-2i\\) e raio \\(1\\)", "a reta \\(y=-2\\)"], 1, "\\(|z+2i|=|z-(-2i)|\\) é a distância de \\(z\\) ao ponto \\(-2i\\)."]]});
+
+const COR={az:'var(--blue)',rx:'var(--purple)',tq:'var(--teal)',lr:'var(--accent)',cz:'var(--muted)',vd:'var(--green)'};
+const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
+/* número inteiro complexo entre parênteses, quando tem duas parcelas */
+const pc=(a,b)=>a&&b?'('+giT(a,b)+')':(a<0||b<0?'('+giT(a,b)+')':giT(a,b));
+
+/* ---------- capa: um quadrado de pontos a rodar ---------- */
+W.capa={init(s){const P=PlanoC($('svg.pl',s),[-2.6,2.6,-2.6,2.6]);let raf=0,t0=0;
+  const N=['z','iz','−z','−iz'],K=[COR.az,COR.lr,COR.tq,COR.rx];
+  function draw(t){P.clear();const th=.55+t*.00025,r=1.75,V=[0,1,2,3].map(k=>cpol(r,th+k*Math.PI/2));
+    P.circ([0,0],r,'fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 6;opacity:.7');
+    P.path(V.map(v=>[v.re,v.im]),'fill:color-mix(in srgb,var(--blue) 8%,transparent);stroke:var(--blue);stroke-width:1.4;opacity:.8',null,true);
+    V.forEach((v,k)=>P.vet(v,K[k],3,N[k]))}
+  const loop=n=>{t0=t0||n;draw(n-t0);raf=requestAnimationFrame(loop)};draw(0);
+  s._enter=()=>{if(!RM){cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}};s._leave=()=>cancelAnimationFrame(raf)}};
+
+/* ---------- operações ---------- */
+W.exop={init(s){const T=[['prod','Produto'],['div','Divisão'],['quad','Quadrado']];
+  exAleat(s,T,t=>{const a=nz(5),b=nz(5),c=nz(4),d=nz(4);
+    if(t==='prod'){const p=[a*c,a*d,b*c,b*d];return{en:TX`Escreva \(${pc(a,b)}${pc(c,d)}\) na forma \(a+ib\).`,
+      h:XS('1. Propriedade distributiva',TX`\[${pc(a,b)}${pc(c,d)}=${p[0]}${sg(p[1]).replace(/^([+-])1$/,'$1')}i${sg(p[2]).replace(/^([+-])1$/,'$1')}i${sg(p[3]).replace(/^([+-])1$/,'$1')}\,\lr{i^2}\]`)
+       +XS('2. Usar \\(i^2=-1\\)',TX`\[${p[0]}${sg(p[1]).replace(/^([+-])1$/,'$1')}i${sg(p[2]).replace(/^([+-])1$/,'$1')}i${p[3]<0?'+'+(-p[3]):'-'+p[3]}\]`)
+       +XS('3. Juntar as partes',TX`\[${pc(a,b)}${pc(c,d)}=${giT(p[0]-p[3],p[1]+p[2])}\] Parte real \(\az{${p[0]-p[3]}}\) e parte imaginária \(\rx{${p[1]+p[2]}}\).`,true)}}
+    if(t==='quad'){return{en:TX`Escreva \(${pc(a,b)}^2\) na forma \(a+ib\).`,
+      h:XS('1. Quadrado de uma soma',TX`\[${pc(a,b)}^2=${pn(a)}^2+2\cdot${pn(a)}\cdot${pn(b)}\,i+${pn(b)}^2\,\lr{i^2}\]`)
+       +XS('2. Usar \\(i^2=-1\\)',TX`\[=${a*a}${sg(2*a*b)}i-${b*b}\]`)
+       +XS('3. Juntar as partes',TX`\[${pc(a,b)}^2=${giT(a*a-b*b,2*a*b)}\]`,true)}}
+    const n=c*c+d*d,re=a*c+b*d,im=b*c-a*d,z=gdiv(G(a,b),G(c,d));
+    return{en:TX`Escreva \(\dfrac{${giT(a,b)}}{${giT(c,d)}}\) na forma \(a+ib\).`,
+      h:XS('1. Multiplicar pelo conjugado do denominador',TX`O sinal da parte imaginária do denominador troca: \[\frac{${giT(a,b)}}{${giT(c,d)}}=\frac{${pc(a,b)}${pc(c,-d)}}{${pc(c,d)}${pc(c,-d)}}\]`)
+       +XS('2. Denominador',TX`\[${pc(c,d)}${pc(c,-d)}=${pn(c)}^2+${pn(d)}^2=\tq{${n}}\]`)
+       +XS('3. Numerador',TX`\[${pc(a,b)}${pc(c,-d)}=${giT(re,im)}\]`)
+       +XS('4. Separar as partes',TX`\[\frac{${giT(re,im)}}{${n}}=${qT(z.re)}${z.im.n<0?'':'+'}${qT(z.im)}\,i\]`.replace(/^(\\\[.*=)0\+/,'$1').replace(/\+0\\,i/,''),true)}})}};
+
+/* ---------- potências de i ---------- */
+W.rodai={init(s){const P=PlanoC($('svg.pl',s),[-1.7,1.7,-1.7,1.7],{eixos:null}),o=$('[data-out=n]',s);let n=1,a=Math.PI/2,stop=null;
+  const L=['1','i','−1','−i'],V=[[1,0],[0,1],[-1,0],[0,-1]],E=['i⁰, i⁴, i⁸, …','i¹, i⁵, i⁹, …','i², i⁶, i¹⁰, …','i³, i⁷, i¹¹, …'];
+  function draw(){P.clear();P.circ([0,0],1,'fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 6');
+    const r=((n%4)+4)%4;V.forEach((v,k)=>{P.dot(v,k===r?COR.lr:COR.az,k===r?8:5);
+      const D=[[14,-10],[14,-8],[-32,-10],[14,20]][k];P.txt(v,L[k],k===r?COR.lr:'var(--ink)',D[0],D[1])});
+    P.txt([1,0],'i⁰, i⁴, …','var(--muted)',-6,24,null,'');P.txt([0,1],'i, i⁵, …','var(--muted)',34,-8,null,'');P.txt([-1,0],'i², i⁶, …','var(--muted)',-54,24,null,'');P.txt([0,-1],'i³, i⁷, …','var(--muted)',42,20,null,'');
+    P.arrow([0,0],[Math.cos(a),Math.sin(a)],COR.lr,3,'');o.innerHTML='i<sup>'+String(n).replace('-','−')+'</sup> = <b>'+L[r]+'</b>'}
+  const vai=d=>{stop&&stop();const a0=n*Math.PI/2;n+=d;stop=animate(450,u=>{a=a0+d*Math.PI/2*ease(u);draw()})};
+  $('[data-act=mais]',s).addEventListener('click',()=>vai(1));$('[data-act=menos]',s).addEventListener('click',()=>vai(-1));draw()}};
+
+W.expi={init(s){const R=['1','i','-1','-i'],pot=n=>((n%4)+4)%4;
+  const passo=n=>{const r=pot(n);if(n<0)return TX`\(i^{${n}}=\dfrac{1}{i^{${-n}}}=\dfrac1{${R[pot(-n)]}}=${R[r]}\)`;return TX`\(${n}=4\cdot${(n-r)/4}+${r}\), logo \(i^{${n}}=i^{${r}}=${R[r]}\).`};
+  exAleat(s,[['pot','Só potências'],['frac','Fração']],t=>{
+    if(t==='pot'){const n=9+rnd(90),m=-(3+rnd(20)),c=nz(4),x=[[1,0],[0,1],[-1,0],[0,-1]],u=x[pot(n)],v=x[pot(m)];
+      return{en:TX`Simplifique \(i^{${n}}${sg(c).replace(/^([+-])1$/,'$1')}\,i^{${m}}\).`,
+        h:XS('1. Primeira potência',passo(n))+XS('2. Segunda potência',passo(m))+XS('3. Juntar',TX`\[i^{${n}}${sg(c).replace(/^([+-])1$/,'$1')}\,i^{${m}}=${R[pot(n)]}${sg(c)}\cdot(${R[pot(m)]})=${giT(u[0]+c*v[0],u[1]+c*v[1])}\]`,true)}}
+    const n=2*(4+rnd(12))+1,a=nz(4),b=nz(3),c=nz(3),d=nz(3),r=pot(n),q=r===1?1:-1,num=[a,b*q],z=gdiv(G(num[0],num[1]),G(c,d));
+    return{en:TX`Escreva \(\dfrac{${a}${sg(b).replace(/^([+-])1$/,'$1')}\,i^{${n}}}{${giT(c,d)}}\) na forma \(a+ib\).`,
+      h:XS('1. Simplificar a potência',passo(n))
+       +XS('2. Substituir',TX`\[\frac{${giT(num[0],num[1])}}{${giT(c,d)}}\]`)
+       +XS('3. Multiplicar pelo conjugado do denominador',TX`\[\frac{${pc(num[0],num[1])}${pc(c,-d)}}{${pn(c)}^2+${pn(d)}^2}=\frac{${giT(num[0]*c+num[1]*d,num[1]*c-num[0]*d)}}{${c*c+d*d}}\]`)
+       +XS('4. Resultado',TX`\[${z.re.n===0?'':qT(z.re)}${z.im.n===0?(z.re.n===0?'0':''):(z.im.n<0?'':(z.re.n===0?'':'+'))+(qT(z.im)==='1'?'i':qT(z.im)==='-1'?'-i':qT(z.im)+'\\,i')}\]`,true)}})}};
+
+/* ---------- plano complexo, argumento ---------- */
+W.planoz={init(s){const P=PlanoC($('svg.pl',s),[-5,5,-5,5],{marcas:1}),ro=$('[data-out=ro]',s);let z=[3,2];
+  function draw(){P.clear();const[a,b]=z,r=Math.hypot(a,b);
+    P.seg([a,0],[a,b],'stroke:var(--purple);stroke-width:2.4');P.seg([0,b],[a,b],'stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4');
+    P.seg([0,0],[a,0],'stroke:var(--blue);stroke-width:4');P.seg([0,0],z,'stroke:var(--teal);stroke-width:3');
+    if(Math.abs(a)>.5)P.txt([a/2,0],'a',COR.az,-4,b>=0?22:-10);if(Math.abs(b)>.5)P.txt([a,b/2],'b',COR.rx,a>=0?10:-20,6);
+    if(r>1)P.txt([a/2,b/2],'|z|',COR.tq,a*b>=0?-30:8,a*b>=0?-8:-8);P.txt(z,'z','var(--ink)',a>=0?12:-22,b>=0?-10:20);P.handle(z);
+    ro.innerHTML=lerH('z',fc(a,b,Number.isInteger(a)&&Number.isInteger(b)?0:2))+lerH('|z|',fx(r,2),'teal')}
+  dragPts(P,[{get:()=>z,set:p=>{z=p}}],draw);draw()}};
+
+W.voltas={init(s){const P=PlanoC($('svg.pl',s),[-3,3,-3,3]),ro=$('[data-out=ro]',s),th=Math.PI/3,z=cpol(2.1,th);let k=0;
+  function draw(){P.clear();const T=th+2*Math.PI*k,L=[],n=160;P.vet(z,COR.tq,3,'z');
+    for(let j=0;j<=n;j++){const a=T*j/n,r=.55+.22*Math.abs(a)/(2*Math.PI)*1.6;L.push([r*Math.cos(a),r*Math.sin(a)])}
+    P.path(L,'fill:none;stroke:var(--accent);stroke-width:2.4');
+    const f=a=>{const r=.55+.22*Math.abs(a)/(2*Math.PI)*1.6;return[r*Math.cos(a),r*Math.sin(a)]};if(T>=0)P.seta(f,T-.06,COR.lr);else P.seta(t=>f(-t),-T-.06,COR.lr);
+    ro.innerHTML=lerH('θ','π/3'+(k?(k>0?' + ':' − ')+(Math.abs(k)===1?'':Math.abs(k)+'·')+'2π':'')+(k?' = '+angX(1+6*k,3):''),'accent')+(k===0?'<b>é o argumento principal</b>':'<span>mesmo ponto, outro argumento</span>')}
+  segBtns($('[data-out=seg]',s),[[-1,'uma volta para trás'],[0,'argumento principal'],[1,'mais uma volta'],[2,'mais duas voltas']],v=>{k=v;draw()},0);draw()}};
+
+W.argcaso={init(s){const P=PlanoC($('svg.pl',s),[-4,4,-4,4]),ro=$('[data-out=ro]',s),rs=$$('[data-c]',s);let z=[-2,1.5];
+  function draw(){P.clear();const[a,b]=z,r=Math.hypot(a,b),c=r<1e-9?-1:a>0?0:a<0?(b>=0?1:2):b>0?3:4,t=Math.atan2(b,a);rs.forEach(x=>x.classList.toggle('hl',+x.dataset.c===c));
+    if(c>=0){P.seg([0,0],z,'stroke:var(--teal);stroke-width:3');arcoEm(P,[0,0],0,t,46,'stroke:var(--accent);stroke-width:2.6;fill:none');
+      if(c===1||c===2){P.seg([0,0],[-a,-b],'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 5');const u=Math.atan(b/a);arcoEm(P,[0,0],0,u,30,'stroke:var(--muted);stroke-width:2;stroke-dasharray:3 3;fill:none')}
+      P.txt([Math.cos(t/2)*62/P.U,Math.sin(t/2)*62/P.U],'θ',COR.lr,-6,6)}
+    P.txt(z,'z','var(--ink)',a>=0?12:-22,b>=0?-10:20);P.handle(z);
+    ro.innerHTML=c<0?'<span>Em z = 0 o argumento não está definido.</span>':lerH('z',fc(a,b,2))+(a!==0?lerH('tan⁻¹(b/a)',fx(Math.atan(b/a),2)):'')+lerH('Arg z',fx(t,2)+' ('+fx(t*180/Math.PI,0)+'°)','accent')}
+  dragPts(P,[{get:()=>z,set:p=>{z=p}}],draw);draw()}};
+
+/* ---------- figuras dos exemplos ---------- */
+function figPolar(svg,box,z,o){o=o||{};const P=PlanoC(svg,box,{marcas:1}),t=Math.atan2(z[1],z[0]);
+  P.seg([z[0],0],z,'stroke:var(--purple);stroke-width:2.2;stroke-dasharray:5 4');P.seg([0,0],[z[0],0],'stroke:var(--blue);stroke-width:4');
+  P.arrow([0,0],z,COR.tq,3,'');arcoEm(P,[0,0],0,t,o.r||44,'stroke:var(--accent);stroke-width:2.6;fill:none');
+  P.txt([Math.cos(t/2)*(o.r||44)/P.U,Math.sin(t/2)*(o.r||44)/P.U],o.a||'θ',COR.lr,o.ax==null?10:o.ax,o.ay==null?2:o.ay);P.txt(z,o.n||'z','var(--ink)',o.zx||10,o.zy||-8);
+  P.txt([z[0]/2,z[1]/2],o.m||'',COR.tq,o.mx==null?-24:o.mx,o.my==null?-8:o.my);return P}
+FIGS.arg1=v=>figPolar(v,[-1.5,4.5,-1.5,4.5],[2,2*Math.sqrt(3)],{a:'π/3',m:'4',n:'2 + 2√3 i',zx:-20,zy:-12});
+FIGS.arg2=v=>{const P=figPolar(v,[-2,2,-2,2],[-1,-1],{a:'−3π/4',m:'√2',n:'−1 − i',zx:-46,zy:24,ax:6,ay:22,mx:-34,my:4});P.arrow([0,0],[1,1],'var(--muted)',2,'');P.txt([1,1],'1 + i','var(--muted)',8,-8);arcoEm(P,[0,0],0,Math.PI/4,64,'stroke:var(--muted);stroke-width:2;stroke-dasharray:4 4;fill:none');P.txt([.68,.2],'π/4','var(--muted)',0,4)};
+FIGS.pol1=v=>figPolar(v,[-2.6,2.2,-2.4,2.4],[-Math.sqrt(3),-1],{a:'−5π/6',m:'2',n:'−√3 − i',zx:-34,zy:26,ax:6,ay:24,mx:-14,my:-8});
+FIGS.eixos=v=>{const P=PlanoC(v,[-6,6,-6,6],{marcas:2});[[[5,0],COR.az,'5',-4,-12],[[0,2],COR.lr,'2i',10,2],[[-5,0],COR.tq,'−5',-14,-12],[[0,-2],COR.rx,'−2i',10,10]].forEach(([p,c,l,x,y])=>{P.arrow([0,0],p,c,3.4,'');P.txt(p,l,c,x,y)})};
+FIGS.raiz4=v=>{const P=PlanoC(v,[-3,3,-3,3],{marcas:1}),r=2;P.circ([0,0],r,'fill:none;stroke:var(--teal);stroke-width:1.5;stroke-dasharray:6 5');const V=[0,1,2,3].map(j=>[r*Math.cos((2*j+1)*Math.PI/4),r*Math.sin((2*j+1)*Math.PI/4)]);
+  P.path(V,'fill:color-mix(in srgb,var(--blue) 9%,transparent);stroke:var(--blue);stroke-width:1.8',null,true);V.forEach((p,j)=>{P.dot(p,COR.az,6);P.txt(p,'z'+'₀₁₂₃'[j],COR.az,p[0]>0?10:-28,p[1]>0?-8:22)});arcoEm(P,[0,0],0,Math.PI/4,44,'stroke:var(--accent);stroke-width:2.4;fill:none');P.txt([.75,.25],'π/4',COR.lr,4,0)};
+FIGS.quad=v=>{const P=PlanoC(v,[-3.4,2.6,-3,3],{marcas:1});P.seg([-1,2],[-1,-2],'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 5');P.dot([-1,2],COR.az,7);P.dot([-1,-2],COR.lr,7);P.txt([-1,2],'−1 + 2i',COR.az,-86,6);P.txt([-1,-2],'−1 − 2i',COR.lr,-86,6)};
+const AREA='fill:color-mix(in srgb,var(--blue) 20%,transparent);stroke:none',FR='fill:none;stroke:var(--blue);stroke-width:2.6',FT=FR+';stroke-dasharray:7 6';
+FIGS.circ2=v=>{const P=PlanoC(v,[-3,4,-3.5,3.5],{marcas:1});P.circ([1,0],2,'fill:none;stroke:var(--teal);stroke-width:2.8');P.dot([1,0],COR.lr,5);P.txt([1,0],'1',COR.lr,-4,-10);P.circ([0,-1],1,'fill:color-mix(in srgb,var(--blue) 20%,transparent);stroke:var(--blue);stroke-width:2.6');P.dot([0,-1],COR.lr,5);P.txt([0,-1],'−i',COR.lr,8,16);P.txt([2.5,1.5],'|z − 1| = 2',COR.tq,-10,-16);P.txt([-1,-2],'|z + i| ≤ 1',COR.az,-72,22)};
+FIGS.medi=v=>{const P=PlanoC(v,[-3,3,-3,3],{marcas:1});P.line([-1,1],'stroke:var(--blue);stroke-width:3');P.seg([0,1],[-1,0],'stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 5');P.right([-.5,.5],[1,1],[-1,1],'var(--muted)');
+  P.seg([0,1],[1.5,-1.5],'stroke:var(--accent);stroke-width:1.6');P.seg([-1,0],[1.5,-1.5],'stroke:var(--accent);stroke-width:1.6');P.dot([1.5,-1.5],COR.az,6);P.txt([1.5,-1.5],'z',COR.az,10,20);P.dot([0,1],COR.lr,6);P.txt([0,1],'i',COR.lr,10,-6);P.dot([-1,0],COR.lr,6);P.txt([-1,0],'−1',COR.lr,-30,22);P.txt([-2.2,2.2],'y = −x',COR.az,18,2)};
+FIGS.regiao=v=>{const P=PlanoC(v,[-3,3,-3,3],{marcas:1}),L=[];for(let k=0;k<=60;k++){const a=-Math.PI/3+2*Math.PI/3*k/60;L.push([2*Math.cos(a),2*Math.sin(a)])}P.path(L,AREA,null,true);P.circ([0,0],2,'fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:7 6');P.seg([1,-3],[1,3],'stroke:var(--accent);stroke-width:2;stroke-dasharray:7 6');P.txt([1,3],'x = 1',COR.lr,8,24);P.txt([-1.45,-1.45],'|z| = 2',COR.tq,-66,18)};
+
+/* ---------- treino: argumento principal ---------- */
+BANCOS.arg={gen(){const n=pick([2,3,4,6,8,9,10,12,-2,-3,-4,-6,-8,-9,-10]),w=notavel(n,1+rnd(3)),A=[n];
+  const cand=shuf([princ(n+12),princ(-n),princ(12-n),princ(n+6),princ(n===12?6:n>0?n-6:n+6),3,-9,2].filter(x=>x!==n));for(const c of cand){if(A.length<4&&!A.includes(c))A.push(c)}
+  const ops=shuf(A.slice()),q=argPasso(w);return[TX`Qual é o argumento principal de \(z=${w.z}\)?`,ops.indexOf(n),q,ops.map(x=>'\\('+angT(x,12)+'\\)')]}};
+
+/* ---------- forma polar ---------- */
+W.euler={init(s){const P=PlanoC($('svg.pl',s),[-1.6,1.6,-1.6,1.6]),ro=$('[data-out=ro]',s);
+  const c=cursor(s,'t',v=>{P.clear();const t=v*Math.PI/12,p=[Math.cos(t),Math.sin(t)];P.circ([0,0],1,'fill:none;stroke:var(--teal);stroke-width:1.6;stroke-dasharray:6 5');
+    P.seg([p[0],0],p,'stroke:var(--purple);stroke-width:3.4');P.seg([0,0],[p[0],0],'stroke:var(--blue);stroke-width:5');P.arrow([0,0],p,'var(--ink)',2.6,'');arcoEm(P,[0,0],0,t,40,'stroke:var(--accent);stroke-width:2.8;fill:none');P.dot(p,COR.lr,6);
+    P.txt([p[0]*1.16,p[1]*1.16],'e^{iθ}'.replace('^{iθ}','ⁱᶿ'),COR.lr,-12,6);
+    ro.innerHTML=lerH('cos θ',fx(p[0],3),'blue')+lerH('sen θ',fx(p[1],3),'purple')+(v===12||v===-12?'<b>e<sup>iπ</sup> = −1</b>':v===6?'<b>e<sup>iπ/2</sup> = i</b>':v===0?'<b>e<sup>i0</sup> = 1</b>':'')},v=>angX(v,12));c.f()}};
+
+W.expol={init(s){const N=[2,3,4,6,8,9,10,12,-2,-3,-4,-6,-8,-9,-10],sqT=x=>{const q=x[0].n,b=x[1];return b===1?pn(q)+'^2':'('+(q<0?'-':'')+radT(x[0],b)+')^2'};
+  exAleat(s,[['pol','Para a forma polar'],['car','Para a forma cartesiana']],t=>{const w=notavel(pick(N),1+rnd(3));
+    const P=polT(w.rT,w.n,12);
+    if(t==='pol')return{en:TX`Escreva \(z=${w.z}\) na forma polar, com o argumento principal.`,
+      h:XS('1. Módulo',TX`\[|z|=\sqrt{${sqT(w.re)}+${sqT(w.im)}}=\sqrt{${w.r2}}${isNaN(+w.rT)&&w.rT==='\\sqrt{'+w.r2+'}'?'':'='+w.rT}\]`)
+       +XS('2. Quadrante e argumento',argPasso(w))+XS('3. Forma polar',TX`\[${w.z}=${P}\]`,true)};
+    const[c,sn]=csT(w.n);
+    return{en:TX`Escreva \(z=${P}\) na forma cartesiana.`,
+      h:XS('1. Usar a definição',TX`\[z=${w.rT}\left(\cos\left(${w.aT}\right)+i\sen\left(${w.aT}\right)\right)\]`)
+       +XS('2. Seno e cosseno',TX`\[\az{\cos\left(${w.aT}\right)=${c}},\qquad\rx{\sen\left(${w.aT}\right)=${sn}}\]`)
+       +XS('3. Forma cartesiana',TX`\[z=${w.z}\]`,true)}})}};
+
+W.rodar={init(s){const P=PlanoC($('svg.pl',s),[-4,4,-4,4]),ro=$('[data-out=ro]',s);let r=1,n=6,u=1,stop=null;
+  const F=[[1,.4],[2.2,.4],[2.2,1],[1.6,1],[1.6,1.8],[1,1.8]];
+  const im=(p,k)=>{const q=cpol(1+(r-1)*k,n*Math.PI/12*k),z=cmul(C(p[0],p[1]),q);return[z.re,z.im]};
+  function draw(){P.clear();P.path(F,'fill:color-mix(in srgb,var(--muted) 16%,transparent);stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4',null,true);P.path(F.map(p=>im(p,u)),'fill:color-mix(in srgb,var(--blue) 22%,transparent);stroke:var(--blue);stroke-width:2.6',null,true);
+    const z=F[1],w=im(z,u);P.arrow([0,0],z,'var(--muted)',2,'z');P.arrow([0,0],w,COR.lr,3,'');P.txt(w,'wz',COR.lr,w[0]>=0?8:-32,w[1]>=0?-8:20);const a=Math.atan2(z[1],z[0]);arcoEm(P,[0,0],a,a+n*Math.PI/12*u,34,'stroke:var(--accent);stroke-width:2.2;fill:none');
+    const W0=cpol(r,n*Math.PI/12);ro.innerHTML=lerH('w',fC(W0,2))+lerH('|wz| / |z|',fx(r,1),'teal')+lerH('rotação',fx(n*15,0)+'°','accent')}
+  const cr=cursor(s,'r',v=>{r=v;u=1;stop&&stop();draw()},v=>fx(v,1)),ct=cursor(s,'t',v=>{n=v;u=1;stop&&stop();draw()},v=>angX(v,12));cr.f();ct.f();
+  const play=()=>{stop&&stop();stop=animate(1500,k=>{u=ease(k);draw()},()=>{u=1;draw()})};
+  $('[data-act=play]',s).addEventListener('click',play);$('[data-act=i]',s).addEventListener('click',()=>{cr.set(1);ct.set(6);play()});$('[data-act=m]',s).addEventListener('click',()=>{cr.set(1);ct.set(12);play()});s._leave=()=>stop&&stop()}};
+
+/* ---------- potências e raízes ---------- */
+W.expot={init(s){exAleat(s,null,()=>{const w=notavel(pick([2,3,4,8,9,10,-2,-3,-4,-8,-9,-10]),Math.random()<.75?1:2),m=3+rnd(w.r2>4?3:8);if(Math.pow(w.r2,m/2)>1100)return null;
+  const[c,B]=potR(w.r2,m),N=w.n*m,p=princ(N),v=cartP(c,B,N),rm=raizT(c*c*B),q=(N-p)/24,o=Math.abs(q);
+  return{en:TX`Calcule \((${w.z})^{${m}}\) e escreva o resultado na forma cartesiana.`,
+    h:XS('1. Forma polar',TX`Seja \(z=${w.z}\). Então \(|z|=${w.rT}\) e \(\Arg z=${w.aT}\), ou seja, \(z=${polT(w.rT,w.n,12)}\).`)
+     +XS('2. Fórmula de De Moivre',TX`\[z^{${m}}=\tq{(${w.rT})^{${m}}}\;e^{i\,\lr{${m}\cdot\left(${w.aT}\right)}}=\tq{${rm}}\;e^{${angE(N,12)}}\]`)
+     +XS('3. Reduzir o argumento',q===0?TX`\(${angT(N,12)}\) já está em \(]-\pi,\pi]\).`:TX`${q>0?'Subtraindo':'Somando'} ${o===1?'uma volta completa':o+' voltas completas'}: \(${angT(N,12)}${q>0?'-':'+'}${o===1?'':o+'\\cdot'}2\pi=${angT(p,12)}\).`)
+     +XS('4. Resultado',TX`\[(${w.z})^{${m}}=${p===0?rm:polT(rm,p,12)}${p===0?'':'='+v.t}\]`,true)}})}};
+
+W.polig={init(s){const P=PlanoC($('svg.pl',s),[-2.3,2.3,-2.3,2.3]),ro=$('[data-out=ro]',s);let k=5,r=1,n=0;
+  function draw(){P.clear();const R=Math.pow(r,1/k),t=n*Math.PI/12,V=[...Array(k)].map((_,j)=>cpol(R,(t+2*Math.PI*j)/k));P.circ([0,0],R,'fill:none;stroke:var(--teal);stroke-width:1.6;stroke-dasharray:6 5');
+    if(k>2)P.path(V.map(v=>[v.re,v.im]),'fill:color-mix(in srgb,var(--blue) 9%,transparent);stroke:var(--blue);stroke-width:1.8',null,true);else P.seg([V[0].re,V[0].im],[V[1].re,V[1].im],'stroke:var(--blue);stroke-width:1.8');
+    P.seg([0,0],[V[0].re,V[0].im],'stroke:var(--blue);stroke-width:1.2;opacity:.6');P.seg([0,0],[V[1].re,V[1].im],'stroke:var(--blue);stroke-width:1.2;opacity:.6');arcoEm(P,[0,0],t/k,(t+2*Math.PI)/k,26,'stroke:var(--accent);stroke-width:2.4;fill:none');
+    const z=cpol(r,t);P.pt(z,COR.lr,7);P.rot(z,'z',COR.lr,r>=R?10:-20,r>=R?-8:18);V.forEach((v,j)=>{P.pt(v,COR.az,6);const e=1+22/(P.U*R);P.txt([v.re*e,v.im*e],'w'+'₀₁₂₃₄₅₆₇'[j],COR.az,-9,6)});
+    ro.innerHTML=lerH('raio',fx(R,2),'teal')+lerH('ângulo entre raízes','2π/'+k+' = '+fx(360/k,1)+'°','accent')}
+  [cursor(s,'k',v=>{k=v;draw()},v=>String(v)),cursor(s,'r',v=>{r=v;draw()},v=>fx(v,1)),cursor(s,'t',v=>{n=v;draw()},v=>angX(v,12))].forEach(c=>c.f())}};
+
+W.exrz={init(s){exAleat(s,[[2,'Quadradas'],[3,'Cúbicas'],[4,'Índice 4']],k=>{const r0=k===2?1+rnd(4):1+rnd(k===3?3:2),R=Math.pow(r0,k);
+  let L=[0,6,12,-6];if(k===2)L=[12,6,-6];if(k===2&&r0%2===0)L=[4,8,-4,-8,12,6,-6];const n=pick(L),z=cartP(R,1,n);
+  const w=[...Array(k)].map((_,j)=>n+24*j),sub=k===3?'cúbicas':k===2?'quadradas':'de índice 4';
+  const ln=w.map((m,j)=>{const e=m/k,not=Number.isInteger(e)&&notavel12(e);return TX`<span class="nw">\(w_{${j}}=${polT(String(r0),m,12*k)}${not?'='+cartP(r0,1,e).t:''}\)</span>`});
+  return{en:TX`Determine as raízes ${sub} de \(z=${z.t}\).<svg class="pl sm" viewBox="0 0 400 400" data-r="${r0}" style="--plw:34vh;margin-top:.7em" role="img" aria-label="Plano complexo onde aparecem as raízes no último passo"></svg>`,
+    h:XS('1. Forma polar',TX`\(|z|=${R}\) e \(\Arg z=${angT(n,12)}\), logo \(z=${n===0?R+'\\,e^{i0}':polT(String(R),n,12)}\).`)
+     +XS('2. Fórmula das raízes',TX`\[w_j=\tq{\sqrt${k===2?'':'['+k+']'}{${R}}}\;e^{i\lr{\left(${n===0?'0':angT(n,12)}+2j\pi\right)/${k}}},\qquad j=0${k>2?',\\dots,':','}${k-1}\]`)
+     +XS('3. Dar valores a \\(j\\)',folga(ln))
+     +XS('4. Representar',TX`Vértices ${k===2?'de um segmento centrado na origem':k===3?'de um triângulo equilátero':'de um quadrado'}, na circunferência de raio \(${r0}\) (ver a figura).`,true),
+    fim(){const v=$('svg.pl[data-r]',s),fin=$('.xstep.fin',s);const m=r0*1.45,P=PlanoC(v,[-m,m,-m,m],{marcas:1}),V=w.map(x=>[r0*Math.cos(x*Math.PI/12/k),r0*Math.sin(x*Math.PI/12/k)]);P.circ([0,0],r0,'fill:none;stroke:var(--teal);stroke-width:1.6;stroke-dasharray:6 5');P.path(V,'fill:color-mix(in srgb,var(--blue) 9%,transparent);stroke:var(--blue);stroke-width:1.8',null,true);V.forEach((p,j)=>{P.dot(p,COR.az,6);const e=1+20/(P.U*r0);P.txt([p[0]*e,p[1]*e],'w'+'₀₁₂₃'[j],COR.az,-9,6)});
+      const mostra=()=>{P.dyn.style.visibility=fin.classList.contains('on')?'':'hidden'};mostra();new MutationObserver(mostra).observe(fin,{attributes:true,attributeFilter:['class']})}}})}};
+
+/* ---------- conjugado e polinómios ---------- */
+W.conj={init(s){const P=PlanoC($('svg.pl',s),[-4,4,-4,4],{marcas:1}),ro=$('[data-out=ro]',s);let z=[2.5,1.5];
+  function draw(){P.clear();const[a,b]=z,t=Math.atan2(b,a);P.seg([a,b],[a,-b],'stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5');P.arrow([0,0],[a,-b],COR.lr,3,'');P.arrow([0,0],z,COR.az,3,'');arcoEm(P,[0,0],0,t,34,'stroke:var(--blue);stroke-width:2;fill:none');arcoEm(P,[0,0],0,-t,42,'stroke:var(--accent);stroke-width:2;fill:none');
+    P.txt([a,b],'z',COR.az,a>=0?12:-24,b>=0?-10:20);const q=P.txt([a,-b],'z',COR.lr,a>=0?12:-24,b>=0?20:-10);q.setAttribute('text-decoration','overline');P.handle(z);
+    ro.innerHTML=lerH('z',fc(a,b,2),'blue')+lerH('conjugado',fc(a,-b,2),'accent')+lerH('produto',fx(a*a+b*b,2),'teal')}
+  dragPts(P,[{get:()=>z,set:p=>{z=p}}],draw);draw()}};
+W.expoly={init(s){exAleat(s,[['2','2.º grau'],['3','3.º grau']],t=>{const a=rnd(7)-3,b=1+rnd(4),P=-2*a,Qq=a*a+b*b;
+  if(t==='2'){const D=P*P-4*Qq;return{en:TX`Resolva \(${polyT(1,P,Qq,'z')}=0\) em \(\C\).`,
+    h:XS('1. Discriminante',TX`\[\Delta=${pn(P)}^2-4\cdot${Qq}=${D}\]`)
+     +XS('2. Fórmula resolvente',TX`\[z=\frac{${P===0?'':-P}\pm\sqrt{${D}}}{2}=\frac{${P===0?'':-P}\pm${2*b}i}{2}\]`)
+     +XS('3. Soluções',TX`\[z=${giT(a,b)}\quad\text{ou}\quad z=${giT(a,-b)}\] São conjugadas, como tinha de ser, porque os coeficientes são reais.`,true)}}
+  const c=nz(4),B=P-c,Cc=Qq-P*c,D=-Qq*c,p3='z^3'+(B?sg(B).replace(/^([+-])1$/,'$1')+'z^2':'')+(Cc?sg(Cc).replace(/^([+-])1$/,'$1')+'z':'')+sg(D);
+  return{en:TX`Sabendo que \(${giT(a,b)}\) é raiz de \(p(z)=${p3}\), determine as outras raízes.`,
+    h:XS('1. Raiz conjugada',TX`Os coeficientes são reais, logo \(${giT(a,-b)}\) também é raiz.`)
+     +XS('2. Fator do 2.º grau',TX`\[\left(z-(${giT(a,b)})\right)\left(z-(${giT(a,-b)})\right)=${a===0?'z^2+'+b*b:'(z'+sg(-a)+')^2+'+b*b+'='+polyT(1,P,Qq,'z')}\]`)
+     +XS('3. Terceira raiz',TX`O outro fator é \(z-c\). O termo independente de \((${polyT(1,P,Qq,'z')})(z-c)\) é \(-${Qq}c\), logo \(-${Qq}c=${D}\) e \(c=${c}\).`)
+     +XS('4. Resultado',TX`\[p(z)=(${polyT(1,P,Qq,'z')})(z${sg(-c)})\] As outras raízes são \(${giT(a,-b)}\) e \(${c}\).`,true)}})}};
+
+/* ---------- módulo e conjuntos ---------- */
+W.triang={init(s){const P=PlanoC($('svg.pl',s),[-1,6,-1.5,5.5]),ro=$('[data-out=ro]',s);let z=[3,1],q=[4,4];
+  function draw(){P.clear();const w=[q[0]-z[0],q[1]-z[1]],a=Math.hypot(...z),b=Math.hypot(...w),c=Math.hypot(...q);P.arrow([0,0],z,COR.az,3.2,'');P.arrow(z,q,COR.rx,3.2,'');P.arrow([0,0],q,COR.lr,3.2,'');
+    P.txt([z[0]/2,z[1]/2],'z',COR.az,4,22);P.txt([z[0]+w[0]/2,z[1]+w[1]/2],'w',COR.rx,12,6);P.txt([q[0]/2,q[1]/2],'z + w',COR.lr,-52,-6);P.handle(z);P.handle(q);
+    ro.innerHTML=lerH('|z + w|',fx(c,2),'accent')+'<span class="lh">'+(a+b-c<.005?'=':'≤')+' <b style="color:var(--blue)">'+fx(a,2)+'</b> + <b style="color:var(--purple)">'+fx(b,2)+'</b> = <b>'+fx(a+b,2)+'</b></span>'}
+  dragPts(P,[{get:()=>z,set:p=>{z=p}},{get:()=>q,set:p=>{q=p}}],draw);draw()}};
+
+W.conjuntos={init(s){const P=PlanoC($('svg.pl',s),[-4,4,-4,4],{marcas:1}),ops=$('[data-out=opts]',s),fb=$('[data-out=fb]',s),sc=$('[data-out=score]',s);let ok=0,tot=0,ult='';
+  const md=(p,q)=>{const t=zm(G(p,q));return t==='z'?'|z|':'|'+t+'|'},R=[-9,9];
+  const rect=(x0,x1,y0,y1)=>P.path([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],AREA,null,true);
+  const T={
+    circ(){let p=rnd(5)-2,q=rnd(5)-2;if(!p&&!q)p=1;const r=1+rnd(2);P.circ([p,q],r,FR);P.dot([p,q],COR.lr,4);return{c:md(p,q)+'='+r,w:[md(-p,-q)+'='+r,md(p,q)+'\\lt '+r,md(p,q)+'='+(r===1?2:1)],e:TX`Circunferência de centro \(${giT(p,q)}\) e raio \(${r}\): os pontos à distância \(${r}\) de \(${giT(p,q)}\).`}},
+    disco(){let p=rnd(5)-2,q=rnd(5)-2;if(!p&&!q)q=-1;const r=1+rnd(2),f=Math.random()<.5;P.circ([p,q],r,AREA);P.circ([p,q],r,f?FR:FT);P.dot([p,q],COR.lr,4);return{c:md(p,q)+(f?'\\leq ':'\\lt ')+r,w:[md(p,q)+(f?'\\lt ':'\\leq ')+r,md(-p,-q)+(f?'\\leq ':'\\lt ')+r,md(p,q)+(f?'\\geq ':'\\gt ')+r],e:TX`Disco de centro \(${giT(p,q)}\) e raio \(${r}\)${f?', com a fronteira':', sem a fronteira'}.`}},
+    semi(){const re=Math.random()<.5,k=nz(2),m=Math.random()<.5,a=re?'\\Re z':'\\Im z',b=re?'\\Im z':'\\Re z',S1=m?'\\gt ':'\\lt ',S2=m?'\\lt ':'\\gt ';if(re){rect(m?k:R[0],m?R[1]:k,R[0],R[1]);P.seg([k,-9],[k,9],FT)}else{rect(R[0],R[1],m?k:R[0],m?R[1]:k);P.seg([-9,k],[9,k],FT)}
+      return{c:a+S1+k,w:[a+S2+k,b+S1+k,b+S2+k],e:TX`Pontos ${re?(m?'à direita':'à esquerda')+' da reta vertical':(m?'acima':'abaixo')+' da reta horizontal'} \(${re?'x':'y'}=${k}\): a condição é sobre a parte ${re?'real':'imaginária'}.`}},
+    coroa(){const a=1,b=2+rnd(2);S('path',{d:'M'+(200+b*P.U)+' 200A'+b*P.U+' '+b*P.U+' 0 1 0 '+(200-b*P.U)+' 200A'+b*P.U+' '+b*P.U+' 0 1 0 '+(200+b*P.U)+' 200ZM'+(200+a*P.U)+' 200A'+a*P.U+' '+a*P.U+' 0 1 0 '+(200-a*P.U)+' 200A'+a*P.U+' '+a*P.U+' 0 1 0 '+(200+a*P.U)+' 200Z',style:AREA+';fill-rule:evenodd'},P.dyn);P.circ([0,0],a,FT);P.circ([0,0],b,FR);
+      return{c:'1\\lt|z|\\leq '+b,w:['1\\leq|z|\\lt '+b,'|z|\\leq '+b,'|z|\\gt 1'],e:TX`Coroa circular: distância à origem maior do que \(1\) e menor ou igual a \(${b}\).`}},
+    medi(){const L=[[[0,0],[2,0],'x=1'],[[0,0],[0,2],'y=1'],[[1,0],[0,1],'y=x'],[[1,0],[0,-1],'y=-x'],[[0,0],[-2,0],'x=-1']],i=rnd(L.length),[p,q,r]=L[i],f=([a,b])=>md(...a)+'='+md(...b),d=[q[0]-p[0],q[1]-p[1]];P.line([-d[1],d[0]],FR,null,[(p[0]+q[0])/2,(p[1]+q[1])/2]);P.dot(p,COR.lr,4);P.dot(q,COR.lr,4);
+      return{c:f(L[i]),w:shuf(L.filter((_,j)=>j!==i)).slice(0,3).map(f),e:TX`Pontos à mesma distância de \(${giT(...p)}\) e de \(${giT(...q)}\): é a mediatriz, a reta \(${r}\).`}},
+    setor(){const L=[[0,Math.PI/4,'0\\lt\\Arg z\\lt\\frac{\\pi}{4}'],[Math.PI/4,Math.PI/2,'\\frac{\\pi}{4}\\lt\\Arg z\\lt\\frac{\\pi}{2}'],[-Math.PI/2,0,'-\\frac{\\pi}{2}\\lt\\Arg z\\lt0'],[Math.PI/2,Math.PI,'\\frac{\\pi}{2}\\lt\\Arg z\\lt\\pi']],i=rnd(4),[a,b,t]=L[i],A=[[0,0]];for(let k=0;k<=20;k++){const x=a+(b-a)*k/20;A.push([9*Math.cos(x),9*Math.sin(x)])}P.path(A,AREA,null,true);[a,b].forEach(x=>P.seg([0,0],[9*Math.cos(x),9*Math.sin(x)],FT));
+      return{c:t,w:L.filter((_,j)=>j!==i).map(x=>x[2]),e:'O argumento varia entre os ângulos das duas semirretas da fronteira.'}}};
+  function novo(){P.clear();let k;do k=pick(Object.keys(T));while(k===ult);ult=k;const r=T[k](),O=shuf([r.c].concat(r.w));let done=false;ops.innerHTML='';
+    O.forEach(o=>{const b=document.createElement('button');b.type='button';b.innerHTML='\\('+o+'\\)';b.addEventListener('click',()=>{if(done)return;done=true;tot++;if(o===r.c)ok++;$$('button',ops).forEach((x,i)=>{x.disabled=true;if(O[i]===r.c)x.classList.add('right')});if(o!==r.c)b.classList.add('wrong');setTeX(fb,(o===r.c?'<span class="good">Certo!</span> ':'<span class="bad">Não está certo.</span> ')+r.e);sc.textContent='acertos: '+ok+' / '+tot});ops.appendChild(b)});typeset([ops]);fb.innerHTML='<span class="muted small">Escolha uma opção.</span>'}
+  $('[data-act=new]',s).addEventListener('click',novo);novo();sc.textContent='acertos: 0 / 0'}};
+
+/* ---------- conjunto de Mandelbrot ---------- */
+W.mandel={init(s){const cv=$('canvas',s),x=cv.getContext('2d'),sv=$('svg.sobre',s),ro=$('[data-out=ro]',s),X0=-2.15,X1=.85,Y0=-1.5,Y1=1.5,N=cv.width;let c=[-1,0],feito=false,drag=false;
+  function pinta(){const im=x.createImageData(N,N),D=im.data;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=X0+(X1-X0)*(i+.5)/N,b=Y1-(Y1-Y0)*(j+.5)/N;let u=0,v=0,k=0;while(k<90&&u*u+v*v<=4){const t=u*u-v*v+a;v=2*u*v+b;u=t;k++}
+      const q=4*(j*N+i);if(k===90){D[q]=16;D[q+1]=30;D[q+2]=52}else{const t=Math.pow(k/90,.42);D[q]=232-150*t+90*t*t;D[q+1]=238-150*t;D[q+2]=246-60*t-60*t*t}D[q+3]=255}x.putImageData(im,0,0)}
+  const px=p=>[(p[0]-X0)/(X1-X0)*400,(Y1-p[1])/(Y1-Y0)*400];
+  function draw(){sv.innerHTML='';let u=0,v=0,n=0;const L=[];for(;n<60;n++){const t=u*u-v*v+c[0];v=2*u*v+c[1];u=t;L.push([u,v]);if(u*u+v*v>4){n++;break}}const fora=u*u+v*v>4;
+    S('polyline',{points:L.slice(0,40).map(p=>px(p).map(t=>clamp(t,-900,900).toFixed(1)).join(',')).join(' '),style:'fill:none;stroke:#F08A4B;stroke-width:1.6;opacity:.9'},sv);L.slice(0,40).forEach(p=>{const q=px(p);if(Math.abs(q[0])<900&&Math.abs(q[1])<900)S('circle',{cx:q[0],cy:q[1],r:3,style:'fill:#F08A4B'},sv)});
+    const q=px(c);S('circle',{cx:q[0],cy:q[1],r:6,style:'fill:#4CC6D3;stroke:#fff;stroke-width:2'},sv);
+    ro.innerHTML=lerH('c',fc(c[0],c[1],2),'teal')+(fora?'<span>|z<sub>'+n+'</sub>| já passa de 2: <b>c está fora</b> do conjunto.</span>':'<span>Em 60 passos, |z<sub>n</sub>| nunca passa de 2: <b>c pertence</b> (ou está muito perto).</span>')}
+  const pos=e=>{const b=sv.getBoundingClientRect();c=[X0+(X1-X0)*(e.clientX-b.left)/b.width,Y1-(Y1-Y0)*(e.clientY-b.top)/b.height].map(t=>Math.round(t*100)/100);draw()};
+  sv.addEventListener('pointerdown',e=>{drag=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}pos(e);e.preventDefault()});sv.addEventListener('pointermove',e=>{if(drag)pos(e)});['pointerup','pointercancel'].forEach(k=>sv.addEventListener(k,()=>{drag=false}));
+  [['a',[-1,0]],['b',[0,1]],['c',[.5,0]]].forEach(([k,v])=>$('[data-act='+k+']',s).addEventListener('click',()=>{c=v;draw()}));
+  s._enter=()=>{if(!feito){feito=true;setTimeout(pinta,30)}};draw()}};
+start();
+</script>
+</body>
+</html>
