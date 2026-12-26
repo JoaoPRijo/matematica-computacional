@@ -1108,7 +1108,7 @@ W.sela={init(s){const V=View3D($('svg.pl',s),105,{spin:false,az:-2.1,el:.5}),ro=
   segBtns($('[data-out=seg]',s),[['s','\\(x^2-y^2\\)'],['c','\\(x^3-3xy^2\\)'],['e','\\(e^x\\cos y\\)'],['p','\\(x^2+y^2\\)']],v=>{k=v;V.draw()},'s');V.draw()}};
 /* polinómio harmónico aleatório A(x²-y²)+Bxy+Cx+Dy+K(x³-3xy²)+L(3x²y-y³) */
 const harm=(A,B,C_,D,K,L)=>EX([[A,2,0],[-A,0,2],[B,1,1],[C_,1,0],[D,0,1],[K,3,0],[-3*K,1,2],[3*L,2,1],[-L,0,3]]);
-W.exlap={init(s){exAleat(s,[['ver','Verificar'],['par','Com um parâmetro']],t=>{
+W.exlap={init(s){exAleat(s,[['ver','Verificar se é harmónica'],['par','Determinar um parâmetro']],t=>{
   if(t==='ver'){const e=Math.random()<.35,ok=Math.random()<.6;let u;
     if(e){const k=pick([1,2,-1,3]),c=nz(3);u=EX(ok?[[nz(3),1,1],[nz(3),1,0]]:[[nz(3),2,0],[nz(3),0,1]],[[c,k,pick(['c','s'])]])}
     else{const c=rnd(2);u=c?harm(nz(3),nz(4),nz(4),0,0,0):harm(0,rnd(3)-1,0,nz(3),nz(2),rnd(2));if(!ok)u=exSoma(u,EX(c?[[nz(3),0,2]]:[[nz(3),1,2]]))}
@@ -1126,7 +1126,7 @@ FIGS.scs=v=>{const P=PlanoC(v,[-2.6,2.6,-2.6,2.6],{noAx:true,eixos:null,noGrid:t
 FIGS.scn=v=>{const P=PlanoC(v,[-2.6,2.6,-2.6,2.6],{noAx:true,eixos:null,noGrid:true});P.circ([0,0],2.1,'fill:color-mix(in srgb,var(--blue) 16%,transparent);stroke:var(--blue);stroke-width:2;'+TR);P.circ([0,0],.7,'fill:var(--surface);stroke:var(--blue);stroke-width:2;'+TR);laco(P,[0,0],1.35,'fill:none;stroke:var(--red);stroke-width:2.8');P.txt([0,0],'buraco',COR.cz,-26,5,null,'')};
 
 /* ---------- harmónicas conjugadas ---------- */
-W.exconj={init(s){exAleat(s,[['u','Dada u'],['v','Dada v']],t=>{const q=rnd(6),p=pick([1,-1]);let g;
+W.exconj={init(s){exAleat(s,[['u','É dada a parte real u'],['v','É dada a parte imaginária v']],t=>{const q=rnd(6),p=pick([1,-1]);let g;
   if(q===0)g=harm(nz(2),2*nz(2),nz(3),0,0,0);else if(q===1)g=harm(0,0,0,nz(3),p,0);else if(q===2)g=harm(0,0,nz(3),0,0,p);else if(q===3)g=exSoma(EX([],[[nz(2),1,pick(['c','s'])]]),harm(0,2*nz(2),0,0,0,0));
   else if(q===4)g=exSoma(EX([],[[nz(2),pick([1,2]),pick(['c','s'])]]),harm(0,0,nz(3),nz(3),0,0));else g=harm(nz(3),0,0,nz(4),0,0);
   const c0=nz(5),du=t==='u',cor=du?'\\az':'\\rx',co2=du?'\\rx':'\\az',a=du?'u':'v',b=du?'v':'u',ax=du?'y':'x',ot=du?'x':'y',K='C('+ot+')',Kl="C'("+ot+')';

@@ -420,6 +420,9 @@ table.vals.trex td{padding:.5em .7em}
 /* alíneas de um enunciado: cada uma passa inteira para a linha seguinte */
 .alineas{display:flex;flex-wrap:wrap;gap:.25em 2em;margin:.4em 0 0}
 
+/* tabelas de valores na horizontal: colunas iguais e centradas */
+table.vals.cen{table-layout:fixed}
+table.vals.cen td,table.vals.cen th{text-align:center;padding:.4em .1em}
 /* ---------- Matemática Computacional: plano complexo e cores das fórmulas ---------- */
 /* azul: parte real e u · roxo: parte imaginária e v · verde-azulado: módulo e caminhos · laranja: argumento e pontos especiais */
 mjx-container g.bl,mjx-container g.bl *{fill:var(--blue);stroke:var(--blue)}

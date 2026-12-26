@@ -1083,7 +1083,7 @@ const HOL=[p=>{const n=p.im.n;return n===0?{f:'e^z',v:p.re.n===0?'1':'e'+(p.re.n
 const fr=(n,d)=>TX`\frac{${n}}{${d}}`;
 /* 2πi·c·V, com V={g} exato ou e^n */
 const vezes=(c,h)=>h.g?piT(gmul(gmul(G(0,2),c),h.g)):(()=>{const w=piT(gmul(G(0,2),c));return w+'\\,'+h.v})();
-W.excau={init(s){exAleat(s,[['um','Um ponto dentro'],['dois','Frações simples'],['vol','Várias voltas']],t=>{
+W.excau={init(s){exAleat(s,[['um','Um ponto no interior'],['dois','Frações simples'],['vol','Várias voltas']],t=>{
   const P0=()=>G(rnd(5)-2,rnd(3)-1);
   if(t==='um'){const p=P0(),q=P0(),r=1+rnd(2),a=Math.random()<.4?G(0):p,dp=gmag(gsub(p,a)),dq=gmag(gsub(q,a));if(cT(p)===cT(q)||dp>=r*r||dq<=r*r)return null;const h=pick(HOL)(p);if(!h||h.at&&(gzero(h.at(p))||gzero(h.at(q))))return null;const so=Math.random()<.35,num=h.solto||h.f,D=gsub(p,q),c=gdiv(G(1),D),dsc=so?zm(p):zpow(p,1)+zpow(q,1),cam=gzero(a)?'|z|='+r:TX`|${zm(a)}|=${r}`;
     const It=TX`\int_{${cam}}${fr(num,dsc)}\,dz`,dist=(z,d)=>TX`\(|${gzero(a)?cT(z):cT(z)+'-'+pp(cT(a))}|=${raioT(d)}\)`;

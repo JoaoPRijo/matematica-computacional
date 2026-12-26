@@ -574,7 +574,6 @@
 </div>
 <div>
 <div class="box nota"><span class="k">Critérios</span><ul><li><b>Aberto:</b> não contém pontos da fronteira.</li><li><b>Fechado:</b> contém toda a fronteira.</li><li><b>Conexo:</b> tem uma só parte.</li></ul></div>
-<div class="box ideia"><span class="k">Sugestão</span>Desenhe o conjunto. Desigualdades estritas (\(\lt \), \(\gt \)) deixam a fronteira de fora; \(\le\) e \(\ge\) incluem-na.</div>
 </div>
 </div>
 </div>
@@ -937,7 +936,7 @@ W.quad={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-2.1,2.1,-2.1,2.1],{marcas
 /* logaritmo real de √n em TeX */
 const lnR=n=>{if(n===1)return'0';const r=Math.round(Math.sqrt(n));return r*r===n?'\\ln'+r:'\\tfrac12\\ln'+n};
 const ANG=[2,3,4,6,8,9,10,12,-2,-3,-4,-6,-8,-9,-10];
-W.exexp={init(s){exAleat(s,[['val','Calcular'],['eq','Resolver']],t=>{
+W.exexp={init(s){exAleat(s,[['val','Calcular uma exponencial'],['eq','Resolver uma equação']],t=>{
   if(t==='val'){const a=pick([['1','e',0],['2','e^2',0],['-1','e^{-1}',0],['\\ln2','2',2],['\\ln3','3',3],['\\ln4','4',4],['0','1',1]]),n=pick(ANG),[c,q]=csT(n),A=angT(n,12);
     const fim=a[2]?cartP(a[2],1,n).t:null,g=c==='0'?(q==='1'?a[1]+'\\,i':'-'+a[1]+'\\,i'):q==='0'?'-'+a[1]:null;
     return{en:TX`Escreva \(e^{${a[0]==='0'?'':a[0]}${A[0]==='-'?'-i'+A.slice(1):(a[0]==='0'?'':'+')+'i'+A}}\) na forma \(a+ib\).`,
@@ -970,7 +969,7 @@ W.cosel={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-1,7,-4,4],{marcas:1}),Q=
     Q.curva(t=>[Math.cosh(y)*Math.cos(t),-Math.sinh(y)*Math.sin(t)],0,2*Math.PI,'fill:none;stroke:var(--teal);stroke-width:2.4',140);Q.seg([0,0],[Math.cosh(y),0],'stroke:var(--blue);stroke-width:4');Q.seg([0,0],[0,Math.abs(Math.sinh(y))],'stroke:var(--purple);stroke-width:4');
     const w=ccos(C(x,y));Q.pt(w,COR.lr,7);Q.rot(w,'cos z',COR.lr,10,-10);ro.innerHTML=lerH('cosh y',fx(Math.cosh(y),2),'blue')+lerH('|senh y|',fx(Math.abs(Math.sinh(y)),2),'purple')+lerH('cos z',fC(w,2),'accent')}
   cursor(s,'y',q=>{y=q;draw()},q=>fx(q,1)).f();cursor(s,'x',q=>{x=q;draw()},q=>fx(q,2)).f()}};
-W.extrig={init(s){exAleat(s,[['cos','Cosseno'],['sen','Seno']],t=>{const m=2+rnd(4),sn=Math.random()<.35?-1:1,c=Q(sn*(m*m+1),2*m),b=qT(Q(sn*(m*m+1),m));/* w = ±m, ±1/m */
+W.extrig={init(s){exAleat(s,[['cos','Equação com o cosseno'],['sen','Equação com o seno']],t=>{const m=2+rnd(4),sn=Math.random()<.35?-1:1,c=Q(sn*(m*m+1),2*m),b=qT(Q(sn*(m*m+1),m));/* w = ±m, ±1/m */
   if(t==='cos')return{en:TX`Resolva \(\cos z=${qT(c)}\) em \(\C\).`,
     h:XS('1. Substituir \\(w=e^{iz}\\)',TX`\[\frac{w+\frac1w}2=${qT(c)}\iff w^2${sn>0?'-':'+'}${qT(Q(m*m+1,m))}\,w+1=0\]`)
      +XS('2. Resolver em \\(w\\)',TX`O produto das raízes é \(1\) e a soma é \(${b}\): \[w=${sn*m}\quad\text{ou}\quad w=${qT(Q(sn,m))}\]`)

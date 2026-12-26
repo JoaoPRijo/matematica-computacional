@@ -1443,7 +1443,7 @@ W.ex2={init(s){exAleat(s,[['real','Raízes reais'],['dupla','Raiz dupla'],['comp
 function ruf3(A,B,C,d){const b1=A+d,b2=B+d*b1;return{b1,b2,tab:TX`\begin{array}{r|rrrr}&1&${A}&${B}&${C}\\${d}&&${d}&${d*b1}&${d*b2}\\\hline&1&${b1}&${b2}&0\end{array}`}}
 const limT=re=>{const m=Math.max(...re);return m<0?'Todas as raízes têm parte real negativa: todas as soluções tendem para \\(0\\) quando \\(t\\to+\\infty\\).':m>0?'Há uma raiz com parte real positiva: há soluções que não são limitadas em \\([0,+\\infty[\\).':''};
 const fzT=r=>r===0?'\\lambda':'('+linT(r,'\\lambda')+')';
-W.ex3={init(s){exAleat(s,[['tres','3.ª ordem'],['quatro','4.ª ordem'],['pvi','PVI de 3.ª ordem']],ty=>{
+W.ex3={init(s){exAleat(s,[['tres','Equação de 3.ª ordem'],['quatro','Equação de 4.ª ordem'],['pvi','PVI de 3.ª ordem']],ty=>{
   if(ty==='tres'){const r=pick([-3,-2,-1,1,2,3]);let P,C;if(rnd(5)<3){const a=pick([-2,-1,0]),b=1+rnd(2);P=-2*a;C=a*a+b*b}else{const u=nz(3),v=nz(3);if(u===v||u===r||v===r)return null;P=-(u+v);C=u*v}
     const cf=[-r*C,C-r*P,P-r,1],p=x=>x*x*x+cf[2]*x*x+cf[1]*x+cf[0],ts=[];let d=0;for(let k=1;k<=Math.abs(cf[0])&&!d;k++)if(cf[0]%k===0)for(const q of[k,-k]){ts.push(TX`p(${q})=${p(q)}`);if(p(q)===0){d=q;break}}
     const R=ruf3(cf[2],cf[1],cf[0],d),I=quadInfo(R.b1,R.b2),lim=limT([d].concat(I.k==='comp'?[I.a]:I.r));
@@ -1508,25 +1508,25 @@ function tbGen(){const ri=(a,b)=>a+rnd(b-a+1);let R,n;
   const why=f=>{const g=R.find(r=>r.c===f.c&&r.d===f.d),z=tbZ(f.c,f.d);
     if(f.ok)return(g.d>0?'vem do par \\(':'vem da raiz \\(')+z+'\\), que é '+mName(g.m,g.d>0);
     if(!g)return'\\('+z+'\\) '+(f.d>0?'não são raízes':'não é raiz')+' de \\(p\\)';
-    return who(g,z)+(g.m===1?', por isso não leva o fator \\(t\\)':', por isso a potência de \\(t\\) vai só até \\(t^{'+(g.m-1)+'}\\)')};
+    return who(g,z)+(g.m===1?', por isso não leva o fator \\(t\\)':', por isso a potência de \\(t\\) vai só até \\(t'+(g.m>2?'^{'+(g.m-1)+'}':'')+'\\)')};
   const tab=R.map(r=>'<li>\\('+tbZ(r.c,r.d)+'\\), '+mName(r.m,r.d>0)+': \\('+basis.filter(f=>f.c===r.c&&f.d===r.d).map(tbTeX).join(',\\ ')+'\\)</li>').join('');
   /* verificação: cada função da base anula p(D) (raiz com a multiplicidade certa) */
   const p=R.reduce((a,r)=>{let q=a;const f=r.d>0?[r.c*r.c+r.d*r.d,-2*r.c,1]:[-r.c,1];for(let j=0;j<r.m;j++)q=pmul(q,f);return q},[1]);
   if(p.length-1!==n)console.error('tabex: grau errado');
   R.forEach(r=>{let q=p;for(let j=0;j<r.m;j++){const v=r.d>0?mcCev(q,r.c,r.d):[mcEv(q,r.c),0];if(Math.abs(v[0])+Math.abs(v[1])>1e-6)console.error('tabex: raiz errada',r);q=mcDer(q)}});
   return{R:R,n:n,fac:fac,opts:opts,why:why,tab:tab}}
-W.tabex={init(s){const qo=$('[data-out=q]',s),oo=$('[data-out=opts]',s),fb=$('[data-out=fb]',s),sc=$('[data-out=score]',s),bc=$('[data-act=check]',s);let ok=0,tot=0,cur=null,done=false;
-  function gen(){cur=tbGen();done=false;bc.disabled=false;
+W.tabex={init(s){const qo=$('[data-out=q]',s),oo=$('[data-out=opts]',s),fb=$('[data-out=fb]',s),sc=$('[data-out=score]',s),bc=$('[data-act=check]',s),comoP=fb.previousElementSibling;let ok=0,tot=0,cur=null,done=false;
+  function gen(){cur=tbGen();done=false;bc.disabled=false;comoP.style.display='';
     setTeX(qo,'<p>Uma EDO linear homogénea de ordem \\('+cur.n+'\\) tem polinómio característico</p>\\[p(\\lambda)='+cur.fac+'.\\]<p>Selecione <b>todas</b> as funções que são soluções da equação.</p>');
     setTeX(oo,cur.opts.map((f,i)=>'<button aria-pressed="false" data-i="'+i+'" data-ok="'+(f.ok?1:0)+'">\\('+tbTeX(f)+'\\)</button>').join(''));
     $$('button',oo).forEach(b=>b.addEventListener('click',()=>{if(done)return;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))}));
     fb.innerHTML='<span class="muted">Escolha as funções e carregue em Verificar.</span>'}
-  function check(){if(done)return;done=true;bc.disabled=true;tot++;const errs=[];
+  function check(){if(done)return;done=true;bc.disabled=true;tot++;const errs=[],falta=[];comoP.style.display='none';
     $$('button',oo).forEach(b=>{const f=cur.opts[+b.dataset.i],sel=b.getAttribute('aria-pressed')==='true';b.disabled=true;
-      if(f.ok&&sel)b.classList.add('right');else if(f.ok&&!sel){b.classList.add('missed');errs.push('<li>Faltou \\('+tbTeX(f)+'\\): '+cur.why(f)+'.</li>')}
+      if(f.ok&&sel)b.classList.add('right');else if(f.ok&&!sel){b.classList.add('missed');falta.push('\\('+tbTeX(f)+'\\)')}
       else if(!f.ok&&sel){b.classList.add('wrong');errs.push('<li>\\('+tbTeX(f)+'\\) não é solução: '+cur.why(f)+'.</li>')}});
-    const all=errs.length===0;if(all)ok++;sc.textContent='polinómios certos: '+ok+' / '+tot;
-    setTeX(fb,(all?'<p class="good">Certo!</p>':'<p class="bad">'+errs.length+' '+(errs.length===1?'opção errada':'opções erradas')+'.</p><ul>'+errs.join('')+'</ul>')+
+    const ne=errs.length+falta.length,all=ne===0;if(all)ok++;if(falta.length)errs.unshift('<li>'+(falta.length===1?'Faltou ':'Faltaram ')+falta.join(', ')+' (a tracejado).</li>');sc.textContent='polinómios certos: '+ok+' / '+tot;
+    setTeX(fb,(all?'<p class="good">Certo!</p>':'<p class="bad">'+ne+' '+(ne===1?'opção errada':'opções erradas')+'.</p><ul>'+errs.join('')+'</ul>')+
       '<p style="margin:.4em 0 .1em"><b>Resolução.</b> As raízes de \\(p\\) e as \\('+cur.n+'\\) funções que dão:</p><ul>'+cur.tab+'</ul>')}
   bc.addEventListener('click',check);$('[data-act=new]',s).addEventListener('click',gen);gen();sc.textContent='polinómios certos: 0 / 0'}};
 

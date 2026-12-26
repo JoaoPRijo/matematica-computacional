@@ -1379,11 +1379,11 @@ function passos(p,co,int){const C_=co?cCos(p):cSen(p),x=co?'a_n':'b_n',h=[],N=()
   if(int&&p[0])h.push(XS(N()+'Integral de \\(x^2\\,e^{i\\pi nx}\\) por partes',TX`\[\int_0^1x^2e^{i\pi nx}dx=\left[x^2\,\frac{e^{i\pi nx}}{i\pi n}\right]_0^1-\frac2{i\pi n}\int_0^1x\,e^{i\pi nx}dx\]\[${INT.replace('\\int_0^1x^2e^{i\\pi nx}dx','')}\]`));
   h.push(XS(N()+'Coeficientes',TX`\[${x}=2\,${co?'\\Re':'\\Im'}\int_0^1f(x)\,e^{i\pi nx}dx=${dobro(p,co?REi:IMi)}\]`));const a=coT(C_[0]),b=coT(C_[1]);
   h.push(XS(N()+'Casos de \\(n\\) ímpar e de \\(n\\) par',a===b?TX`O resultado é o mesmo nos dois casos: \[${x}=${a}\]`:TX`\[${x}=\begin{cases}${a}&\text{se }n\text{ é ímpar}\\${b}&\text{se }n\text{ é par}\end{cases}\]`));return[h,C_]}
-W.exco={init(s){exAleat(s,[['lin','Senos: grau 0 ou 1'],['quad','Senos: grau 2'],['cos','Cossenos']],ty=>{const co=ty==='cos',p=ty==='lin'||(co&&rnd(2))?linF():quadF();if(co&&!p[0]&&!p[1])return null;
+W.exco={init(s){exAleat(s,[['lin','Série de senos, grau 0 ou 1'],['quad','Série de senos, grau 2'],['cos','Série de cossenos']],ty=>{const co=ty==='cos',p=ty==='lin'||(co&&rnd(2))?linF():quadF();if(co&&!p[0]&&!p[1])return null;
   const[h,C_]=passos(p,co,true),en=TX`Determine a série de ${co?'cossenos':'senos'} em \([0,1]\) da função \[f(x)=${polF(p)}.\]`;let ini='';
   if(co){const m=qadd(qadd(Q(p[0],3),Q(p[1],2)),Q(p[2]));ini=m.n?qT(m):'';h.push(XS((h.length+1)+'. Termo constante',TX`\[\frac{a_0}2=\int_0^1f(x)\,dx=${qT(m)}\]`))}
   h.push(XS((h.length+1)+'. Série de '+(co?'cossenos':'senos'),linhas('',ini,serT(C_,'',co?'cos':'sen')),true));return{en,h:h.join('')}})}};
-W.excal={init(s){exAleat(s,[['lin','Grau 0 ou 1'],['quad','Grau 2']],ty=>{const p=ty==='lin'?linF():quadF(),al=pick(ALF),[h,C_]=passos(p,false),n1=nzL(C_[0]).length?1:2,b=n1===1?C_[0]:C_[1];
+W.excal={init(s){exAleat(s,[['lin','Polinómio de grau 0 ou 1'],['quad','Polinómio de grau 2']],ty=>{const p=ty==='lin'?linF():quadF(),al=pick(ALF),[h,C_]=passos(p,false),n1=nzL(C_[0]).length?1:2,b=n1===1?C_[0]:C_[1];
   h.push(XS('3. Solução',TX`Multiplica-se cada termo por \(${fatT(al)}\), com \(\alpha=${al}\): `+linhas('u(t,x)=','',serT(C_,fatT(al),'sen')),true));
   h.push(XS('4. Comportamento',maior(n1)));
   return{en:TX`Resolva \(\ ${calorT(al)}\), ${barT} e \[u(0,x)=${polF(p)}\quad\text{para }x\in\left]0,1\right[.\]`,h:h.join('')}})}};

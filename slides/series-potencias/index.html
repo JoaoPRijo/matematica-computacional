@@ -49,7 +49,7 @@
       <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Perguntas rápidas, flashcards, resumo e exercícios.</span></span></li>
       <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Convergência uniforme, zeros de polinómios e demonstrações.</span></span></li>
     </ol>
-    <p class="antes"><b>Antes de começar:</b> convém dominar o <a href="../numeros-complexos/index.html#plano-complexo">módulo</a> (Tema 1), as <a href="../diferenciabilidade/index.html#holomorfa">funções holomorfas</a> (Tema 3) e a <a href="../integracao/index.html#formula-cauchy">fórmula integral de Cauchy</a> (Tema 4).</p>
+    <p class="antes"><b>Antes de começar:</b> convém dominar o <a href="../numeros-complexos/index.html#modulo">módulo</a> (Tema 1), as <a href="../diferenciabilidade/index.html#holomorfa">funções holomorfas</a> (Tema 3) e a <a href="../integracao/index.html#formula-cauchy">fórmula integral de Cauchy</a> (Tema 4).</p>
   </div>
 </div>
 </section>
@@ -906,7 +906,7 @@ W.geo={init(s){const P=PlanoC($('svg.pl',s),[-1.8,3.2,-2.3,2.7],{marcas:1}),ro=$
 const LW=[[1,1,2],[1,2,3],[2,1,3],[0,1,2],[0,1,3],[1,-1,2],[3,1,4],[0,-2,3],[-1,1,2],[1,1,3],[2,-1,4],[1,2,2],[1,1,1],[2,1,2],[-1,0,3],[0,-1,2],[3,-1,5],[2,2,5]];
 const modF=(p,q,d)=>{const[a,b]=sqrtParts(p*p+q*q),x=Q(a,d);return(b===1?qT(x):x.d===1?(x.n===1?'':x.n)+'\\sqrt{'+b+'}':TX`\frac{${x.n===1?'':x.n}\sqrt{${b}}}{${x.d}}`)};
 const elev=t=>/^[0-9]+$|^i$/.test(t)?t+'^n':/^[0-9]*i$|^-/.test(t)&&!/frac/.test(t)?'('+t+')^n':/frac/.test(t)?'\\left('+t+'\\right)^n':'('+t+')^n';
-W.exser={init(s){exAleat(s,[['geo','Série geométrica'],['cri','Critérios']],t=>{
+W.exser={init(s){exAleat(s,[['geo','Série geométrica'],['cri','Critérios de convergência']],t=>{
   if(t==='geo'){const[p,q,d]=pick(LW),w=G(Q(p,d),Q(q,d)),wt=cT(w),n0=pick([0,0,0,1,1,2]),A=pick([1,1,1,2,3]),m=p*p+q*q,ok=m<d*d,S=gscale(gdiv(gpow(w,n0),gsub(G(1),w)),A),ser=TX`${SOM(n0)}${A===1?'':A+'\\,'}${elev(wt)}`,den=gsub(G(1),w);
     let h=XS('1. Módulo da razão',TX`A razão é \(z=${wt}\) e \[|z|=${d===1||gcd(gcd(Math.abs(p),Math.abs(q)),d)>1||!p||!q?'':TX`\frac{\sqrt{${p*p}+${q*q}}}{${d}}=`}${modF(p,q,d)}\] ${ok?'É menor do que \\(1\\): a série converge.':(m===d*d?'É igual a \\(1\\)':'É maior do que \\(1\\)')+': a série diverge, porque o termo geral não tende para \\(0\\).'}`,!ok);
     if(ok)h+=(n0||A>1?XS('2. Escrever a partir de \\(n=0\\)',TX`${n0?TX`A primeira parcela é \(${A===1?'':A+'\\,'}z${n0===1?'':'^2'}\)`+(n0===2||A>1?'':'')+'. ':''}Pondo \(${(A===1?'':A)+(n0?'z'+(n0===1?'':'^2'):'')}\) em evidência, \[${SOM(n0)}${A===1?'':A}z^n=${A===1?'':A}${n0?'z'+(n0===1?'':'^2'):''}${SOM(0)}z^n=\frac{${(A===1?'':A)+(n0?'z'+(n0===1?'':'^2'):'')||'1'}}{1-z}\]`):'')
@@ -957,7 +957,7 @@ function famRaio(){const q=2+rnd(4),r=2+rnd(2);return pick([
   {s:0,ser:u=>TX`\frac{${u}}{(3+4i)^n}`,c:TX`\frac1{(3+4i)^n}`,quo:TX`\left|\frac{(3+4i)^{n+1}}{(3+4i)^n}\right|=|3+4i|=5`,R:Q(5)},
   {s:1,ser:u=>TX`\frac{i^n}{n}\,${u}`,c:TX`\frac{i^n}n`,quo:TX`\frac{n+1}n\to1\quad\text{porque }|i|=1`,R:Q(1)}])}
 const centro=()=>G(rnd(5)-2,rnd(5)-2),zan=(a,m)=>gzero(a)?'z^{'+m+'}':'('+zm(a)+')^{'+m+'}',zn=a=>gzero(a)?'z^n':'('+zm(a)+')^n';
-W.exraio={init(s){exAleat(s,[['coc','Raio com o quociente'],['pot','Só algumas potências']],t=>{const a=centro();
+W.exraio={init(s){exAleat(s,[['coc','Raio com o quociente'],['pot','Séries só com algumas potências']],t=>{const a=centro();
   if(t==='coc'){const f=famRaio(),u=zn(a),ser=TX`${SOM(f.s)}${f.ser(u)}`,R2=f.R===null?Infinity:f.R2||f.R.n*f.R.n/(f.R.d*f.R.d),RT=f.R===null?INF:f.R2?raizT(f.R2):qT(f.R),zab=gzero(a)?'z':zm(a);
     const pts=[];let g=0;while(pts.length<2&&g++<60){const z=G(rnd(9)-4,rnd(7)-3),d=gmag(gsub(z,a));if(d===0||d===R2||pts.some(x=>cT(x)===cT(z)))continue;if(pts.length===1&&R2<Infinity&&R2>=1.5&&(gmag(gsub(pts[0],a))<R2)===(d<R2)&&g<40)continue;if(d>R2*9+16)continue;pts.push(z)}
     if(pts.length<2)return null;
@@ -991,7 +991,7 @@ W.parc={init(s){const v=$$('svg.pl',s),ro=$('[data-out=ro]',s),leg=$('[data-out=
 
 /* ---------- exercícios: séries de Taylor ---------- */
 const zma=a=>gzero(a)?'z':zm(a),bom=g=>cT(g)[0]!=='-'&&!gzero(g);
-W.extay={init(s){exAleat(s,[['fra','Frações'],['exp','Séries conhecidas'],['der','Derivadas'],['dis','Raio']],t=>{
+W.extay={init(s){exAleat(s,[['fra','Frações'],['exp','Usar séries conhecidas'],['der','Usar derivadas'],['dis','Raio de convergência']],t=>{
   if(t==='fra'){const a=G(rnd(5)-2,pick([0,0,0,1,-1,2])),A=pick([1,1,1,2,3]),fa=Math.random()<.5,c=G(rnd(7)-3,pick([0,0,0,1,-1,2]));/* A/(c-z) ou A/(z-c) */
     const d=fa?gsub(c,a):gsub(a,c);if(!bom(d))return null;if(fa&&(!bom(c)))return null;const dT=cT(d),r=raizT(gmag(d)),um=dT==='1',f=fa?TX`\frac{${A}}{${cT(c)}-z}`:TX`\frac{${A}}{${zma(c)}}`,u=zma(a),un=gzero(a)?'z':'('+zm(a)+')',dp=(e)=>/^[0-9]+$|^i$/.test(dT)?dT+'^{'+e+'}':'('+dT+')^{'+e+'}',fr=um?u:TX`\frac{${u}}{${dT}}`,w=fa?fr:(um&&gzero(a)?'-z':um?'-('+u+')':'-'+fr);
     const cn=(A===1&&um&&!fa?'(-1)^n':fa?(um?(A===1?'':String(A)):TX`\frac{${A}}{${dp('n+1')}}`):um?A+'\\,(-1)^n':TX`\frac{${A===1?'':A+'\\,'}(-1)^n}{${dp('n+1')}}`),S1=TX`${SOM(0)}${cn}${cn?'\\,':''}${gzero(a)?'z^n':un+'^n'}`;
