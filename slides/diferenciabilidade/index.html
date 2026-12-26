@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Matemática Computacional, Iscte Sintra: derivada complexa, funções holomorfas, equações de Cauchy-Riemann, funções harmónicas e harmónicas conjugadas. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
+<title>3. Diferenciabilidade · Matemática Computacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-tema="3">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 3 · Licenciatura em MATD</p>
+      <h1>Diferenciabilidade</h1>
+      <p class="lead">A derivada define-se como em \(\R\), mas exige muito mais: o limite tem de ser o mesmo em todas as direções do plano. Daqui saem as equações de Cauchy-Riemann e as funções harmónicas.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="Um pequeno quadrado transformado pela função z ao quadrado"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:3em">Um pequeno quadrado transformado por \(f(z)=z^2\). A imagem é quase um quadrado, rodado e ampliado.</span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:62em">
+    <ol class="plan duas">
+      <li data-go="sec-derivada"><span><b>Derivada</b><span class="small muted">Definição, exemplos, funções holomorfas e regras de derivação.</span></span></li>
+      <li data-go="sec-cauchy-riemann"><span><b>Equações de Cauchy-Riemann</b><span class="small muted">O que têm de satisfazer as partes real e imaginária.</span></span></li>
+      <li data-go="sec-teorema"><span><b>Teorema de Cauchy-Riemann</b><span class="small muted">Quando é que as equações garantem a diferenciabilidade.</span></span></li>
+      <li data-go="sec-reconstruir"><span><b>Reconstruir uma função holomorfa</b><span class="small muted">Determinar a parte imaginária a partir da parte real.</span></span></li>
+      <li data-go="sec-harmonicas"><span><b>Funções harmónicas</b><span class="small muted">Laplaciano e harmónicas conjugadas.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Perguntas rápidas, flashcards, resumo e exercícios.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Significado geométrico da derivada e demonstrações.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> convém dominar as <a href="../funcoes-complexas/index.html#partes-uv">partes real e imaginária de uma função</a>, os <a href="../funcoes-complexas/index.html#caminhos">limites por caminhos diferentes</a> (Tema 2) e as derivadas parciais.</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.1: DERIVADA -->
+<section class="slide secao" data-id="sec-derivada" data-title="Derivada" data-sec="Derivada">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.1</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 1 de 7</p>
+      <h1>Derivada</h1>
+      <p class="lead">A fórmula é a mesma que em \(\R\). A diferença está no limite: em \(\C\), podemos aproximar-nos de um ponto por infinitas direções.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="derivada" data-title="Derivada de uma função complexa" data-sec="Derivada">
+<div class="wrap">
+  <h2>Derivada de uma função complexa</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Derivada</span>Seja \(\Omega\subset\C\) um conjunto aberto e \(z_0\in\Omega\). A função \(f:\Omega\to\C\) é <b>diferenciável</b> em \(z_0\) se existe o limite
+\[f'(z_0)=\lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0}.\]</div>
+<div class="box prop step"><span class="k">Outra forma de escrever</span>Com \(h=z-z_0\),
+\[f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}h.\]</div>
+<div class="box erro step"><span class="k">Atenção</span>Aqui \(h\) é um número <b>complexo</b>. O limite tem de ser o mesmo quando \(h\to0\) por qualquer direção do plano.</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule, pela definição, a derivada de \(f(z)=z^2\).</div>
+<div class="box ex step"><span class="k">Passo 1: simplificar o quociente</span>\[\frac{z^2-z_0^2}{z-z_0}=\frac{(z-z_0)(z+z_0)}{z-z_0}=z+z_0\]</div>
+<div class="box ex step"><span class="k">Passo 2: calcular o limite</span>\[f'(z_0)=\lim_{z\to z_0}(z+z_0)=2z_0\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\((z^2)'=2z\) em todos os pontos de \(\C\). Do mesmo modo, \((z^n)'=n\,z^{n-1}\) para \(n\in\N\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-conjugado" data-title="Exemplo: z̄ não é diferenciável" data-sec="Derivada">
+<div class="wrap">
+  <h2>Exemplo: \(\conj z\) não é diferenciável</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Mostre que \(f(z)=\conj z\) não é diferenciável em nenhum ponto de \(\C\).</div>
+<div class="box ex step"><span class="k">Passo 1: escrever o quociente</span>\[\frac{f(z_0+h)-f(z_0)}h=\frac{\conj{z_0}+\conj h-\conj{z_0}}h=\frac{\conj h}h\]</div>
+<div class="box ex step"><span class="k">Passo 2: usar a forma polar</span>Com \(h=\tq r\,e^{i\lr\theta}\),
+\[\frac{\conj h}h=\frac{\tq r\,e^{-i\lr\theta}}{\tq r\,e^{i\lr\theta}}=e^{-2i\lr\theta}.\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: comparar duas direções</span><ul><li>Na horizontal, \(\lr{\theta=0}\): o quociente vale \(1\).</li><li>Na vertical, \(\lr{\theta=\frac\pi2}\): o quociente vale \(e^{-i\pi}=-1\).</li></ul></div>
+<div class="box prop step"><span class="k">Conclusão</span>O valor depende da direção, logo o limite não existe. Como \(z_0\) é qualquer, \(\conj z\) não é diferenciável em nenhum ponto.</div>
+<div class="box nota step"><span class="k">Observação</span>Como função de \(\R^2\), \((x,y)\mapsto(x,-y)\) é uma simetria muito simples. Ter derivada complexa é uma exigência muito mais forte.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-modulo" data-title="Exemplo: |z|² só é diferenciável em 0" data-sec="Derivada">
+<div class="wrap">
+  <h2>Exemplo: \(|z|^2\) só é diferenciável em \(0\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine os pontos onde \(f(z)=|z|^2\) é diferenciável.</div>
+<div class="box ex step"><span class="k">Passo 1: desenvolver</span>Como \(|z|^2=z\,\conj z\),
+\[|z_0+h|^2=(z_0+h)(\conj{z_0}+\conj h)=|z_0|^2+z_0\conj h+\conj{z_0}h+h\conj h.\]</div>
+<div class="box ex step"><span class="k">Passo 2: escrever o quociente</span>\[\frac{f(z_0+h)-f(z_0)}h=z_0\frac{\conj h}h+\conj{z_0}+\conj h\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: fazer \(h\to0\) na direção \(\theta\)</span>Já vimos que \(\frac{\conj h}h=e^{-2i\lr\theta}\). Logo o quociente aproxima-se de
+\[z_0\,e^{-2i\lr\theta}+\conj{z_0}.\]</div>
+<div class="box ex step"><span class="k">Passo 4: separar os casos</span><ul><li>Se \(z_0\neq0\), o valor depende de \(\lr\theta\): o limite não existe.</li><li>Se \(z_0=0\), o quociente é \(\conj h\), que tende para \(0\).</li></ul></div>
+<div class="box prop step"><span class="k">Conclusão</span>\(f\) só é diferenciável em \(z=0\), com \(f'(0)=0\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="direcoes" data-title="Interpretação geométrica: o quociente em todas as direções" data-sec="Derivada" data-w="quoc">
+<div class="wrap">
+  <h2>Interpretação geométrica: o quociente em todas as direções</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>Escolhe-se \(z_0\) e toma-se \(h=\tq r\,e^{i\lr\theta}\). À direita está o valor do quociente \(\dfrac{f(z_0+h)-f(z_0)}h\). A tracejado, os valores do quociente em <b>todas</b> as direções, com o mesmo \(\tq r\).</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>direção \(\theta\)</span><input type="range" data-in="t" min="0" max="360" step="5" value="40"><b data-out="vt"></b></label><label><span>distância \(r\)</span><input type="range" data-in="r" min="0.02" max="1.2" step="0.02" value="1"><b data-out="vr"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span><span data-out="leg" style="display:block;min-height:5.6em"></span></div>
+</div><div><div class="dois"><figure><figcaption>\(z_0\) e \(z_0+h\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Ponto z0 e ponto z0 mais h"></svg></figure><figure><figcaption>valor do quociente</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Valores do quociente em todas as direções"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="holomorfa" data-title="Funções holomorfas" data-sec="Derivada">
+<div class="wrap">
+  <h2>Funções holomorfas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Função holomorfa</span>\(f\) é <b>holomorfa</b> num conjunto aberto \(\Omega\) se é diferenciável em <b>todos</b> os pontos de \(\Omega\).</div>
+<div class="box ex step"><span class="k">Exemplos</span><ul><li>\(z^2\) é holomorfa em \(\C\).</li><li>\(\conj z\) não é holomorfa em nenhum aberto.</li><li>\(|z|^2\) é diferenciável em \(0\), mas não é holomorfa em nenhum aberto: qualquer bola à volta de \(0\) tem pontos onde a derivada não existe.</li></ul></div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Diferenciável implica contínua</span>Se \(f\) é diferenciável em \(z_0\), então \(f\) é contínua em \(z_0\).</div>
+<div class="box nota step"><span class="k">Justificação</span>\[f(z)-f(z_0)=\underbrace{\frac{f(z)-f(z_0)}{z-z_0}}_{\to\,f'(z_0)}\ \underbrace{(z-z_0)}_{\to\,0}\ \to\ 0\]</div>
+<div class="box erro step"><span class="k">Atenção</span>O contrário é falso: \(\conj z\) é contínua em \(\C\) e não é diferenciável em nenhum ponto.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="regras" data-title="Regras de derivação" data-sec="Derivada">
+<div class="wrap">
+  <h2>Regras de derivação</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Regras</span>Se \(f\) e \(g\) são diferenciáveis, são válidas as regras habituais:
+\[(f+g)'=f'+g',\qquad(fg)'=f'g+fg',\] \[\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\quad\text{se }g\neq0,\] \[(f\circ g)'(z)=f'(g(z))\,g'(z).\]</div>
+<div class="box prop step"><span class="k">Polinómios e funções racionais</span>Os polinómios são holomorfos em \(\C\). Um quociente de polinómios \(\frac PQ\) é holomorfo nos pontos onde \(Q\neq0\).</div>
+</div>
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Onde é holomorfa \(f(z)=\dfrac{z^2}{z^2+1}\)? Calcule \(f'(z)\).</div>
+<div class="box ex step"><span class="k">Passo 1: zeros do denominador</span>\[z^2+1=0\iff z=\pm i\]</div>
+<div class="box ex step"><span class="k">Passo 2: regra do quociente</span>\[f'(z)=\frac{2z(z^2+1)-z^2\cdot2z}{(z^2+1)^2}=\frac{2z}{(z^2+1)^2}\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(f\) é holomorfa em \(\C\setminus\{i,-i\}\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-regras" data-title="Exercício aleatório: regras de derivação" data-sec="Derivada" data-w="exreg">
+<div class="wrap">
+  <h2>Exercício aleatório: regras de derivação</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">As regras são as mesmas que em \(\R\). Substitua o valor de \(z_0\) só depois de derivar.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.2: EQUAÇÕES DE CAUCHY-RIEMANN -->
+<section class="slide secao" data-id="sec-cauchy-riemann" data-title="Equações de Cauchy-Riemann" data-sec="Equações de Cauchy-Riemann">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.2</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 2 de 7</p>
+      <h1>Equações de Cauchy-Riemann</h1>
+      <p class="lead">Se \(f=u+iv\) é diferenciável, as derivadas parciais de \(u\) e de \(v\) estão ligadas por duas equações.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="cauchy-riemann" data-title="Equações de Cauchy-Riemann" data-sec="Equações de Cauchy-Riemann">
+<div class="wrap">
+  <h2>Equações de Cauchy-Riemann</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Derivadas parciais</span>Em \(\pd ux\) deriva-se em ordem a \(x\), com \(y\) constante. Em \(\pd uy\) deriva-se em ordem a \(y\), com \(x\) constante. Por exemplo, se \(u=x^2y\), então \(\pd ux=2xy\) e \(\pd uy=x^2\).</div>
+<div class="box teo step"><span class="k">Condição necessária</span>Se \(f=\az u+i\rx v\) é diferenciável em \(z_0=x_0+iy_0\), então em \((x_0,y_0)\)
+\[\pd{\az u}x=\pd{\rx v}y\qquad\text{e}\qquad\pd{\az u}y=-\pd{\rx v}x.\] São as <b>equações de Cauchy-Riemann</b>. Além disso,
+\[f'(z_0)=\pd{\az u}x+i\,\pd{\rx v}x.\]</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Verifique as equações de Cauchy-Riemann para \(f(z)=z^2\) e calcule \(f'(z)\) a partir delas.</div>
+<div class="box ex step"><span class="k">Passo 1: partes real e imaginária</span>\[\az{u=x^2-y^2},\qquad\rx{v=2xy}\]</div>
+<div class="box ex step"><span class="k">Passo 2: derivadas parciais</span>\[\pd{\az u}x=2x=\pd{\rx v}y,\qquad\pd{\az u}y=-2y=-\pd{\rx v}x\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>As equações são satisfeitas em todos os pontos e
+\[f'(z)=\pd{\az u}x+i\,\pd{\rx v}x=2x+2iy=2z.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-cauchy-riemann" data-title="Demonstração: equações de Cauchy-Riemann" data-sec="Equações de Cauchy-Riemann">
+<div class="wrap">
+  <h2>Demonstração: equações de Cauchy-Riemann</h2>
+<div class="cols c64">
+<div>
+<div class="box ideia"><span class="k">Ideia</span>Se \(f\) é diferenciável em \(z_0\), o limite é o mesmo em todas as direções. Basta comparar a horizontal com a vertical.</div>
+<div class="box ex step"><span class="k">Passo 1: direção horizontal, \(\az h\) real</span>Só muda \(x\), logo os limites de \(u\) e de \(v\) são derivadas em ordem a \(x\):
+\[f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}h=\pd ux+i\,\pd vx\]</div>
+<div class="box ex step"><span class="k">Passo 2: direção vertical, \(\rx{h=ik}\) com \(k\) real</span>Só muda \(y\), e divide-se por \(ik\):
+\[\begin{aligned}f'(z_0)&amp;=\lim_{k\to0}\frac{f(z_0+ik)-f(z_0)}{ik}\\&amp;=\frac1i\left(\pd uy+i\,\pd vy\right)=\pd vy-i\,\pd uy\end{aligned}\]</div>
+<div class="box prop step"><span class="k">Passo 3: igualar as partes real e imaginária</span>De \(\pd ux+i\,\pd vx=\pd vy-i\,\pd uy\) resulta \[\pd ux=\pd vy\qquad\text{e}\qquad\pd vx=-\pd uy.\]</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="duasdir" role="img" aria-label="Aproximação ao ponto z0 na horizontal e na vertical"></svg>
+<p class="tiny muted" style="text-align:center">Dois caminhos para \(z_0\): na horizontal só muda \(x\), na vertical só muda \(y\).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="usar-cauchy-riemann" data-title="Exemplo: excluir pontos com as equações de Cauchy-Riemann" data-sec="Equações de Cauchy-Riemann">
+<div class="wrap">
+  <h2>Exemplo: excluir pontos com as equações de Cauchy-Riemann</h2>
+<div class="cols">
+<div>
+<div class="box nota"><span class="k">Como usar a condição necessária</span>Se uma das equações falha em \(z_0\), então \(f\) <b>não</b> é diferenciável em \(z_0\).</div>
+<div class="box erro step"><span class="k">Enunciado</span>Mostre que \(f(z)=\Re z\) não é diferenciável em nenhum ponto.</div>
+<div class="box ex step"><span class="k">Resolução</span>\(\az{u=x}\) e \(\rx{v=0}\). Em todos os pontos,
+\[\pd{\az u}x=1\neq0=\pd{\rx v}y.\] A primeira equação falha sempre, logo \(f\) não é diferenciável em nenhum ponto.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Em que pontos pode ser diferenciável \(f(x+iy)=x^2+iy^2\)?</div>
+<div class="box ex step"><span class="k">Passo 1: derivadas parciais</span>Com \(\az{u=x^2}\) e \(\rx{v=y^2}\):
+\[\pd{\az u}x=2x,\quad\pd{\rx v}y=2y,\quad\pd{\az u}y=0,\quad\pd{\rx v}x=0\]</div>
+<div class="box ex step"><span class="k">Passo 2: resolver as equações</span>\[2x=2y\iff y=x\] A segunda equação, \(0=-0\), é sempre satisfeita.</div>
+<div class="box prop step"><span class="k">Conclusão</span>Fora da reta \(y=x\), \(f\) não é diferenciável. Como uma reta não contém nenhuma bola aberta, \(f\) não é holomorfa em nenhum aberto.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-cauchy-riemann" data-title="Exercício aleatório: equações de Cauchy-Riemann" data-sec="Equações de Cauchy-Riemann" data-w="excr">
+<div class="wrap">
+  <h2>Exercício aleatório: equações de Cauchy-Riemann</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Calcule as quatro derivadas parciais e resolva \(\pd ux=\pd vy\) e \(\pd uy=-\pd vx\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="cr-insuficiente" data-title="As equações num só ponto não são suficientes" data-sec="Equações de Cauchy-Riemann">
+<div class="wrap">
+  <h2>As equações num só ponto não são suficientes</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Mostre que \(f(x+iy)=\sqrt{|xy|}\) satisfaz as equações de Cauchy-Riemann em \(0\), mas não é diferenciável em \(0\).</div>
+<div class="box ex step"><span class="k">Passo 1: derivadas parciais em \((0,0)\)</span>\(\az{u=\sqrt{|xy|}}\) e \(\rx{v=0}\). Nos eixos, \(u(x,0)=0\) e \(u(0,y)=0\), logo em \((0,0)\)
+\[\pd ux=\pd uy=\pd vx=\pd vy=0.\] As equações são satisfeitas.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 2: quociente na direção \(\theta\)</span>Com \(h=\tq r\,e^{i\lr\theta}\), isto é, \(x=\tq r\cos\lr\theta\) e \(y=\tq r\sen\lr\theta\),
+\[\frac{f(h)-f(0)}h=\frac{\tq r\sqrt{|\cos\lr\theta\sen\lr\theta|}}{\tq r\,e^{i\lr\theta}}=\sqrt{|\cos\lr\theta\sen\lr\theta|}\;e^{-i\lr\theta}.\]</div>
+<div class="box ex step"><span class="k">Passo 3: comparar direções</span>Para \(\lr{\theta=0}\) vale \(0\). Para \(\lr{\theta=\frac\pi4}\) vale \(\frac1{\sqrt2}e^{-i\pi/4}\neq0\). O limite não existe.</div>
+<div class="box erro step"><span class="k">Atenção</span>As equações de Cauchy-Riemann num ponto são necessárias, mas não são suficientes para que \(f\) seja diferenciável nesse ponto.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.3: TEOREMA DE CAUCHY-RIEMANN -->
+<section class="slide secao" data-id="sec-teorema" data-title="Teorema de Cauchy-Riemann" data-sec="Teorema de Cauchy-Riemann">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.3</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 3 de 7</p>
+      <h1>Teorema de Cauchy-Riemann</h1>
+      <p class="lead">Se as derivadas parciais forem contínuas, as equações de Cauchy-Riemann num aberto garantem que a função é holomorfa.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="teorema-cauchy-riemann" data-title="Teorema de Cauchy-Riemann" data-sec="Teorema de Cauchy-Riemann">
+<div class="wrap">
+  <h2>Teorema de Cauchy-Riemann</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Classe \(C^1\)</span>Uma função real \(u(x,y)\) é de <b>classe \(C^1\)</b> se tem derivadas parciais \(\pd ux\) e \(\pd uy\) e elas são contínuas.</div>
+<div class="box teo step"><span class="k">Teorema de Cauchy-Riemann</span>Sejam \(u\) e \(v\) de classe \(C^1\) num aberto \(\Omega\). A função \(f=\az u+i\rx v\) é holomorfa em \(\Omega\) <b>se e só se</b>
+\[\pd{\az u}x=\pd{\rx v}y\qquad\text{e}\qquad\pd{\az u}y=-\pd{\rx v}x\] em todos os pontos de \(\Omega\). Nesse caso, \(f'=\pd{\az u}x+i\,\pd{\rx v}x\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Mostre que \(e^z\) é holomorfa em \(\C\) e calcule a sua derivada.</div>
+<div class="box ex step"><span class="k">Passo 1: partes real e imaginária</span>\(\az{u=e^x\cos y}\) e \(\rx{v=e^x\sen y}\) são de classe \(C^1\).</div>
+<div class="box ex step"><span class="k">Passo 2: verificar as equações</span>\[\pd{\az u}x=e^x\cos y=\pd{\rx v}y\] \[\pd{\az u}y=-e^x\sen y=-\pd{\rx v}x\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(e^z\) é holomorfa em \(\C\) e
+\[(e^z)'=\pd{\az u}x+i\,\pd{\rx v}x=e^x\cos y+i\,e^x\sen y=e^z.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="derivadas-elementares" data-title="Derivadas das funções elementares" data-sec="Teorema de Cauchy-Riemann">
+<div class="wrap">
+  <h2>Derivadas das funções elementares</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule a derivada de \(\cos z\).</div>
+<div class="box ex step"><span class="k">Passo 1: regra da cadeia</span>\[(e^{iz})'=i\,e^{iz},\qquad(e^{-iz})'=-i\,e^{-iz}\]</div>
+<div class="box ex step"><span class="k">Passo 2: derivar a definição</span>\[(\cos z)'=\frac{i\,e^{iz}-i\,e^{-iz}}2=\frac i2\cdot2i\sen z=-\sen z\]</div>
+<div class="box ex step"><span class="k">Exemplo com produto e cadeia</span>\[\left(z\,e^{z^2}\right)'=e^{z^2}+z\cdot2z\,e^{z^2}=(1+2z^2)\,e^{z^2}\]</div>
+</div>
+<div>
+<table class="vals step">
+<tr><th>\(f(z)\)</th><th>\(f'(z)\)</th><th>Holomorfa em</th></tr>
+<tr><td>\(z^n\), \(n\in\N\)</td><td>\(n\,z^{n-1}\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\frac1z\)</td><td>\(-\frac1{z^2}\)</td><td>\(\C\setminus\{0\}\)</td></tr>
+<tr><td>\(e^z\)</td><td>\(e^z\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\sen z\)</td><td>\(\cos z\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\cos z\)</td><td>\(-\sen z\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\senh z\)</td><td>\(\cosh z\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\cosh z\)</td><td>\(\senh z\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\Log z\)</td><td>\(\frac1z\)</td><td>\(\C\setminus\R_0^-\)</td></tr>
+</table>
+<p class="small muted step">A derivada do logaritmo calcula-se no diapositivo seguinte.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="derivada-logaritmo" data-title="Exemplo: derivada do logaritmo" data-sec="Teorema de Cauchy-Riemann">
+<div class="wrap">
+  <h2>Exemplo: derivada do logaritmo</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Mostre que \(\Log z\) é holomorfa no semiplano \(\Re z\gt 0\) e calcule a sua derivada.</div>
+<div class="box ex step"><span class="k">Passo 1: partes real e imaginária</span>\(\Log z=\ln|z|+i\Arg z\). Como \(x\gt 0\), \(\Arg z=\tgi\!\left(\frac yx\right)\):
+\[\az{u=\tfrac12\ln(x^2+y^2)},\qquad\rx{v=\tgi\!\left(\tfrac yx\right)}\]</div>
+<div class="box ex step"><span class="k">Passo 2: derivadas de \(u\)</span>\[\pd{\az u}x=\frac x{x^2+y^2},\qquad\pd{\az u}y=\frac y{x^2+y^2}\]</div>
+<div class="box ex step"><span class="k">Passo 3: derivadas de \(v\)</span>\[\pd{\rx v}x=\frac{-\frac y{x^2}}{1+\frac{y^2}{x^2}}=\frac{-y}{x^2+y^2},\qquad\pd{\rx v}y=\frac{\frac1x}{1+\frac{y^2}{x^2}}=\frac x{x^2+y^2}\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 4: aplicar o teorema</span>As funções são de classe \(C^1\) e as equações são satisfeitas, logo \(\Log z\) é holomorfa no semiplano e
+\[(\Log z)'=\pd{\az u}x+i\,\pd{\rx v}x=\frac{x-iy}{x^2+y^2}=\frac{\conj z}{|z|^2}=\frac1z.\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[(\Log z)'=\frac1z\]</div>
+<div class="box nota step"><span class="k">Observação</span>O mesmo resultado é válido em \(\C\setminus\R_0^-\). Nos números reais negativos, \(\Log z\) nem sequer é contínua.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-derivadas" data-title="Exercício aleatório: derivadas de funções elementares" data-sec="Teorema de Cauchy-Riemann" data-w="exder">
+<div class="wrap">
+  <h2>Exercício aleatório: derivadas de funções elementares</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Regra da cadeia: \(\big(f(g(z))\big)'=f'(g(z))\,g'(z)\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="diferenciavel-num-ponto" data-title="Exemplo: uma função diferenciável num só ponto" data-sec="Teorema de Cauchy-Riemann">
+<div class="wrap">
+  <h2>Exemplo: uma função diferenciável num só ponto</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine os pontos onde \(f(x+iy)=xy+ixy\) é diferenciável e diga se \(f\) é holomorfa em algum aberto.</div>
+<div class="box ex step"><span class="k">Passo 1: equações de Cauchy-Riemann</span>Com \(\az{u=xy}\) e \(\rx{v=xy}\):
+\[\pd{\az u}x=\pd{\rx v}y\iff y=x\] \[\pd{\az u}y=-\pd{\rx v}x\iff x=-y\] As duas só são satisfeitas em \(x=y=0\). Nos outros pontos, \(f\) não é diferenciável.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 2: usar a definição em \(0\)</span>O conjunto \(\{0\}\) não é aberto, por isso o teorema não se aplica. Com \(h=\tq r\,e^{i\lr\theta}\),
+\[\frac{f(h)-f(0)}h=\frac{\tq{r^2}\cos\lr\theta\sen\lr\theta\,(1+i)}{\tq r\,e^{i\lr\theta}}\] \[=\tq r\cos\lr\theta\sen\lr\theta\,(1+i)\,e^{-i\lr\theta}\ \to\ 0,\] porque \(\tq r\to0\) e o resto é limitado.</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(f\) é diferenciável só em \(0\), com \(f'(0)=0\). Não é holomorfa em nenhum aberto.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-origem" data-title="Exemplo: estudar a diferenciabilidade em 0" data-sec="Teorema de Cauchy-Riemann">
+<div class="wrap">
+  <h2>Exemplo: estudar a diferenciabilidade em \(0\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(f(x+iy)=\dfrac{x^2y+ixy^2}{x^2+y^2}\) para \(x+iy\neq0\) e \(f(0)=0\). Estude a continuidade e a diferenciabilidade de \(f\) em \(0\).</div>
+<div class="box ex step"><span class="k">Passo 1: coordenadas polares</span>Como \(x^2y+ixy^2=xy\,(x+iy)\),
+\[f(z)=\frac{\tq{r^2}\cos\lr\theta\sen\lr\theta\cdot\tq r\,e^{i\lr\theta}}{\tq{r^2}}=\tq r\cos\lr\theta\sen\lr\theta\,e^{i\lr\theta}.\]</div>
+<div class="box ex step"><span class="k">Passo 2: continuidade</span>\(|f(z)|=\tq r\,|\cos\lr\theta\sen\lr\theta|\le\tq r\to0=f(0)\), logo \(f\) é contínua em \(0\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: quociente da derivada</span>\[\frac{f(z)-f(0)}z=\frac{\tq r\cos\lr\theta\sen\lr\theta\,e^{i\lr\theta}}{\tq r\,e^{i\lr\theta}}=\cos\lr\theta\sen\lr\theta\]</div>
+<div class="box ex step"><span class="k">Passo 4: comparar direções</span>Para \(\lr{\theta=0}\) vale \(0\). Para \(\lr{\theta=\frac\pi4}\) vale \(\frac12\). O limite não existe.</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(f\) é contínua em \(0\), mas não é diferenciável em \(0\).</div>
+<div class="box nota step"><span class="k">Como decidir</span>Se no quociente sobra uma potência de \(r\), o limite é \(0\). Se só sobra \(\theta\) e o valor muda com a direção, o limite não existe.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-origem" data-title="Exercício aleatório: diferenciabilidade em 0" data-sec="Teorema de Cauchy-Riemann" data-w="exzero">
+<div class="wrap">
+  <h2>Exercício aleatório: diferenciabilidade em \(0\)</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Use \(z=re^{i\theta}\), \(\conj z=re^{-i\theta}\), \(x=r\cos\theta\), \(y=r\sen\theta\) e \(|z|=r\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="quadro-diferenciabilidade" data-title="Quadro-resumo: estudar a diferenciabilidade de uma função" data-sec="Teorema de Cauchy-Riemann" data-w="diag">
+<div class="wrap">
+  <h2>Quadro-resumo: estudar a diferenciabilidade de uma função</h2>
+<div class="quadro" data-diag>
+<svg class="lig" aria-hidden="true"></svg>
+<div class="q1" data-n="a"><b>1. Escrever \(f=u+iv\)</b><span>Calcular \(\pd ux,\ \pd uy,\ \pd vx,\ \pd vy\) e resolver as equações de Cauchy-Riemann.</span></div>
+<div class="q2 perg step" data-n="b" data-de="a"><b>2. O ponto \(z_0\) satisfaz as equações de Cauchy-Riemann?</b></div>
+<div class="q3 mau step" data-n="c" data-de="b" data-r="Não"><b>\(f\) não é diferenciável em \(z_0\)</b></div>
+<div class="q4 step" data-n="d" data-de="b" data-r="Sim"><b>\(f\) pode ser diferenciável em \(z_0\)</b></div>
+<div class="q5 perg step" data-n="e" data-de="d"><b>3. As equações são satisfeitas num aberto que contém \(z_0\), com \(u\) e \(v\) de classe \(C^1\)?</b></div>
+<div class="q6 bom step" data-n="f" data-de="e" data-r="Sim"><b>\(f\) é holomorfa nesse aberto</b><span>\(f'=\pd ux+i\,\pd vx\)</span></div>
+<div class="q7 step" data-n="g" data-de="e" data-r="Não"><b>Usar a definição em \(z_0\)</b><span>Estudar \(\frac{f(z_0+h)-f(z_0)}h\) com \(h=re^{i\theta}\).</span></div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.4: RECONSTRUIR UMA FUNÇÃO HOLOMORFA -->
+<section class="slide secao" data-id="sec-reconstruir" data-title="Reconstruir uma função holomorfa" data-sec="Reconstruir uma função holomorfa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.4</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 4 de 7</p>
+      <h1>Reconstruir uma função holomorfa</h1>
+      <p class="lead">Se conhecemos a parte real de uma função holomorfa, as equações de Cauchy-Riemann dão a parte imaginária, a menos de uma constante.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-reconstruir" data-title="Exemplo: determinar v a partir de u" data-sec="Reconstruir uma função holomorfa">
+<div class="wrap">
+  <h2>Exemplo: determinar \(v\) a partir de \(u\)</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine as funções \(f=u+iv\) holomorfas em \(\C\) com \(\az{u=x^2-xy-y^2}\).</div>
+<div class="box ex step"><span class="k">Passo 1: primeira equação</span>\[\pd{\rx v}y=\pd{\az u}x=2x-y\] Primitivando em ordem a \(y\), com \(x\) constante,
+\[\rx v=2xy-\frac{y^2}2+C(x).\] A «constante» de integração pode depender de \(x\).</div>
+<div class="box ex step"><span class="k">Passo 2: segunda equação, \(\pd vx=-\pd uy\)</span>\[2y+C'(x)=x+2y\iff C'(x)=x\] Logo \(C(x)=\frac{x^2}2+c\), com \(c\in\R\).</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Parte imaginária</span>\[\rx{v=\frac{x^2}2+2xy-\frac{y^2}2+c}\]</div>
+<div class="box ex step"><span class="k">Passo 3: escrever \(f\) em função de \(z\)</span>Como \(z^2=(x^2-y^2)+i\,2xy\), juntam-se os termos em \(x^2-y^2\) e em \(xy\):
+\[f=\underbrace{(x^2-y^2)+2ixy}_{z^2}+\frac i2\underbrace{\left((x^2-y^2)+2ixy\right)}_{z^2}+ic\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[f(z)=\left(1+\frac i2\right)z^2+ic,\qquad c\in\R\] As funções \(u\) e \(v\) são de classe \(C^1\) e satisfazem as equações em \(\C\), logo \(f\) é holomorfa em \(\C\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-impossivel" data-title="Exemplo: uma função u que não é parte real de nenhuma função holomorfa" data-sec="Reconstruir uma função holomorfa">
+<div class="wrap">
+  <h2>Exemplo: uma função \(u\) que não é parte real de nenhuma função holomorfa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Existe alguma função holomorfa \(f=u+iv\) com \(\az{u=x^2+y^2}\)?</div>
+<div class="box ex step"><span class="k">Passo 1: primeira equação</span>\[\pd{\rx v}y=\pd{\az u}x=2x\ \Rightarrow\ \rx v=2xy+C(x)\]</div>
+<div class="box ex step"><span class="k">Passo 2: segunda equação</span>\[\pd{\rx v}x=-\pd{\az u}y\ \Rightarrow\ 2y+C'(x)=-2y\ \Rightarrow\ C'(x)=-4y\]</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">O que falha</span>\(C'(x)\) só pode depender de \(x\), mas \(-4y\) depende de \(y\). É impossível.</div>
+<div class="box prop step"><span class="k">Conclusão</span>Nenhuma função holomorfa tem parte real \(x^2+y^2\).</div>
+<div class="box nota step"><span class="k">Observação</span>Na secção seguinte vamos ver uma condição simples que permite saber isto antes de fazer os cálculos.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="constantes" data-title="Funções holomorfas constantes" data-sec="Reconstruir uma função holomorfa">
+<div class="wrap">
+  <h2>Funções holomorfas constantes</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Derivada nula</span>Seja \(\Omega\) um aberto <b>conexo</b>. Se \(f\) é holomorfa em \(\Omega\) e \(f'(z)=0\) em todos os pontos, então \(f\) é constante em \(\Omega\).</div>
+<div class="box prop step"><span class="k">Partes constantes</span>Seja \(f=u+iv\) holomorfa num aberto conexo. Se \(u\) é constante, ou \(v\) é constante, ou \(|f|\) é constante, então \(f\) é constante.</div>
+<div class="box nota step"><span class="k">Justificação para \(u\) constante</span>Pelas equações de Cauchy-Riemann,
+\[\pd{\rx v}y=\pd{\az u}x=0,\qquad\pd{\rx v}x=-\pd{\az u}y=0,\] logo \(f'=0\) e \(f\) é constante.</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo</span>Se \(f\) é holomorfa em \(\C\) e só toma valores reais, então \(\rx{v=0}\) é constante. Logo \(f\) é constante.</div>
+<div class="box erro step"><span class="k">Atenção: o conjunto tem de ser conexo</span>Em \(\Omega=B_1(0)\cup B_1(3)\), a função que vale \(0\) no primeiro disco e \(1\) no segundo tem derivada nula em todos os pontos e não é constante.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.5: FUNÇÕES HARMÓNICAS -->
+<section class="slide secao" data-id="sec-harmonicas" data-title="Funções harmónicas" data-sec="Funções harmónicas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.5</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 5 de 7</p>
+      <h1>Funções harmónicas</h1>
+      <p class="lead">As partes real e imaginária de uma função holomorfa têm uma propriedade especial. É ela que permite saber, antes dos cálculos, se é possível encontrar \(v\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="laplaciano" data-title="Laplaciano e funções harmónicas" data-sec="Funções harmónicas">
+<div class="wrap">
+  <h2>Laplaciano e funções harmónicas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Classe \(C^2\)</span>Uma função real \(u(x,y)\) é de <b>classe \(C^2\)</b> se tem derivadas parciais até à 2.ª ordem e todas são contínuas.</div>
+<div class="box def step"><span class="k">Laplaciano</span>\[\Delta u=\pdd ux+\pdd uy\]</div>
+<div class="box def step"><span class="k">Função harmónica</span>Uma função \(u\) de classe \(C^2\) num aberto \(\Omega\) é <b>harmónica</b> em \(\Omega\) se \(\Delta u=0\) em todos os pontos de \(\Omega\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>São harmónicas as funções \(u=x^3-3xy^2\) e \(u=x^2+y^2\)?</div>
+<div class="box ex step"><span class="k">Resolução: primeira função</span>\[\pd ux=3x^2-3y^2\ \Rightarrow\ \pdd ux=6x\] \[\pd uy=-6xy\ \Rightarrow\ \pdd uy=-6x\] \(\Delta u=6x-6x=0\): é harmónica em \(\C\).</div>
+<div class="box ex step"><span class="k">Resolução: segunda função</span>\[\pdd ux=2,\qquad\pdd uy=2\] \(\Delta u=2+2=4\neq0\): não é harmónica.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="holomorfas-harmonicas" data-title="As partes de uma função holomorfa são harmónicas" data-sec="Funções harmónicas">
+<div class="wrap">
+  <h2>As partes de uma função holomorfa são harmónicas</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema</span>Se \(f=\az u+i\rx v\) é holomorfa em \(\Omega\), com \(u\) e \(v\) de classe \(C^2\), então
+\[\Delta\az u=0\qquad\text{e}\qquad\Delta\rx v=0\qquad\text{em }\Omega.\]</div>
+<div class="box nota step"><span class="k">Justificação para \(u\)</span>Derivando as equações de Cauchy-Riemann,
+\[\pdd{\az u}x=\frac\partial{\partial x}\left(\pd{\rx v}y\right),\qquad\pdd{\az u}y=\frac\partial{\partial y}\left(-\pd{\rx v}x\right).\] Para funções de classe \(C^2\), a ordem de derivação pode trocar-se: a soma é \(0\).</div>
+</div>
+<div>
+<table class="vals step">
+<tr><th>\(f(z)\)</th><th>\(u\)</th><th>\(v\)</th></tr>
+<tr><td>\(z^2\)</td><td>\(x^2-y^2\)</td><td>\(2xy\)</td></tr>
+<tr><td>\(z^3\)</td><td>\(x^3-3xy^2\)</td><td>\(3x^2y-y^3\)</td></tr>
+<tr><td>\(e^z\)</td><td>\(e^x\cos y\)</td><td>\(e^x\sen y\)</td></tr>
+<tr><td>\(\Log z\)</td><td>\(\frac12\ln(x^2+y^2)\)</td><td>\(\Arg z\)</td></tr>
+</table>
+<p class="small muted step">Todas estas funções \(u\) e \(v\) são harmónicas (as de \(\Log z\), em \(\C\setminus\R_0^-\)).</p>
+<div class="box prop step"><span class="k">Consequência</span>Se \(\Delta u\neq0\) em algum ponto de \(\Omega\), então \(u\) não é parte real nem parte imaginária de nenhuma função holomorfa em \(\Omega\). Por exemplo, \(x^2+y^2\) tem laplaciano \(4\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="interpretacao-laplaciano" data-title="Interpretação geométrica: o laplaciano" data-sec="Funções harmónicas" data-w="sela">
+<div class="wrap">
+  <h2>Interpretação geométrica: o laplaciano</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>O gráfico de \(u(x,y)\) é uma superfície. Num ponto, \(\pdd ux\) mede a curvatura na direção de \(x\) (linha verde-azulada) e \(\pdd uy\) a curvatura na direção de \(y\) (linha laranja).</div>
+<div class="box prop step"><span class="k">Função harmónica</span>As duas curvaturas são simétricas: se a superfície curva para cima numa direção, curva para baixo na outra. Pode mostrar-se que uma função harmónica não constante não tem máximos nem mínimos locais.</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>\(x\) do ponto</span><input type="range" data-in="x" min="-1" max="1" step="0.1" value="0"><b data-out="vx"></b></label><label><span>\(y\) do ponto</span><input type="range" data-in="y" min="-1" max="1" step="0.1" value="0"><b data-out="vy"></b></label></div>
+</div><div><svg class="pl" viewBox="0 0 400 400" aria-label="Superfície do gráfico de u com duas curvas num ponto"></svg><div class="leituras" data-out="ro" style="justify-content:center"></div><p class="tiny muted" style="text-align:center">Arraste a superfície para a rodar.</p></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-laplaciano" data-title="Exercício aleatório: funções harmónicas" data-sec="Funções harmónicas" data-w="exlap">
+<div class="wrap">
+  <h2>Exercício aleatório: funções harmónicas</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Calcule as duas segundas derivadas e some-as.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="conjugadas" data-title="Harmónicas conjugadas" data-sec="Funções harmónicas">
+<div class="wrap">
+  <h2>Harmónicas conjugadas</h2>
+<div class="cols c64">
+<div>
+<div class="box def"><span class="k">Harmónicas conjugadas</span>Duas funções harmónicas \(\az u\) e \(\rx v\) em \(\Omega\) são <b>harmónicas conjugadas</b> se satisfazem as equações de Cauchy-Riemann, isto é, se \(f=\az u+i\rx v\) é holomorfa em \(\Omega\).</div>
+<div class="box def step"><span class="k">Conjunto simplesmente conexo</span>Um aberto conexo é <b>simplesmente conexo</b> se qualquer linha fechada pode encolher até um ponto sem sair do conjunto. Intuitivamente, <b>não tem buracos</b>.</div>
+<div class="box teo step"><span class="k">Existência de harmónica conjugada</span>Se \(\Omega\) é simplesmente conexo e \(\az u\) é harmónica em \(\Omega\), então existe uma harmónica conjugada \(\rx v\) em \(\Omega\). É única, a menos de uma constante.</div>
+<div class="box erro step"><span class="k">Atenção</span>\(u=\frac12\ln(x^2+y^2)\) é harmónica em \(\C\setminus\{0\}\), que tem um buraco, e não tem harmónica conjugada em \(\C\setminus\{0\}\): seria o argumento, que salta \(2\pi\) ao fim de uma volta.</div>
+</div>
+<div>
+<div class="dois"><figure><figcaption>simplesmente conexo</figcaption><svg class="pl" viewBox="0 0 400 400" data-fig="scs" role="img" aria-label="Disco com linhas fechadas que encolhem até um ponto"></svg></figure><figure><figcaption>tem um buraco</figcaption><svg class="pl" viewBox="0 0 400 400" data-fig="scn" role="img" aria-label="Coroa circular com uma linha fechada à volta do buraco"></svg></figure></div>
+<div class="box ex step"><span class="k">Exemplos</span><ul><li>Simplesmente conexos: \(\C\), discos, semiplanos, \(\C\setminus\R_0^-\).</li><li>Não são: \(\C\setminus\{0\}\) e as coroas \(r\lt |z|\lt R\).</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-conjugada" data-title="Exemplo: harmónica conjugada com uma condição" data-sec="Funções harmónicas">
+<div class="wrap">
+  <h2>Exemplo: harmónica conjugada com uma condição</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Mostre que \(\az{u=y^3-3x^2y+2x}\) é harmónica em \(\C\) e determine a harmónica conjugada \(\rx v\) com \(v(0,0)=1\).</div>
+<div class="box ex step"><span class="k">Passo 1: verificar que \(\Delta u=0\)</span>\[\pdd{\az u}x+\pdd{\az u}y=-6y+6y=0\]</div>
+<div class="box ex step"><span class="k">Passo 2: primitivar \(\pd vy=\pd ux\) em ordem a \(y\)</span>\[\pd{\rx v}y=-6xy+2\ \Rightarrow\ \rx v=-3xy^2+2y+C(x)\]</div>
+<div class="box ex step"><span class="k">Passo 3: usar \(\pd vx=-\pd uy\)</span>\[-3y^2+C'(x)=-3y^2+3x^2\] \[C'(x)=3x^2\ \Rightarrow\ C(x)=x^3+c\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 4: usar a condição</span>\(v=x^3-3xy^2+2y+c\) e \(v(0,0)=c\), logo \(c=1\).</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[\rx{v=x^3-3xy^2+2y+1}\]</div>
+<div class="box nota step"><span class="k">Escrever \(f\) em função de \(z\)</span>De \(z^3=(x^3-3xy^2)+i(3x^2y-y^3)\) resulta \(iz^3=(y^3-3x^2y)+i(x^3-3xy^2)\). Logo
+\[f=u+iv=iz^3+2z+i.\]</div>
+<div class="box nota step"><span class="k">Verificação rápida</span>Com \(y=0\), \(f(x)=u(x,0)+iv(x,0)=2x+i(x^3+1)\). Trocando \(x\) por \(z\) obtém-se a mesma expressão.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-conjugada" data-title="Exercício aleatório: harmónicas conjugadas" data-sec="Funções harmónicas" data-w="exconj">
+<div class="wrap">
+  <h2>Exercício aleatório: harmónicas conjugadas</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">A «constante» de integração depende da outra variável. No fim, use a condição para a determinar.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-parametros" data-title="Exemplo: determinar parâmetros" data-sec="Funções harmónicas">
+<div class="wrap">
+  <h2>Exemplo: determinar parâmetros</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine \(a,b\in\R\) para que \[f(x+iy)=\az{(x^2+axy-y^2)}+i\,\rx{(bx^2+2xy+y^2)}\] seja holomorfa em \(\C\).</div>
+<div class="box ex step"><span class="k">Passo 1: primeira equação</span>\(\pd{\az u}x=\pd{\rx v}y\) para todos os \(x\) e \(y\):
+\[2x+ay=2x+2y\iff a=2\]</div>
+<div class="box ex step"><span class="k">Passo 2: segunda equação</span>\(\pd{\az u}y=-\pd{\rx v}x\) para todos os \(x\) e \(y\):
+\[ax-2y=-2bx-2y\iff a=-2b\iff b=-1\]</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Conclusão</span>\(u\) e \(v\) são de classe \(C^1\). Com \(a=2\) e \(b=-1\), as equações são satisfeitas em \(\C\), logo \(f\) é holomorfa em \(\C\).</div>
+<div class="box ex step"><span class="k">Escrever \(f\) em função de \(z\)</span>\[f=(x^2-y^2+2ixy)-i(x^2-y^2+2ixy)=(1-i)z^2\]</div>
+<div class="box nota step"><span class="k">Ideia do método</span>Uma igualdade válida para todos os \(x\) e \(y\) obriga a que os coeficientes de \(x\) sejam iguais e os de \(y\) também.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-parametros" data-title="Exercício aleatório: determinar parâmetros" data-sec="Funções harmónicas" data-w="expar">
+<div class="wrap">
+  <h2>Exercício aleatório: determinar parâmetros</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">As igualdades têm de ser válidas para todos os \(x\) e \(y\): compare os coeficientes.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.6</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas" data-title="Perguntas rápidas: diferenciabilidade" data-sec="Resumo e treino" data-w="mcq" data-set="geral">
+<div class="wrap">
+  <h2>Perguntas rápidas: diferenciabilidade</h2>
+<div class="panel">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3.2em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">Anterior</button><button class="btn primary" data-act="next">Pergunta seguinte</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+<div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se define \(f'(z_0)\)?</div></div><div class="fc-b"><div>\(\displaystyle\lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma função holomorfa em \(\Omega\)?</div></div><div class="fc-b"><div>Uma função diferenciável em todos os pontos do aberto \(\Omega\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Onde é diferenciável \(\conj z\)?</div></div><div class="fc-b"><div>Em nenhum ponto.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Onde é diferenciável \(|z|^2\)?</div></div><div class="fc-b"><div>Só em \(z=0\). Não é holomorfa em nenhum aberto.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as equações de Cauchy-Riemann?</div></div><div class="fc-b"><div>\(\pd ux=\pd vy\) e \(\pd uy=-\pd vx\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se escreve \(f'\) com \(u\) e \(v\)?</div></div><div class="fc-b"><div>\(f'=\pd ux+i\,\pd vx\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que as equações garantem que \(f\) é holomorfa em \(\Omega\)?</div></div><div class="fc-b"><div>Quando \(u\) e \(v\) são de classe \(C^1\) e as equações são satisfeitas em todos os pontos do aberto \(\Omega\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((\Log z)'\) é igual a…?</div></div><div class="fc-b"><div>\(\dfrac1z\), em \(\C\setminus\R_0^-\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>\((\cos z)'\) é igual a…?</div></div><div class="fc-b"><div>\(-\sen z\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é o laplaciano de \(u\)?</div></div><div class="fc-b"><div>\(\Delta u=\pdd ux+\pdd uy\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando é que \(u\) é harmónica?</div></div><div class="fc-b"><div>Quando é de classe \(C^2\) e \(\Delta u=0\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que são harmónicas conjugadas?</div></div><div class="fc-b"><div>Funções harmónicas \(u\) e \(v\) tais que \(u+iv\) é holomorfa.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--blue)"><h3>Derivada</h3><p class="small">\(f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}h\), com o mesmo valor em todas as direções. Holomorfa: diferenciável em todos os pontos de um aberto.</p></div>
+<div class="card" style="--c:var(--purple)"><h3>Cauchy-Riemann</h3><p class="small">\(\pd ux=\pd vy\) e \(\pd uy=-\pd vx\). Se falham num ponto, \(f\) não é diferenciável nesse ponto. \(f'=\pd ux+i\,\pd vx\).</p></div>
+<div class="card" style="--c:var(--teal)"><h3>Teorema</h3><p class="small">Com \(u\) e \(v\) de classe \(C^1\) num aberto: \(f\) é holomorfa se e só se as equações são satisfeitas em todos os pontos.</p></div>
+<div class="card" style="--c:var(--green)"><h3>Derivadas</h3><p class="small">\((e^z)'=e^z\), \((\sen z)'=\cos z\), \((\cos z)'=-\sen z\), \((\Log z)'=\frac1z\). Produto, quociente e cadeia como em \(\R\).</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Funções harmónicas</h3><p class="small">\(\Delta u=\pdd ux+\pdd uy=0\). As partes real e imaginária de uma função holomorfa são harmónicas.</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Harmónica conjugada</h3><p class="small">Verificar \(\Delta u=0\), primitivar \(\pd vy=\pd ux\) em ordem a \(y\) e usar \(\pd vx=-\pd uy\) para encontrar \(C(x)\).</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols c64">
+<div>
+<div class="box erro"><span class="k">1. Regras de derivação</span>Calcule \(f'(z)\):<div class="alineas"><span>a) \((z^2+i)^3\)</span><span>b) \(\dfrac z{z-i}\)</span><span>c) \(e^{iz^2}\)</span><span>d) \(z^2\sen z\)</span></div></div>
+<div class="box erro"><span class="k">2. Equações de Cauchy-Riemann</span>Em que pontos são satisfeitas?<div class="alineas"><span>a) \(f(x+iy)=x^3+iy^3\)</span><span>b) \(f(x+iy)=x^2-iy^2\)</span><span>c) \(f(x+iy)=e^x(\cos y-i\sen y)\)</span></div></div>
+<div class="box erro"><span class="k">3. Reconstruir</span>Determine \(f=u+iv\) holomorfa em \(\C\) com \(u=2xy+x\) e \(v(0,0)=0\). Escreva \(f\) em função de \(z\).</div>
+<div class="box erro"><span class="k">4. Funções harmónicas</span><div class="alineas"><span>a) Para que valor de \(a\in\R\) é \(u=x^3+axy^2\) harmónica?</span><span>b) Mostre que \(u=e^{2x}\cos(2y)+y\) é harmónica e determine a harmónica conjugada com \(v(0,0)=0\).</span></div></div>
+<div class="box erro"><span class="k">5. Diferenciabilidade em \(0\)</span>Com \(f(0)=0\), estude a diferenciabilidade em \(0\):<div class="alineas"><span>a) \(f(z)=z\,|z|\)</span><span>b) \(f(x+iy)=\dfrac{x^3+iy^3}{x^2+y^2}\)</span></div></div>
+</div>
+<div>
+<div class="box nota solucoes step"><span class="k">Soluções (para confirmar)</span><ol class="small"><li>a) \(6z(z^2+i)^2\); b) \(\dfrac{-i}{(z-i)^2}\); c) \(2iz\,e^{iz^2}\); d) \(2z\sen z+z^2\cos z\).</li><li>a) Nas retas \(y=x\) e \(y=-x\); b) na reta \(y=-x\); c) em nenhum ponto, porque \(\cos y\) e \(\sen y\) não se anulam ao mesmo tempo.</li><li>\(v=y^2-x^2+y\) e \(f(z)=z-iz^2\).</li><li>a) \(a=-3\); b) \(\Delta u=4e^{2x}\cos(2y)-4e^{2x}\cos(2y)=0\) e \(v=e^{2x}\sen(2y)-x\).</li><li>a) O quociente é \(|z|\to0\): é diferenciável, com \(f'(0)=0\). b) O quociente é \((\cos^3\theta+i\sen^3\theta)e^{-i\theta}\), que vale \(1\) para \(\theta=0\) e \(\frac12\) para \(\theta=\frac\pi4\): não é diferenciável.</li></ol></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">6. Usar a definição</span>Mostre, pela definição, que \(\left(\dfrac1z\right)'=-\dfrac1{z^2}\) para \(z\neq0\).</div>
+<div class="box erro"><span class="k">7. As equações não chegam</span>Seja \(f(z)=\dfrac{\conj z^{\,2}}z\) para \(z\neq0\) e \(f(0)=0\). Mostre que as equações de Cauchy-Riemann são satisfeitas em \(0\), mas que \(f\) não é diferenciável em \(0\).</div>
+<div class="box erro"><span class="k">8. Parâmetros</span>Determine \(a,b\in\R\) para que \(f(x+iy)=e^x\cos(ay)+ib\,e^x\sen y\) seja holomorfa em \(\C\).</div>
+</div>
+<div>
+<div class="box erro"><span class="k">9. Da parte imaginária para a parte real</span>Mostre que \(v=2xy+3x-y\) é harmónica e determine \(u\) tal que \(u+iv\) é holomorfa em \(\C\) e \(u(0,0)=2\). Escreva \(f\) em função de \(z\).</div>
+<div class="box erro"><span class="k">10. Verdadeiro ou falso</span>Indique, justificando:<div class="alineas"><span>a) Se \(f\) satisfaz as equações de Cauchy-Riemann em \(z_0\), então \(f\) é diferenciável em \(z_0\).</span><span>b) Se \(f\) e \(\conj f\) são holomorfas em \(\C\), então \(f\) é constante.</span><span>c) Se \(u\) e \(v\) são harmónicas em \(\C\), então \(u+iv\) é holomorfa em \(\C\).</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota solucoes"><span class="k">Soluções (para confirmar)</span><ol start="6"><li>\(\dfrac1h\left(\dfrac1{z+h}-\dfrac1z\right)=\dfrac{-1}{z(z+h)}\to-\dfrac1{z^2}\) quando \(h\to0\).</li><li>No eixo real, \(f(x)=x\); no eixo imaginário, \(f(iy)=\frac{(-iy)^2}{iy}=iy\). Logo, em \((0,0)\), \(\pd ux=1=\pd vy\) e \(\pd uy=0=-\pd vx\). O quociente é \(\frac{\conj z^{\,2}}{z^2}=e^{-4i\theta}\), que vale \(1\) para \(\theta=0\) e \(-1\) para \(\theta=\frac\pi4\): não é diferenciável.</li><li>\(\pd ux=\pd vy\) dá \(\cos(ay)=b\cos y\) para todo o \(y\). Com \(y=0\), \(b=1\); então \(a=\pm1\). Nos dois casos, a segunda equação também é satisfeita e \(f(z)=e^z\).</li><li>\(\Delta v=0+0=0\). \(\pd ux=\pd vy=2x-1\) dá \(u=x^2-x+C(y)\), e \(\pd uy=-\pd vx\) dá \(C'(y)=-2y-3\). Logo \(u=x^2-y^2-x-3y+2\) e \(f(z)=z^2+(-1+3i)z+2\).</li><li>a) Falso: \(\sqrt{|xy|}\) em \(0\). b) Verdadeiro: \(f+\conj f=2u\) é holomorfa e só toma valores reais, logo é constante; então \(u\) é constante e \(f\) também. c) Falso: \(u=x\) e \(v=-y\) são harmónicas, mas \(u+iv=\conj z\).</li></ol></div>
+</div>
+</section>
+
+<!-- SECÇÃO 3.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">3.7</p>
+    <div>
+      <p class="kicker">Tema 3 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: o que a derivada faz a uma figura pequena, as curvas de nível de \(u\) e \(v\), outro método para a harmónica conjugada e duas demonstrações.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="derivada-geometrica" data-title="Interpretação geométrica: a derivada roda e amplia" data-sec="Explorar em casa" data-w="amp">
+<div class="wrap">
+  <h2>Interpretação geométrica: a derivada roda e amplia</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">Ideia</span>Perto de \(z_0\), \(f(z_0+h)\approx f(z_0)+f'(z_0)\,h\). Multiplicar por \(f'(z_0)\) é ampliar por \(\tq{|f'(z_0)|}\) e rodar \(\lr{\arg f'(z_0)}\), da mesma forma em <b>todas</b> as direções.</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>lado do quadrado</span><input type="range" data-in="h" min="0.1" max="0.8" step="0.05" value="0.4"><b data-out="vh"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span><span data-out="leg" style="display:block;min-height:6.2em"></span></div>
+</div><div><div class="dois"><figure><figcaption>plano de \(z\) (arraste \(z_0\))</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Quadrado pequeno em z0"></svg></figure><figure><figcaption>plano de \(w=f(z)\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Imagem do quadrado"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="curvas-nivel" data-title="Interpretação geométrica: curvas de nível de u e v" data-sec="Explorar em casa" data-w="niveis">
+<div class="wrap">
+  <h2>Interpretação geométrica: curvas de nível de \(u\) e \(v\)</h2>
+<div class="cols c46 mid">
+<div>
+<div class="box prop"><span class="k">As curvas cruzam-se em ângulo reto</span>Se \(f=\az u+i\rx v\) é holomorfa e \(f'(z)\neq0\), a curva de nível de \(\az u\) e a curva de nível de \(\rx v\) que passam em \(z\) são perpendiculares.</div>
+<div class="box nota step"><span class="k">Justificação</span>O vetor \(\left(\pd ux,\pd uy\right)\) é perpendicular à curva de nível de \(u\), e o mesmo acontece com \(v\). Pelas equações de Cauchy-Riemann,
+\[\pd ux\pd vx+\pd uy\pd vy=-\pd ux\pd uy+\pd uy\pd ux=0.\]</div>
+<div class="seg" data-out="seg"></div>
+<div class="box nota"><span class="k">Como explorar</span>Arraste o ponto. A azul, a curva \(u=\) constante; a roxo, a curva \(v=\) constante. Com \(z^2\), o ângulo falha só em \(0\), onde \(f'(0)=0\).</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" aria-label="Curvas de nível de u e de v"></svg>
+<div class="leituras" data-out="ro" style="justify-content:center"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="metodo-integral" data-title="Outro método para determinar a harmónica conjugada" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Outro método para determinar a harmónica conjugada</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Fórmula com um integral</span>Se \(\Omega\) contém os segmentos de \(0\) a cada um dos seus pontos (por exemplo, \(\C\) ou um disco centrado em \(0\)),
+\[v(x,y)=v(0,0)+\int_0^1\left[-\pd uy(tx,ty)\,x+\pd ux(tx,ty)\,y\right]dt.\]</div>
+<div class="box nota step"><span class="k">Justificação</span>Pela regra da cadeia, a derivada de \(t\mapsto v(tx,ty)\) é \(\pd vx(tx,ty)\,x+\pd vy(tx,ty)\,y\). Usam-se as equações de Cauchy-Riemann e integra-se de \(0\) a \(1\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Aplique a fórmula a \(u=x^2-xy-y^2\).</div>
+<div class="box ex step"><span class="k">Passo 1: derivadas parciais no ponto \((tx,ty)\)</span>\[-\pd uy=t(x+2y),\qquad\pd ux=t(2x-y)\]</div>
+<div class="box ex step"><span class="k">Passo 2: integrar</span>\[v=v(0,0)+\int_0^1t\left[(x+2y)x+(2x-y)y\right]dt\] \[=v(0,0)+\frac{x^2}2+2xy-\frac{y^2}2\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>É o mesmo resultado que se obteve com o outro método.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-teorema" data-title="Demonstração: as equações garantem a diferenciabilidade" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: as equações garantem a diferenciabilidade</h2>
+<div class="box erro"><span class="k">Objetivo</span>Se \(u\) e \(v\) são de classe \(C^1\) e satisfazem as equações de Cauchy-Riemann em \(z_0\), mostrar que \(f=u+iv\) é diferenciável em \(z_0\).</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: aproximar \(u\) e \(v\)</span>Seja \(h=s+it\). Como \(u\) e \(v\) são de classe \(C^1\),
+\[u(z_0+h)-u(z_0)=\pd ux\,s+\pd uy\,t+\varepsilon_1,\] \[v(z_0+h)-v(z_0)=\pd vx\,s+\pd vy\,t+\varepsilon_2,\] com \(\dfrac{\varepsilon_1}{|h|}\to0\) e \(\dfrac{\varepsilon_2}{|h|}\to0\) quando \(h\to0\).</div>
+<div class="box ex step"><span class="k">Passo 2: usar as equações</span>Sejam \(a=\pd ux=\pd vy\) e \(b=\pd vx=-\pd uy\). Então
+\[f(z_0+h)-f(z_0)=(as-bt)+i(bs+at)+\varepsilon_1+i\varepsilon_2.\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: reconhecer um produto</span>\[(as-bt)+i(bs+at)=(a+ib)(s+it)=(a+ib)\,h\]</div>
+<div class="box ex step"><span class="k">Passo 4: dividir por \(h\)</span>\[\frac{f(z_0+h)-f(z_0)}h=a+ib+\frac{\varepsilon_1+i\varepsilon_2}h\ \to\ a+ib\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(f\) é diferenciável em \(z_0\) e \(f'(z_0)=\pd ux+i\,\pd vx\).</div>
+<div class="box nota step"><span class="k">Observação</span>Bastou que as equações fossem satisfeitas no ponto \(z_0\), porque as derivadas parciais são contínuas. É isso que falha em \(\sqrt{|xy|}\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-modulo-constante" data-title="Demonstração: se |f| é constante, f é constante" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: se \(|f|\) é constante, \(f\) é constante</h2>
+<div class="box erro"><span class="k">Objetivo</span>Seja \(f=u+iv\) holomorfa num aberto conexo \(\Omega\), com \(|f|=c\) constante. Mostrar que \(f\) é constante.</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: derivar \(u^2+v^2=c^2\)</span>\[u\,\pd ux+v\,\pd vx=0,\qquad u\,\pd uy+v\,\pd vy=0\]</div>
+<div class="box ex step"><span class="k">Passo 2: usar as equações de Cauchy-Riemann</span>\[u\,\pd ux-v\,\pd uy=0,\qquad u\,\pd uy+v\,\pd ux=0\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: eliminar \(\pd uy\)</span>Multiplica-se a primeira por \(u\), a segunda por \(v\), e soma-se:
+\[(u^2+v^2)\,\pd ux=0\ \Rightarrow\ c^2\,\pd ux=0.\] Do mesmo modo, \(c^2\,\pd uy=0\).</div>
+<div class="box prop step"><span class="k">Passo 4: concluir</span>Se \(c=0\), então \(f=0\). Se \(c\neq0\), as derivadas parciais de \(u\) são nulas, logo \(u\) é constante e \(f\) também.</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
+Object.assign(MCQS,{
+ geral:[
+  ["Se \\(f(z)=z^3\\), então \\(f'(i)\\) é igual a…", ["\\(-3\\)", "\\(3\\)", "\\(3i\\)", "\\(-i\\)"], 0, "\\(f'(z)=3z^2\\) e \\(3i^2=-3\\)."],
+  ["As equações de Cauchy-Riemann são…", ["\\(\\pd ux=\\pd vx\\) e \\(\\pd uy=\\pd vy\\)", "\\(\\pd ux=-\\pd vy\\) e \\(\\pd uy=\\pd vx\\)", "\\(\\pd ux=\\pd vy\\) e \\(\\pd uy=-\\pd vx\\)", "\\(\\pd ux=\\pd vy\\) e \\(\\pd uy=\\pd vx\\)"], 2, "Pode confirmar com \\(f(z)=z\\): \\(u=x\\) e \\(v=y\\). Para o sinal, use \\(f(z)=iz\\): \\(u=-y\\) e \\(v=x\\)."],
+  ["A função \\(f(z)=\\conj z\\) é…", ["holomorfa em \\(\\C\\)", "diferenciável só em \\(0\\)", "contínua em \\(\\C\\), mas não diferenciável em nenhum ponto", "descontínua em \\(0\\)"], 2, "O quociente é \\(\\frac{\\conj h}h=e^{-2i\\theta}\\), que depende da direção em todos os pontos."],
+  ["A função \\(f(z)=|z|^2\\)…", ["é holomorfa em \\(\\C\\)", "é diferenciável em \\(0\\), mas não é holomorfa em nenhum aberto", "não é diferenciável em nenhum ponto", "é holomorfa em \\(\\C\\setminus\\{0\\}\\)"], 1, "As equações de Cauchy-Riemann dão \\(2x=0\\) e \\(2y=0\\): só são satisfeitas em \\(z=0\\)."],
+  ["A derivada de \\(e^{iz^2}\\) é…", ["\\(i\\,e^{iz^2}\\)", "\\(2z\\,e^{iz^2}\\)", "\\(2iz\\,e^{iz^2}\\)", "\\(iz^2e^{iz^2-1}\\)"], 2, "Regra da cadeia: a derivada de \\(iz^2\\) é \\(2iz\\)."],
+  ["As equações de Cauchy-Riemann para \\(f(x+iy)=x^2-iy^2\\) são satisfeitas…", ["em todo o \\(\\C\\)", "só em \\(z=0\\)", "na reta \\(y=x\\)", "na reta \\(y=-x\\)"], 3, "\\(\\pd ux=2x\\) e \\(\\pd vy=-2y\\), logo \\(y=-x\\). A outra equação é \\(0=0\\)."],
+  ["Qual destas funções é harmónica em \\(\\R^2\\)?", ["\\(x^2+y^2\\)", "\\(e^x\\cos(2y)\\)", "\\(e^x\\cos y\\)", "\\(x^3\\)"], 2, "\\(e^x\\cos y\\) é a parte real de \\(e^z\\). Para as outras, os laplacianos são \\(4\\), \\(-3e^x\\cos(2y)\\) e \\(6x\\)."],
+  ["Se \\(f=u+iv\\) é holomorfa em \\(\\C\\) e \\(u=2x\\), então…", ["\\(v=2x+c\\)", "\\(v=2y+c\\)", "\\(v=-2y+c\\)", "\\(v=y^2+c\\)"], 1, "\\(\\pd vy=\\pd ux=2\\) e \\(\\pd vx=-\\pd uy=0\\), logo \\(v=2y+c\\) e \\(f(z)=2z+ic\\)."],
+  ["Em que conjunto é holomorfa a função \\(\\Log z\\)?", ["em \\(\\C\\)", "em \\(\\C\\setminus\\{0\\}\\)", "em \\(\\C\\setminus\\R_0^-\\)", "só em \\(\\R^+\\)"], 2, "Nos números reais negativos, o logaritmo principal salta \\(2\\pi i\\) e não é contínuo."],
+  ["Se \\(f\\) é holomorfa em \\(\\C\\) e \\(\\Re f\\) é constante, então…", ["\\(f\\) é constante", "\\(f\\) é um polinómio de grau \\(1\\)", "\\(\\Im f\\) pode ser qualquer função harmónica", "\\(f=0\\)"], 0, "Se \\(u\\) é constante, as equações de Cauchy-Riemann dão \\(\\pd vx=\\pd vy=0\\), logo \\(v\\) também é constante."]]});
+
+const COR={az:'var(--blue)',rx:'var(--purple)',tq:'var(--teal)',lr:'var(--accent)',cz:'var(--muted)',vd:'var(--green)',vm:'var(--red)'};
+const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
+const TR='stroke-dasharray:6 5;';
+/* +a antes de um símbolo: 3 → +3, 1 → +, -1 → - */
+const s1=a=>a===1?'+':a===-1?'-':sg(a);
+const c1=a=>a===1?'':a===-1?'-':String(a);
+
+/* ---------- expressões em x e y ----------
+   {p:[[coeficiente, expoente de x, expoente de y], …], e:[[coeficiente, k, 'c'|'s'], …]}
+   onde [a,k,'c'] é a·e^{kx}cos(ky) e [a,k,'s'] é a·e^{kx}sen(ky) */
+const EX=(p,e)=>{const m={};(p||[]).forEach(([c,i,j])=>{c=typeof c==='object'?c:Q(c);const k=i+','+j;m[k]=m[k]?qadd(m[k],c):c});
+  const q={};(e||[]).forEach(([c,k,t])=>{c=typeof c==='object'?c:Q(c);const n=k+','+t;q[n]=q[n]?qadd(q[n],c):c});
+  return{p:Object.keys(m).filter(k=>m[k].n).map(k=>{const[i,j]=k.split(',').map(Number);return[m[k],i,j]}).sort((a,b)=>(b[1]+b[2])-(a[1]+a[2])||b[1]-a[1]),
+    e:Object.keys(q).filter(k=>q[k].n).map(k=>{const[n,t]=k.split(',');return[q[k],+n,t]})}};
+const exSoma=(a,b)=>EX(a.p.concat(b.p),a.e.concat(b.e)),exVezes=(a,k)=>EX(a.p.map(([c,i,j])=>[qmul(c,Q(k)),i,j]),a.e.map(([c,n,t])=>[qmul(c,Q(k)),n,t]));
+const exDx=a=>EX(a.p.filter(t=>t[1]).map(([c,i,j])=>[qmul(c,Q(i)),i-1,j]),a.e.map(([c,k,t])=>[qmul(c,Q(k)),k,t]));
+const exDy=a=>EX(a.p.filter(t=>t[2]).map(([c,i,j])=>[qmul(c,Q(j)),i,j-1]),a.e.map(([c,k,t])=>t==='c'?[qmul(c,Q(-k)),k,'s']:[qmul(c,Q(k)),k,'c']));
+const exIx=a=>EX(a.p.map(([c,i,j])=>[qdiv(c,Q(i+1)),i+1,j]),a.e.map(([c,k,t])=>[qdiv(c,Q(k)),k,t]));
+const exIy=a=>EX(a.p.map(([c,i,j])=>[qdiv(c,Q(j+1)),i,j+1]),a.e.map(([c,k,t])=>t==='c'?[qdiv(c,Q(k)),k,'s']:[qdiv(c,Q(-k)),k,'c']));
+const pw=(v,n)=>n===0?'':n===1?v:v+'^'+n;
+const ekx=k=>'e^{'+(k===1?'':k===-1?'-':k)+'x}',kyT=k=>{const m=Math.abs(k);return m===1?' y':'('+m+'y)'};
+/* e^{kx}sen(ky), com k<0, escreve-se -e^{kx}sen(|k|y) */
+const exT=a=>{const f=([c,i,j])=>[c,pw('x',i)+pw('y',j)];return somaT(a.p.filter(t=>t[1]+t[2]).map(f).concat(a.e.map(([c,k,t])=>[t==='s'&&k<0?qmul(c,Q(-1)):c,ekx(k)+(t==='c'?'\\cos':'\\sen')+kyT(k)]),a.p.filter(t=>!(t[1]+t[2])).map(f)))};
+const ex0=a=>{let s=Q(0);a.p.forEach(([c,i,j])=>{if(!i&&!j)s=qadd(s,c)});a.e.forEach(([c,k,t])=>{if(t==='c')s=qadd(s,c)});return s};
+/* f(z) a partir de u(x,0) e v(x,0) */
+function fzT(u,v){const T={},add=(n,re,im)=>{T[n]=T[n]?gadd(T[n],G(re,im)):G(re,im)};
+  u.p.forEach(([c,i,j])=>{if(!j)add('p'+i,c,Q(0))});v.p.forEach(([c,i,j])=>{if(!j)add('p'+i,Q(0),c)});
+  u.e.forEach(([c,k,t])=>{if(t==='c')add('e'+k,c,Q(0))});v.e.forEach(([c,k,t])=>{if(t==='c')add('e'+k,Q(0),c)});
+  const K=Object.keys(T).filter(k=>!gzero(T[k])).sort((a,b)=>(a[0]==='e'?-1:0)-(b[0]==='e'?-1:0)||+b.slice(1)-+a.slice(1));let s='';
+  K.forEach(k=>{const g=T[k],n=+k.slice(1),y=k[0]==='e'?'e^{'+(n===1?'':n===-1?'-':n)+'z}':n===0?'':n===1?'z':'z^'+n,rl=g.im.n===0,im=g.re.n===0;let t=cT(g);
+    if(y){if(t==='1')t='';else if(t==='-1')t='-';else if(!rl&&!im&&g.re.d===1&&g.im.d===1)t='('+t+')';if(t&&t!=='-'&&k[0]==='e')t+='\\,'}
+    s+=(s&&t[0]!=='-'?'+':'')+t+y});return s||'0'}
+
+/* ---------- capa: quadradinho transformado por z² ---------- */
+W.capa={init(s){const P=PlanoC($('svg.pl',s),[-2.3,3.5,-1.4,4.4],{noGrid:true});let raf=0,t0=0;const f=z=>cmul(z,z),R=1.7;
+  for(let k=0;k<=8;k++){const c=k*R/8;P.curva(q=>f(C(c,q)),0,R,'fill:none;stroke:var(--blue);stroke-width:1.2;opacity:.55',40,P.base);P.curva(q=>f(C(q,c)),0,R,'fill:none;stroke:var(--purple);stroke-width:1.2;opacity:.55',40,P.base)}
+  function draw(t){P.clear();const c=C(.98+.42*Math.cos(t),.78+.42*Math.sin(t)),h=.13,L=[];
+    for(let k=0;k<40;k++){const q=k/10,e=Math.floor(q),r=2*(q-e)-1,p=[[r,-1],[1,r],[-r,1],[-1,-r]][e];const w=f(C(c.re+h*p[0],c.im+h*p[1]));L.push([w.re,w.im])}
+    P.path(L,'fill:color-mix(in srgb,var(--accent) 35%,transparent);stroke:var(--accent);stroke-width:2.4',null,true);
+    const o=f(c),a=f(C(c.re+h,c.im)),b=f(C(c.re,c.im+h));P.arrow([o.re,o.im],[a.re,a.im],COR.az,2.6);P.arrow([o.re,o.im],[b.re,b.im],COR.rx,2.6);P.pt(o,COR.lr,4.5)}
+  const loop=n=>{t0=t0||n;draw((n-t0)/2600);raf=requestAnimationFrame(loop)};draw(.6);
+  s._enter=()=>{if(!RM){cancelAnimationFrame(raf);t0=0;raf=requestAnimationFrame(loop)}};s._leave=()=>cancelAnimationFrame(raf)}};
+
+/* ---------- quociente em todas as direções ---------- */
+W.quoc={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-1.5,3.5,-2,3],{marcas:1}),R=PlanoC(v[1],[-2.2,3.8,-3,3],{marcas:1}),ro=$('[data-out=ro]',s),leg=$('[data-out=leg]',s);let k='q',t=.7,r=1;
+  const F={q:[C(1,.5),(z,h)=>cadd(cmul(C(2),z),h),'\\(f(z)=z^2\\): quando \\(r\\to0\\), a curva a tracejado encolhe para um só ponto, \\(2z_0\\). O limite é o mesmo em todas as direções: existe derivada.'],
+    c:[C(1,.5),(z,h)=>cpol(1,-2*carg(h)),'\\(f(z)=\\conj z\\): a curva a tracejado é sempre a circunferência de raio \\(1\\), por menor que seja \\(r\\). O valor depende da direção: não existe derivada.'],
+    m:[C(1,.5),(z,h)=>cadd(cadd(cmul(z,cpol(1,-2*carg(h))),C(z.re,-z.im)),C(h.re,-h.im)),'\\(f(z)=|z|^2\\) com \\(z_0\\neq0\\): quando \\(r\\to0\\), a curva não encolhe para um ponto. Não existe derivada em \\(z_0\\).'],
+    n:[C(0,0),(z,h)=>C(h.re,-h.im),'\\(f(z)=|z|^2\\) com \\(z_0=0\\): o quociente é \\(\\conj h\\) e a curva encolhe para \\(0\\). Logo \\(f\'(0)=0\\).']};
+  function draw(){P.clear();R.clear();const[z,q]=F[k],h=cpol(r,t),p=cadd(z,h),w=q(z,h);
+    P.circ(z,r,'fill:none;stroke:var(--muted);stroke-width:1.4;'+TR);P.arrow([z.re,z.im],[p.re,p.im],COR.tq,2.6);P.pt(z,COR.lr,6);P.rot(z,'z₀',COR.lr,-22,18);P.pt(p,COR.az,6);P.rot(cadd(z,cpol(r+.22,t)),'z₀+h',COR.az,-14,5);
+    R.curva(a=>q(z,cpol(r,a)),1e-6,2*Math.PI+1e-6,'fill:none;stroke:var(--accent);stroke-width:2;'+TR,160);R.pt(w,COR.az,7);
+    ro.innerHTML=lerH('quociente',fC(w,2),'blue')}
+  cursor(s,'t',x=>{t=x*Math.PI/180;draw()},x=>x+'°').f();cursor(s,'r',x=>{r=x;draw()},x=>fx(x,2)).f();
+  segBtns($('[data-out=seg]',s),[['q','\\(z^2\\)'],['c','\\(\\conj z\\)'],['m','\\(|z|^2,\\ z_0\\neq0\\)'],['n','\\(|z|^2,\\ z_0=0\\)']],x=>{k=x;setTeX(leg,F[k][2]);draw()},'q');setTeX(leg,F.q[2]);draw()}};
+
+/* ---------- regras de derivação ---------- */
+const qd=t=>t==='i'?t:'('+t+')';
+W.exreg={init(s){exAleat(s,null,()=>{const t=rnd(4);
+  if(t===0){const a=nz(2),b=nz(4),c=nz(5),z=pick([G(0,1),G(1,1),G(1,-1),G(0,-1),G(-1,1),G(0,2),G(2,1)]),z2=gmul(z,z),D=gadd(gadd(gscale(z2,3*a),gscale(z,2*b)),G(c)),zt=cT(z);
+    return{en:TX`Seja \(f(z)=${somaT([[a,'z^3'],[b,'z^2'],[c,'z']])}\). Calcule \(f'(z_0)\) com \(z_0=${zt}\).`,
+      h:XS('1. Derivar',TX`\[f'(z)=${somaT([[3*a,'z^2'],[2*b,'z'],[c,'']])}\]`)+XS('2. Calcular \\(z_0^2\\)',TX`\[${qd(zt)}^2=${cT(z2)}\]`)+XS('3. Substituir',TX`\[f'(${zt})=${3*a}\cdot${par(cT(z2))}${sg(2*b)}\cdot${par(zt)}${sg(c)}=${cT(D)}\]`,true)}}
+  if(t===1){let a,b,c;do{a=nz(3);b=nz(5);c=nz(4)}while(a*c===b);const N=a*c-b,p=pick([1,-1]),q=pick([1,-1]),z=G(-c+p,q),d=G(p,q),V=gdiv(G(N),gmul(d,d));
+    return{en:TX`Seja \(f(z)=\dfrac{${somaT([[a,'z'],[b,'']])}}{z${sg(c)}}\). Diga onde \(f\) é holomorfa e calcule \(f'(${cT(z)})\).`,
+      h:XS('1. Domínio',TX`O denominador anula-se em \(z=${-c}\): \(f\) é holomorfa em \(\C\setminus\{${-c}\}\).`)+XS('2. Regra do quociente',TX`\[f'(z)=\frac{${c1(a)}(z${sg(c)})-(${somaT([[a,'z'],[b,'']])})}{(z${sg(c)})^2}=\frac{${N}}{(z${sg(c)})^2}\]`)+XS('3. Substituir',TX`\[f'(${cT(z)})=\frac{${N}}{(${cT(d)})^2}=\frac{${N}}{${cT(gmul(d,d))}}=${cT(V)}\]`,true)}}
+  if(t===2){const n=pick([3,4]),a=pick([2,3,0,-1,-2]),A=a-1,pt=Math.pow(A,n-1),b=n*2*pt;if(a===0)return null;
+    return{en:TX`Seja \(f(z)=(z^2${sg(a)})^${n}\). Calcule \(f'(i)\).`,
+      h:XS('1. Regra da cadeia',TX`\[f'(z)=${n}(z^2${sg(a)})^${n-1}\cdot2z=${2*n}z\,(z^2${sg(a)})^${n-1}\]`)+XS('2. Calcular a base em \\(z=i\\)',TX`\[i^2${sg(a)}=-1${sg(a)}=${A}\]`)+XS('3. Substituir',TX`\[f'(i)=${2*n}i\cdot${pn(A)}^${n-1}=${giT(0,b)}\]`,true)}}
+  const a=nz(5),b=nz(4),z=pick([G(0,1),G(0,-1),G(1,1),G(1,-1)]),z2=gmul(z,z),V=gadd(G(b),gdiv(G(-a),z2)),zt=cT(z);
+  return{en:TX`Seja \(f(z)=${somaT([[b,'z']])}${a<0?'-':'+'}\dfrac{${Math.abs(a)}}z\). Diga onde \(f\) é holomorfa e calcule \(f'(${zt})\).`,
+    h:XS('1. Domínio',TX`O denominador anula-se em \(z=0\): \(f\) é holomorfa em \(\C\setminus\{0\}\).`)+XS('2. Derivar',TX`Como \(\left(\frac1z\right)'=-\frac1{z^2}\), \[f'(z)=${b}${a<0?'+':'-'}\frac{${Math.abs(a)}}{z^2}.\]`)+XS('3. Substituir',TX`\(${qd(zt)}^2=${cT(z2)}\), logo \[f'(${zt})=${b}${a<0?'+':'-'}\frac{${Math.abs(a)}}{${cT(z2)}}=${cT(V)}.\]`,true)}})}};
+
+/* ---------- equações de Cauchy-Riemann ---------- */
+FIGS.duasdir=v=>{const P=PlanoC(v,[-1,4,-1,4],{}),z=[2.4,2];P.seg([2.4,-1],[2.4,4],'stroke:var(--purple);stroke-width:1.4;'+TR);P.seg([-1,2],[4,2],'stroke:var(--blue);stroke-width:1.4;'+TR);
+  P.arrow([.5,2],[2.12,2],COR.az,3.2);P.arrow([2.4,.2],[2.4,1.72],COR.rx,3.2);P.dot(z,COR.lr,7);P.txt(z,'z₀',COR.lr,10,-10);P.txt([.5,2],'z₀+h',COR.az,-14,-12);P.txt([2.4,.2],'z₀+ik',COR.rx,10,8)};
+/* passo com as quatro derivadas parciais */
+const passoDP=(u,v)=>TX`\[\pd{\az u}{x}=${exT(exDx(u))},\quad\pd{\rx v}{y}=${exT(exDy(v))},\quad\pd{\az u}{y}=${exT(exDy(u))},\quad\pd{\rx v}{x}=${exT(exDx(v))}\]`;
+W.excr={init(s){exAleat(s,null,()=>{const t=rnd(5);let u,v,eq,con;
+  const AB='Não é holomorfa em nenhum aberto.';
+  if(t===0){const p=nz(3),q0=nz(3),q=pick([p,-p,q0]),b=nz(3),ok=Math.random()<.7,c=ok?-b:b,r=Q(p,q);/* u=px²+by, v=cx+qy² */
+    u=EX([[p,2,0],[b,0,1]]);v=EX([[c,1,0],[q,0,2]]);const reta='y='+somaT([[r,'x']]);
+    eq=TX`Primeira equação: \(${2*p}x=${2*q}y\iff ${reta}\).<br>Segunda equação: \(${b}=${-c}\), ${ok?'que é sempre verdadeira':'que é falsa'}.`;
+    con=ok?TX`As equações são satisfeitas só na reta \(${reta}\). Nos outros pontos, \(f\) não é diferenciável. ${AB}`:TX`As equações não são satisfeitas em nenhum ponto: \(f\) não é diferenciável em nenhum ponto de \(\C\).`}
+  else if(t===1){const k=nz(2),m=2*nz(3)*k,n=2*nz(3)*k;/* u=k(x²+y²), v=mx+ny */
+    u=EX([[k,2,0],[k,0,2]]);v=EX([[m,1,0],[n,0,1]]);const x=n/(2*k),y=-m/(2*k);
+    eq=TX`Primeira equação: \(${2*k}x=${n}\iff x=${x}\).<br>Segunda equação: \(${2*k}y=${-m}\iff y=${y}\).`;
+    con=TX`As equações são satisfeitas só no ponto \(z=${giT(x,y)}\). Nos outros pontos, \(f\) não é diferenciável. ${AB}`}
+  else if(t===2){const a=nz(4),b=nz(4),ok=Math.random()<.5,m=pick([0,1]),c=ok||m?-b:b,d=ok||!m?a:-a;
+    u=EX([[a,1,0],[b,0,1]]);v=EX([[c,1,0],[d,0,1]]);
+    eq=TX`Primeira equação: \(${a}=${d}\), que é ${a===d?'verdadeira':'falsa'}.<br>Segunda equação: \(${b}=${-c}\), que é ${b===-c?'verdadeira':'falsa'}.`;
+    con=a===d&&b===-c?TX`As equações são satisfeitas em todos os pontos e \(u\) e \(v\) são de classe \(C^1\): \(f\) é holomorfa em \(\C\), com \(f'(z)=${giT(a,c)}\).`:TX`As equações não são satisfeitas em nenhum ponto: \(f\) não é diferenciável em nenhum ponto de \(\C\).`}
+  else if(t===3){const m=nz(2),ig=Math.random()<.5,k=ig?-2*m:pick([1,3,-3].filter(q=>q!==-2*m));/* u=kxy, v=mx² */
+    u=EX([[k,1,1]]);v=EX([[m,2,0]]);
+    eq=TX`Primeira equação: \(${c1(k)}y=0\iff y=0\).<br>Segunda equação: \(${c1(k)}x=${c1(-2*m)}x\), ${ig?'que é sempre verdadeira':'que só é verdadeira se \\(x=0\\)'}.`;
+    con=TX`As equações são satisfeitas só ${ig?'no eixo real, \\(y=0\\)':'em \\(z=0\\)'}. Nos outros pontos, \(f\) não é diferenciável. ${AB}`}
+  else{const k=nz(2),q=pick([1,4,-1]),R=Math.sqrt(Math.abs(q));/* u=kq x³, v=k y³ */
+    u=EX([[k*q,3,0]]);v=EX([[k,0,3]]);
+    eq=TX`Primeira equação: \(${3*k*q}x^2=${3*k}y^2\iff y^2=${c1(q)}x^2${q<0?'\\iff x=y=0':'\\iff y=\\pm '+(R===1?'':R)+'x'}\).<br>Segunda equação: \(0=0\), que é sempre verdadeira.`;
+    con=TX`As equações são satisfeitas só ${q<0?'em \\(z=0\\)':'nas retas \\(y='+(R===1?'':R)+'x\\) e \\(y=-'+(R===1?'':R)+'x\\)'}. Nos outros pontos, \(f\) não é diferenciável. ${AB}`}
+  const ut=exT(u),vt=exT(v);
+  return{en:TX`Seja \(f(x+iy)=\az{(${ut})}+i\,\rx{(${vt})}\). Em que pontos são satisfeitas as equações de Cauchy-Riemann? O que se conclui sobre \(f\)?`,
+    h:XS('1. Partes real e imaginária',TX`\(\az{u(x,y)=${ut}}\) e \(\rx{v(x,y)=${vt}}\).`)+XS('2. Derivadas parciais',passoDP(u,v))+XS('3. Resolver as equações',eq)+XS('4. Conclusão',con,true)}})}};
+
+/* ---------- derivadas de funções elementares ---------- */
+W.exder={init(s){exAleat(s,null,()=>{const t=rnd(7),a=nz(3),b=nz(4),A=c1(a);
+  if(t===0){const e=somaT([[a,'z^2'],[b,'z']]),d=somaT([[2*a,'z'],[b,'']]);return{en:TX`Calcule a derivada de \(f(z)=e^{${e}}\).`,h:XS('1. Identificar a composição',TX`\(f(z)=e^{g(z)}\) com \(g(z)=${e}\).`)+XS('2. Derivar \\(g\\)',TX`\[g'(z)=${d}\]`)+XS('3. Regra da cadeia',TX`\[f'(z)=e^{g(z)}\,g'(z)=(${d})\,e^{${e}}\]`,true)}}
+  if(t===1){const sen=Math.random()<.5,n=pick([2,3]),g=A+'z^'+n;return{en:TX`Calcule a derivada de \(f(z)=${sen?'\\sen':'\\cos'}(${g})\).`,h:XS('1. Identificar a composição',TX`\(f(z)=${sen?'\\sen':'\\cos'}(g(z))\) com \(g(z)=${g}\) e \(g'(z)=${somaT([[a*n,pw('z',n-1)]])}\).`)+XS('2. Derivada da função de fora',sen?TX`\[(\sen w)'=\cos w\]`:TX`\[(\cos w)'=-\sen w\]`)+XS('3. Regra da cadeia',TX`\[f'(z)=${somaT([[sen?a*n:-a*n,pw('z',n-1)]])}\,${sen?'\\cos':'\\sen'}(${g})\]`,true)}}
+  if(t===2){const m=pick([1,2,3]),k=nz(3),e='e^{'+c1(k)+'z}',ini=somaT([[m,pw('z',m-1)]]);return{en:TX`Calcule a derivada de \(f(z)=${pw('z',m)}\,${e}\).`,h:XS('1. Derivar cada fator',TX`\[(${pw('z',m)})'=${ini},\qquad(${e})'=${c1(k)}${k===1||k===-1?'':'\\,'}${e}\]`)+XS('2. Regra do produto',TX`\[f'(z)=${ini==='1'?'':ini+'\\,'}${e}${s1(k)}${pw('z',m)}\,${e}\]`)+XS('3. Pôr em evidência',TX`\[f'(z)=${m===1?'('+somaT([[1,''],[k,'z']])+')':pw('z',m-1)+'('+somaT([[m,''],[k,'z']])+')'}\,${e}\]`,true)}}
+  if(t===3){const p=1+rnd(3),q=nz(4),l=somaT([[p,'z'],[q,'']]);return{en:TX`Calcule a derivada de \(f(z)=\Log(${l})\), nos pontos onde \(f\) é holomorfa.`,h:XS('1. Identificar a composição',TX`\(f(z)=\Log(g(z))\) com \(g(z)=${l}\) e \(g'(z)=${p}\).`)+XS('2. Regra da cadeia',TX`Como \((\Log w)'=\frac1w\), \[f'(z)=\frac{g'(z)}{g(z)}=\frac{${p}}{${l}}.\]`,true)}}
+  if(t===4){const sen=Math.random()<.5,k=1+rnd(4),g=k===1?' z':'('+k+'z)';return{en:TX`Calcule a derivada de \(f(z)=z${sen?'\\sen':'\\cos'}${g}\).`,h:XS('1. Derivar cada fator',TX`\[(z)'=1,\qquad\left(${sen?'\\sen':'\\cos'}${g}\right)'=${sen?'':'-'}${k===1?'':k}${sen?'\\cos':'\\sen'}${g}\]`)+XS('2. Regra do produto',TX`\[f'(z)=${sen?'\\sen':'\\cos'}${g}${sen?'+':'-'}${k===1?'':k}z${sen?'\\cos':'\\sen'}${g}\]`,true)}}
+  if(t===5){const h=Math.random()<.5,g=somaT([[a,'z^2']]);return{en:TX`Calcule a derivada de \(f(z)=${h?'\\senh':'\\cosh'}(${g})\).`,h:XS('1. Identificar a composição',TX`\(f(z)=${h?'\\senh':'\\cosh'}(g(z))\) com \(g(z)=${g}\) e \(g'(z)=${2*a}z\).`)+XS('2. Regra da cadeia',TX`Como \(${h?'(\\senh w)\'=\\cosh w':'(\\cosh w)\'=\\senh w'}\), \[f'(z)=${2*a}z\,${h?'\\cosh':'\\senh'}(${g}).\]`,true)}}
+  const k=nz(3),e='e^{'+c1(k)+'z}',par2=k%2===0,sn=par2?1:-1;return{en:TX`Seja \(f(z)=z\,${e}\). Calcule \(f'(\pi i)\).`,h:XS('1. Regra do produto',TX`\[f'(z)=${e}${s1(k)}z\,${e}=(1${s1(k)}z)\,${e}\]`)+XS('2. Valor da exponencial',TX`\[e^{${c1(k)}\pi i}=\cos(${k<0?'-':''}${Math.abs(k)===1?'':Math.abs(k)}\pi)+i\sen(${k<0?'-':''}${Math.abs(k)===1?'':Math.abs(k)}\pi)=${sn}\]`)+XS('3. Substituir',TX`\[f'(\pi i)=${sn<0?'-(1'+s1(k)+'\\pi i)='+(-1)+s1(-k)+'\\pi i':'1'+s1(k)+'\\pi i'}\]`,true)}})}};
+
+/* ---------- diferenciabilidade em 0 ---------- */
+W.exzero={init(s){exAleat(s,null,()=>{const a=pick([1,1,2,3,-1,-2]),A=c1(a),x=pick([2,3,-1,-2]);
+  /* [f(z), forma polar de f, |f|≤, quociente, existe?, [θ,valor],[θ,valor]] */
+  const m=Math.abs(a),M=m===1?'':m,L=[
+   [TX`\dfrac{${A}\conj z^{\,2}}z`,TX`\frac{${A}r^2e^{-2i\theta}}{r\,e^{i\theta}}=${A}r\,e^{-3i\theta}`,TX`${M}r`,TX`${A}e^{-4i\theta}`,0,['0',a],['\\frac\\pi4',-a]],
+   [TX`\dfrac{${A}z^2}{\conj z}`,TX`\frac{${A}r^2e^{2i\theta}}{r\,e^{-i\theta}}=${A}r\,e^{3i\theta}`,TX`${M}r`,TX`${A}e^{2i\theta}`,0,['0',a],['\\frac\\pi2',-a]],
+   [TX`\dfrac{${A}z\Re z}{|z|}`,TX`\frac{${A}r\,e^{i\theta}\cdot r\cos\theta}{r}=${A}r\cos\theta\,e^{i\theta}`,TX`${M}r`,TX`${A}\cos\theta`,0,['0',a],['\\frac\\pi2',0]],
+   [TX`\dfrac{${A}(\Im z)^2}{\conj z}`,TX`\frac{${A}r^2\sen^2\theta}{r\,e^{-i\theta}}=${A}r\sen^2\theta\,e^{i\theta}`,TX`${M}r`,TX`${A}\sen^2\theta`,0,['0',0],['\\frac\\pi2',a]],
+   [TX`${A}z\,|z|`,TX`${A}r\,e^{i\theta}\cdot r=${A}r^2e^{i\theta}`,TX`${M}r^2`,TX`${A}r`,1],
+   [TX`\dfrac{${A}\conj z^{\,3}}{|z|}`,TX`\frac{${A}r^3e^{-3i\theta}}{r}=${A}r^2e^{-3i\theta}`,TX`${M}r^2`,TX`${A}r\,e^{-4i\theta}`,1],
+   [TX`\dfrac{${A}z\,(\Re z)^2}{|z|}`,TX`\frac{${A}r\,e^{i\theta}\cdot r^2\cos^2\theta}{r}=${A}r^2\cos^2\theta\,e^{i\theta}`,TX`${M}r^2`,TX`${A}r\cos^2\theta`,1],
+   [TX`\dfrac{x^3${s1(x)}iy^3}{x^2+y^2}`,TX`\frac{r^3\cos^3\theta${s1(x)}i\,r^3\sen^3\theta}{r^2}=r(\cos^3\theta${s1(x)}i\sen^3\theta)`,TX`${1+Math.abs(x)}r`,TX`(\cos^3\theta${s1(x)}i\sen^3\theta)\,e^{-i\theta}`,0,['0',1],['\\frac\\pi2',x]]],o=pick(L);
+  return{en:TX`Seja \(f(z)=${o[0]}\) para \(z\neq0\) e \(f(0)=0\). Estude a continuidade e a diferenciabilidade de \(f\) em \(0\).`,
+    h:XS('1. Coordenadas polares',TX`\[f(z)=${o[1]}\]`)+XS('2. Continuidade',TX`\(|f(z)|\le ${o[2]}\to0=f(0)\), logo \(f\) é contínua em \(0\).`)
+     +XS('3. Quociente da derivada',TX`\[\frac{f(z)-f(0)}z=${o[3]}\]`)
+     +XS('4. Conclusão',o[4]?TX`O quociente tem módulo que tende para \(0\) quando \(r\to0\), em todas as direções. \(f\) é diferenciável em \(0\), com \(f'(0)=0\).`:TX`Para \(\theta=${o[5][0]}\) vale \(${o[5][1]}\) e para \(\theta=${o[6][0]}\) vale \(${o[6][1]}\). O valor depende da direção: \(f\) não é diferenciável em \(0\).`,true)}})}};
+
+/* ---------- laplaciano ---------- */
+W.sela={init(s){const V=View3D($('svg.pl',s),105,{spin:false,az:-2.1,el:.5}),ro=$('[data-out=ro]',s);let k='s',x0=0,y0=0;
+  const F={s:[(x,y)=>x*x-y*y,()=>2,()=>-2],c:[(x,y)=>x*x*x-3*x*y*y,(x)=>6*x,(x)=>-6*x],e:[(x,y)=>Math.exp(x)*Math.cos(y)-1,(x,y)=>Math.exp(x)*Math.cos(y),(x,y)=>-Math.exp(x)*Math.cos(y)],p:[(x,y)=>x*x+y*y-1,()=>2,()=>2]};
+  V.draw=()=>{V.clear();const f=F[k][0],N=16,h=2.4/N,g=(x,y)=>[x,y,.42*clamp(f(x,y),-3.2,3.2)],Qd=[];
+    for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=-1.2+i*h,y=-1.2+j*h,q=[g(x,y),g(x+h,y),g(x+h,y+h),g(x,y+h)];Qd.push([V.depth(g(x+h/2,y+h/2)),q,(q[0][2]+q[2][2])/2])}
+    Qd.sort((a,b)=>a[0]-b[0]).forEach(([,q,z])=>V.poly(q,'fill:color-mix(in srgb,var(--blue) '+(14+20*clamp((z+1)/2,0,1)).toFixed(0)+'%,var(--surface));stroke:var(--blue);stroke-width:.5;stroke-opacity:.45;fill-opacity:.9'));
+    const cx=[],cy=[];for(let i=0;i<=40;i++){const t=-1.2+2.4*i/40;cx.push(g(t,y0));cy.push(g(x0,t))}V.path(cx,'stroke:var(--teal);stroke-width:3.4;fill:none');V.path(cy,'stroke:var(--accent);stroke-width:3.4;fill:none');V.dot(g(x0,y0),'var(--ink)',6);
+    V.txt([1.42,y0,g(1.2,y0)[2]],'x',COR.tq,-4,4);V.txt([x0,1.42,g(x0,1.2)[2]],'y',COR.lr,-4,4);
+    const a=F[k][1](x0,y0),b=F[k][2](x0,y0);ro.innerHTML=lerH('curvatura em x',fx(a,2),'teal')+lerH('curvatura em y',fx(b,2),'accent')+lerH('Δu',fx(a+b,2))};
+  cursor(s,'x',v=>{x0=v;V.draw()},v=>fx(v,1)).f();cursor(s,'y',v=>{y0=v;V.draw()},v=>fx(v,1)).f();
+  segBtns($('[data-out=seg]',s),[['s','\\(x^2-y^2\\)'],['c','\\(x^3-3xy^2\\)'],['e','\\(e^x\\cos y\\)'],['p','\\(x^2+y^2\\)']],v=>{k=v;V.draw()},'s');V.draw()}};
+/* polinómio harmónico aleatório A(x²-y²)+Bxy+Cx+Dy+K(x³-3xy²)+L(3x²y-y³) */
+const harm=(A,B,C_,D,K,L)=>EX([[A,2,0],[-A,0,2],[B,1,1],[C_,1,0],[D,0,1],[K,3,0],[-3*K,1,2],[3*L,2,1],[-L,0,3]]);
+W.exlap={init(s){exAleat(s,[['ver','Verificar'],['par','Com um parâmetro']],t=>{
+  if(t==='ver'){const e=Math.random()<.35,ok=Math.random()<.6;let u;
+    if(e){const k=pick([1,2,-1,3]),c=nz(3);u=EX(ok?[[nz(3),1,1],[nz(3),1,0]]:[[nz(3),2,0],[nz(3),0,1]],[[c,k,pick(['c','s'])]])}
+    else{const c=rnd(2);u=c?harm(nz(3),nz(4),nz(4),0,0,0):harm(0,rnd(3)-1,0,nz(3),nz(2),rnd(2));if(!ok)u=exSoma(u,EX(c?[[nz(3),0,2]]:[[nz(3),1,2]]))}
+    const xx=exDx(exDx(u)),yy=exDy(exDy(u)),L=exSoma(xx,yy),lt=exT(L),yt=exT(yy);
+    return{en:TX`A função \(u(x,y)=${exT(u)}\) é harmónica em \(\C\)?`,
+      h:XS('1. Derivar duas vezes em ordem a \\(x\\)',TX`\[\pd{u}{x}=${exT(exDx(u))},\qquad\pdd{u}{x}=${exT(xx)}\]`)+XS('2. Derivar duas vezes em ordem a \\(y\\)',TX`\[\pd{u}{y}=${exT(exDy(u))},\qquad\pdd{u}{y}=${yt}\]`)+XS('3. Somar',TX`\[\Delta u=${exT(xx)}${yt==='0'?'':yt[0]==='-'?(yy.p.length+yy.e.length>1?'+('+yt+')':yt):'+'+yt}=${lt}\]`)+XS('4. Conclusão',lt==='0'?TX`\(\Delta u=0\) em todos os pontos: \(u\) é harmónica em \(\C\).`:TX`\(\Delta u\) não é nulo em todos os pontos: \(u\) não é harmónica em \(\C\).`,true)}}
+  const q=rnd(4),k=nz(3),m=nz(4);let en,a1,a2,sm,con;
+  if(q===0){en=TX`${c1(k)}x^3+a\,xy^2`;a1=TX`${6*k}x`;a2='2a\\,x';sm=TX`(${6*k}+2a)\,x`;con=TX`É \(0\) para todo o \(x\) se e só se \(${6*k}+2a=0\), ou seja, \(a=${-3*k}\).`}
+  else if(q===1){en=TX`a\,x^2y${s1(k)}y^3`;a1='2a\\,y';a2=TX`${6*k}y`;sm=TX`(2a${sg(6*k)})\,y`;con=TX`É \(0\) para todo o \(y\) se e só se \(2a${sg(6*k)}=0\), ou seja, \(a=${-3*k}\).`}
+  else if(q===2){en=TX`a\,x^2${s1(k)}y^2${s1(m)}xy`;a1='2a';a2=TX`${2*k}`;sm=TX`2a${sg(2*k)}`;con=TX`É \(0\) se e só se \(a=${-k}\).`}
+  else{const n=1+rnd(4),N=n===1?' y':'('+n+'y)';en=TX`e^{ax}\cos${N}`;a1=TX`a^2e^{ax}\cos${N}`;a2=TX`-${n===1?'':n*n}e^{ax}\cos${N}`;sm=TX`(a^2-${n*n})\,e^{ax}\cos${N}`;con=TX`É \(0\) em todos os pontos se e só se \(a^2=${n*n}\), ou seja, \(a=${n}\) ou \(a=-${n}\).`}
+  return{en:TX`Para que valores de \(a\in\R\) é harmónica a função \(u(x,y)=${en}\)?`,h:XS('1. Segundas derivadas',TX`\[\pdd{u}{x}=${a1},\qquad\pdd{u}{y}=${a2}\]`)+XS('2. Laplaciano',TX`\[\Delta u=${sm}\]`)+XS('3. Conclusão',con,true)}})}};
+const laco=(P,c,r,st)=>P.curva(t=>[c[0]+r*(Math.cos(t)*(1+.12*Math.cos(3*t))),c[1]+r*(Math.sin(t)*(1+.1*Math.sin(2*t)))],0,2*Math.PI,st,80);
+FIGS.scs=v=>{const P=PlanoC(v,[-2.6,2.6,-2.6,2.6],{noAx:true,eixos:null,noGrid:true});P.circ([0,0],2.1,'fill:color-mix(in srgb,var(--blue) 16%,transparent);stroke:var(--blue);stroke-width:2;'+TR);[1.4,1,.62,.3].forEach((r,k)=>laco(P,[.2,.1],r,'fill:none;stroke:var(--accent);stroke-width:'+(2.8-.4*k)+';opacity:'+(1-.18*k)));P.dot([.2,.1],COR.lr,4.5)};
+FIGS.scn=v=>{const P=PlanoC(v,[-2.6,2.6,-2.6,2.6],{noAx:true,eixos:null,noGrid:true});P.circ([0,0],2.1,'fill:color-mix(in srgb,var(--blue) 16%,transparent);stroke:var(--blue);stroke-width:2;'+TR);P.circ([0,0],.7,'fill:var(--surface);stroke:var(--blue);stroke-width:2;'+TR);laco(P,[0,0],1.35,'fill:none;stroke:var(--red);stroke-width:2.8');P.txt([0,0],'buraco',COR.cz,-26,5,null,'')};
+
+/* ---------- harmónicas conjugadas ---------- */
+W.exconj={init(s){exAleat(s,[['u','Dada u'],['v','Dada v']],t=>{const q=rnd(6),p=pick([1,-1]);let g;
+  if(q===0)g=harm(nz(2),2*nz(2),nz(3),0,0,0);else if(q===1)g=harm(0,0,0,nz(3),p,0);else if(q===2)g=harm(0,0,nz(3),0,0,p);else if(q===3)g=exSoma(EX([],[[nz(2),1,pick(['c','s'])]]),harm(0,2*nz(2),0,0,0,0));
+  else if(q===4)g=exSoma(EX([],[[nz(2),pick([1,2]),pick(['c','s'])]]),harm(0,0,nz(3),nz(3),0,0));else g=harm(nz(3),0,0,nz(4),0,0);
+  const c0=nz(5),du=t==='u',cor=du?'\\az':'\\rx',co2=du?'\\rx':'\\az',a=du?'u':'v',b=du?'v':'u',ax=du?'y':'x',ot=du?'x':'y',K='C('+ot+')',Kl="C'("+ot+')';
+  const dd=du?exDx(g):exDy(g),I=du?exIy(dd):exIx(dd),alvo=exVezes(du?exDy(g):exDx(g),-1),dI=du?exDx(I):exDy(I),Cl=exSoma(alvo,exVezes(dI,-1)),Cc=du?exIx(Cl):exIy(Cl),w0=exSoma(I,Cc),v0=ex0(w0),c=c0-v0.n/v0.d,w=exSoma(w0,EX([[c,0,0]]));
+  const u=du?g:w,v=du?w:g,xx=exT(exDx(exDx(g))),yy=exDy(exDy(g)),yt=exT(yy),mais=(x,y)=>y==='0'?x:x==='0'?y:x+(y[0]==='-'?y:'+'+y);
+  return{en:TX`Mostre que \(${cor}{${a}=${exT(g)}}\) é harmónica em \(\C\) e determine \(${co2} ${b}\) tal que \(f=u+iv\) é holomorfa em \(\C\) e \(${b}(0,0)=${c0}\).`,
+    h:XS('1. Verificar que \\('+a+'\\) é harmónica',TX`\[\Delta ${a}=\pdd{${a}}{x}+\pdd{${a}}{y}=${xx}${yt==='0'?'+0':yt[0]==='-'?(yy.p.length+yy.e.length>1?'+('+yt+')':yt):'+'+yt}=0\]`)
+     +XS(TX`2. Primitivar \(\pd{${b}}{${ax}}=\pd{${a}}{${ot}}\) em ordem a \(${ax}\)`,TX`\[\pd{${co2} ${b}}{${ax}}=${exT(dd)}\ \Rightarrow\ ${co2} ${b}=${mais(exT(I)==='0'?'0':exT(I),K).replace(/^0\+/,'')}\]`)
+     +XS(TX`3. Usar \(\pd{${b}}{${ot}}=-\pd{${a}}{${ax}}\)`,TX`\[${mais(exT(dI),Kl)}=${exT(alvo)}\ \Rightarrow\ ${Kl}=${exT(Cl)}\ \Rightarrow\ ${K}=${mais(exT(Cc),'c')}\]`)
+     +XS('4. Usar a condição',v0.n?TX`\(${b}(0,0)=${qT(v0)}+c=${c0}\), logo \(c=${c}\).`:TX`\(${b}(0,0)=c\), logo \(c=${c}\).`)
+     +XS('5. Resultado',TX`\[${co2}{${b}(x,y)=${exT(w)}}\]\[f(z)=${fzT(u,v)}\]`,true)}})}};
+W.expar={init(s){exAleat(s,null,()=>{const t=rnd(3),k=nz(3),m=nz(3);let u,v,p1,p2,e1,e2,a,b,f,U,V;
+  if(t===0){u=TX`ax${s1(m)}y`;v=TX`bx${s1(k)}y`;p1=TX`\pd{\az u}{x}=a,\qquad\pd{\rx v}{y}=${k}`;e1=TX`a=${k}`;p2=TX`\pd{\az u}{y}=${m},\qquad\pd{\rx v}{x}=b`;e2=TX`${m}=-b\iff b=${-m}`;a=k;b=-m;f=TX`(${giT(k,-m)})\,z`;U=EX([[a,1,0],[m,0,1]]);V=EX([[b,1,0],[k,0,1]])}
+  else if(t===1){u=TX`${c1(k)}x^2+axy${s1(-k)}y^2`;v=TX`bx^2${s1(2*k)}xy${s1(m)}y^2`;p1=TX`\pd{\az u}{x}=${2*k}x+ay,\qquad\pd{\rx v}{y}=${2*k}x${sg(2*m)}y`;e1=TX`a=${2*m}`;p2=TX`\pd{\az u}{y}=ax${sg(-2*k)}y,\qquad\pd{\rx v}{x}=2bx${sg(2*k)}y`;e2=TX`a=-2b\iff b=${-m}`;a=2*m;b=-m;f=TX`(${giT(k,-m)})\,z^2`;U=EX([[k,2,0],[a,1,1],[-k,0,2]]);V=EX([[b,2,0],[2*k,1,1],[m,0,2]])}
+  else{u=TX`${c1(k)}x^2+ay^2${s1(m)}x`;v=TX`bxy${s1(m)}y`;p1=TX`\pd{\az u}{x}=${2*k}x${sg(m)},\qquad\pd{\rx v}{y}=bx${sg(m)}`;e1=TX`b=${2*k}`;p2=TX`\pd{\az u}{y}=2ay,\qquad\pd{\rx v}{x}=by`;e2=TX`2a=-b\iff a=${-k}`;a=-k;b=2*k;f=somaT([[k,'z^2'],[m,'z']]);U=EX([[k,2,0],[a,0,2],[m,1,0]]);V=EX([[b,1,1],[m,0,1]])}
+  return{en:TX`Determine \(a,b\in\R\) para que \(f(x+iy)=\az{(${u})}+i\,\rx{(${v})}\) seja holomorfa em \(\C\).`,
+    h:XS('1. Primeira equação',TX`\[${p1}\] São iguais para todos os \(x\) e \(y\) se e só se \(${e1}\).`)+XS('2. Segunda equação',TX`\[${p2}\] \(\pd{\az u}{y}=-\pd{\rx v}{x}\) para todos os \(x\) e \(y\) se e só se \(${e2}\).`)
+     +XS('3. Conclusão',TX`\(a=${a}\) e \(b=${b}\). Como \(u\) e \(v\) são de classe \(C^1\), \(f\) é holomorfa em \(\C\). Substituindo, \[\az{u=${exT(U)}},\qquad\rx{v=${exT(V)}},\] ou seja, \(f(z)=${f}\).`,true)}})}};
+
+/* ---------- explorar ---------- */
+W.amp={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-2.5,2.5,-2.5,2.5],{marcas:1}),R=PlanoC(v[1],[-4,4,-4,4],{marcas:1}),ro=$('[data-out=ro]',s),leg=$('[data-out=leg]',s);let k='q',z=[1,.6],h=.4;
+  const F={q:[w=>cmul(w,w),w=>cmul(C(2),w),'\\(f(z)=z^2\\): o quadrado fica ampliado e rodado, e os ângulos retos mantêm-se. Leve \\(z_0\\) para \\(0\\): aí \\(f\'(0)=0\\) e os ângulos duplicam.'],
+    e:[cexp,cexp,'\\(f(z)=e^z\\): \\(f\'(z_0)=e^{z_0}\\). Andar para a direita amplia mais; andar para cima roda mais.'],
+    s:[csin,ccos,'\\(f(z)=\\sen z\\): \\(f\'(z_0)=\\cos z_0\\). Perto de \\(\\frac\\pi2\\) a derivada é quase \\(0\\) e a imagem fica muito pequena.'],
+    c:[w=>C(w.re,-w.im),null,'\\(f(z)=\\conj z\\): o quadrado não é rodado, é refletido. A seta roxa passa para o outro lado da azul: não há nenhum número que represente a derivada.']};
+  function draw(){P.clear();R.clear();const f=F[k][0],z0=C(z[0],z[1]),w0=f(z0),pt=(a,b)=>f(C(z[0]+a*h,z[1]+b*h)),L=[],M=[[0,0],[1,0],[1,1],[0,1]];
+    P.path(M.map(([a,b])=>[z[0]+a*h,z[1]+b*h]),'fill:color-mix(in srgb,var(--accent) 25%,transparent);stroke:var(--accent);stroke-width:1.8',null,true);for(let e=0;e<4;e++)for(let j=0;j<12;j++){const p=M[e],q=M[(e+1)%4],u=j/12,w=pt(p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u);L.push([w.re,w.im])}
+    R.path(L,'fill:color-mix(in srgb,var(--accent) 25%,transparent);stroke:var(--accent);stroke-width:1.8',null,true);P.arrow(z,[z[0]+h,z[1]],COR.az,3);P.arrow(z,[z[0],z[1]+h],COR.rx,3);
+    const a=pt(1,0),b=pt(0,1);R.arrow([w0.re,w0.im],[a.re,a.im],COR.az,3);R.arrow([w0.re,w0.im],[b.re,b.im],COR.rx,3);R.pt(w0,COR.lr,5);P.txt(z,'z₀',COR.lr,-22,18);P.handle(z);
+    if(F[k][1]){const d=F[k][1](z0);ro.innerHTML=lerH('|f′(z₀)|',fx(cabs(d),2),'teal')+lerH('arg f′(z₀)',cabs(d)<1e-9?'não definido':fx(carg(d)*180/Math.PI,0)+'°','accent')}else ro.innerHTML='<span class="lh">não existe f′(z₀)</span>'}
+  dragPts(P,[{get:()=>z,set:p=>{z=[clamp(p[0],-1.9,1.9),clamp(p[1],-1.9,1.9)]}}],draw,false);cursor(s,'h',x=>{h=x;draw()},x=>fx(x,2)).f();
+  segBtns($('[data-out=seg]',s),[['q','\\(z^2\\)'],['e','\\(e^z\\)'],['s','\\(\\sen z\\)'],['c','\\(\\conj z\\)']],x=>{k=x;setTeX(leg,F[k][2]);draw()},'q');setTeX(leg,F.q[2]);draw()}};
+W.niveis={init(s){const B=2.4,P=PlanoC($('svg.pl',s),[-B,B,-B,B],{marcas:1}),ro=$('[data-out=ro]',s),N=80,g0=S('g',{},P.base);let k='q',z=[1.2,.7];
+  const F={q:[w=>cmul(w,w),w=>cmul(C(2),w),1],e:[cexp,cexp,1],s:[csin,ccos,.75],l:[w=>cadd(w,cdiv(C(1),w)),w=>csub(C(1),cdiv(C(1),cmul(w,w))),.6]};
+  /* linhas de nível pelo método dos quadrados marchantes */
+  function niv(G_,c){let d='';const h=2*B/N,X=i=>P.X(-B+i*h),Y=j=>P.Y(-B+j*h);for(let i=0;i<N;i++)for(let j=0;j<N;j++){const a=G_[i][j]-c,b=G_[i+1][j]-c,e=G_[i+1][j+1]-c,f=G_[i][j+1]-c;if(![a,b,e,f].every(isFinite)||Math.max(Math.abs(a),Math.abs(b),Math.abs(e),Math.abs(f))>60)continue;const p=[],it=(u,v)=>u/(u-v);
+      if(a*b<0)p.push([X(i+it(a,b)),Y(j)]);if(b*e<0)p.push([X(i+1),Y(j+it(b,e))]);if(f*e<0)p.push([X(i+it(f,e)),Y(j+1)]);if(a*f<0)p.push([X(i),Y(j+it(a,f))]);
+      for(let q=0;q+1<p.length;q+=2)d+='M'+p[q].map(x=>x.toFixed(1)).join(' ')+'L'+p[q+1].map(x=>x.toFixed(1)).join(' ')}return d}
+  let U,V;const GR={};
+  function grelha(){if(!GR[k]){const f=F[k][0],h=2*B/N,U=[],V=[];for(let i=0;i<=N;i++){U.push([]);V.push([]);for(let j=0;j<=N;j++){const w=f(C(-B+i*h+1e-7,-B+j*h+1e-7));U[i].push(w.re);V[i].push(w.im)}}const q=F[k][2];let a='',b='';for(let c=-8;c<=8;c++){a+=niv(U,(c+.5)*q);b+=niv(V,(c+.5)*q)}GR[k]={U:U,V:V,a:a,b:b}}
+    U=GR[k].U;V=GR[k].V;g0.innerHTML='';S('path',{d:GR[k].a,style:'fill:none;stroke:var(--blue);stroke-width:1.1;opacity:.45'},g0);S('path',{d:GR[k].b,style:'fill:none;stroke:var(--purple);stroke-width:1.1;opacity:.45'},g0)}
+  function draw(){P.clear();const z0=C(z[0]+1e-7,z[1]+1e-7),w=F[k][0](z0),d=F[k][1](z0),m=cabs(d);S('path',{d:niv(U,w.re),style:'fill:none;stroke:var(--blue);stroke-width:3.2;stroke-linecap:round'},P.dyn);S('path',{d:niv(V,w.im),style:'fill:none;stroke:var(--purple);stroke-width:3.2;stroke-linecap:round'},P.dyn);
+    if(m>.05){const a=[d.im/m,d.re/m],b=[d.re/m,-d.im/m],q=.16;P.path([[z[0]+q*a[0],z[1]+q*a[1]],[z[0]+q*(a[0]+b[0]),z[1]+q*(a[1]+b[1])],[z[0]+q*b[0],z[1]+q*b[1]]],'fill:none;stroke:var(--ink);stroke-width:1.8')}
+    P.handle(z);ro.innerHTML=lerH('u',fx(w.re,2),'blue')+lerH('v',fx(w.im,2),'purple')+lerH('|f′(z)|',fx(m,2),'teal')}
+  dragPts(P,[{get:()=>z,set:p=>{z=p.map(x=>clamp(x,-2.3,2.3))}}],draw,false);
+  segBtns($('[data-out=seg]',s),[['q','\\(z^2\\)'],['e','\\(e^z\\)'],['s','\\(\\sen z\\)'],['l','\\(z+\\frac1z\\)']],x=>{k=x;grelha();draw()},'q');grelha();draw()}};
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Matemática Computacional, Iscte Sintra: séries de números complexos, séries de potências, raio de convergência, séries de Taylor, fórmula de Cauchy para as derivadas e zeros. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
+<title>5. Séries de potências · Matemática Computacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-tema="5">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 5 · Licenciatura em MATD</p>
+      <h1>Séries de potências</h1>
+      <p class="lead">Uma função holomorfa é, à volta de cada ponto, a soma de uma série de potências: um «polinómio com infinitas parcelas». Muitos cálculos passam a depender apenas dos coeficientes.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="As somas parciais de uma série aproximam-se da soma"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:3em">As somas parciais \(1+z+z^2+\dots+z^n\) aproximam-se de \(\frac1{1-z}\).</span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:62em">
+    <ol class="plan duas">
+      <li data-go="sec-series"><span><b>Séries de números complexos</b><span class="small muted">Sucessões, série geométrica e critérios de convergência.</span></span></li>
+      <li data-go="sec-potencias"><span><b>Séries de potências</b><span class="small muted">Raio e disco de convergência.</span></span></li>
+      <li data-go="sec-taylor"><span><b>Funções analíticas e séries de Taylor</b><span class="small muted">Escrever uma função holomorfa como série de potências.</span></span></li>
+      <li data-go="sec-derivadas"><span><b>Fórmula de Cauchy para as derivadas</b><span class="small muted">Calcular integrais derivando.</span></span></li>
+      <li data-go="sec-consequencias"><span><b>Consequências</b><span class="small muted">Teorema de Liouville, zeros de polinómios e zeros isolados.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Perguntas rápidas, flashcards, resumo e exercícios.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Convergência uniforme, zeros de polinómios e demonstrações.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> convém dominar o <a href="../numeros-complexos/index.html#plano-complexo">módulo</a> (Tema 1), as <a href="../diferenciabilidade/index.html#holomorfa">funções holomorfas</a> (Tema 3) e a <a href="../integracao/index.html#formula-cauchy">fórmula integral de Cauchy</a> (Tema 4).</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.1: SÉRIES DE NÚMEROS COMPLEXOS -->
+<section class="slide secao" data-id="sec-series" data-title="Séries de números complexos" data-sec="Séries de números complexos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.1</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 1 de 7</p>
+      <h1>Séries de números complexos</h1>
+      <p class="lead">Somar infinitos números complexos: o que significa e quando é possível.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="sucessoes" data-title="Sucessões de números complexos" data-sec="Séries de números complexos">
+<div class="wrap">
+  <h2>Sucessões de números complexos</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Limite de uma sucessão</span>A sucessão \((z_n)\) <b>converge</b> para \(z\in\C\) se \(|z_n-z|\to0\). Escreve-se \(\lim z_n=z\) ou \(z_n\to z\).</div>
+<div class="box prop step"><span class="k">Partes real e imaginária</span>Seja \(z_n=x_n+i\,y_n\). A sucessão \((z_n)\) converge se e só se \((x_n)\) e \((y_n)\) convergem, e então
+\[\lim z_n=\lim x_n+i\,\lim y_n.\]</div>
+<div class="box ex step"><span class="k">Exemplo: potências de \(z\)</span><ul><li>Se \(|z|\lt 1\), então \(|z^n|=|z|^n\to0\), logo \(z^n\to0\).</li><li>Se \(|z|\gt 1\), então \(|z^n|=|z|^n\to+\infty\) e a sucessão diverge.</li></ul></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule o limite de \(z_n=\dfrac{1+in}{n+1}\).</div>
+<div class="box ex step"><span class="k">Passo 1: separar as partes</span>\[z_n=\frac1{n+1}+i\,\frac n{n+1}\]</div>
+<div class="box ex step"><span class="k">Passo 2: calcular os dois limites</span>\[\frac1{n+1}\to0,\qquad\frac n{n+1}\to1\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(\lim z_n=0+i\cdot1=i\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="series" data-title="Séries e série geométrica" data-sec="Séries de números complexos">
+<div class="wrap">
+  <h2>Séries e série geométrica</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Série</span>A série \(\displaystyle\sum_{n=0}^{+\infty}z_n\) <b>converge</b> se a sucessão das somas parciais \(S_m=z_0+z_1+\dots+z_m\) converge. O limite é a <b>soma</b> da série.</div>
+<div class="box teo step"><span class="k">Série geométrica</span>Se \(|z|\lt 1\), então \[\sum_{n=0}^{+\infty}z^n=\frac1{1-z}.\] Se \(|z|\ge1\), a série diverge.</div>
+<div class="box nota step"><span class="k">Justificação</span>\((1-z)(1+z+\dots+z^m)=1-z^{m+1}\), porque as outras parcelas se anulam duas a duas. Logo \(S_m=\dfrac{1-z^{m+1}}{1-z}\), e \(z^{m+1}\to0\) se \(|z|\lt 1\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\sum_{n=0}^{+\infty}\left(\frac{1+i}2\right)^n\).</div>
+<div class="box ex step"><span class="k">Passo 1: verificar que converge</span>\[\left|\frac{1+i}2\right|=\frac{\sqrt2}2\lt 1\]</div>
+<div class="box ex step"><span class="k">Passo 2: aplicar a fórmula</span>\[\frac1{1-\frac{1+i}2}=\frac2{2-(1+i)}=\frac2{1-i}=1+i\]</div>
+<div class="box erro step"><span class="k">Atenção</span>A fórmula é para somas que começam em \(n=0\). Se a soma começa em \(n=1\), falta a parcela \(1\): \(\displaystyle\sum_{n=1}^{+\infty}z^n=\frac1{1-z}-1=\frac z{1-z}\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="somas-parciais" data-title="Interpretação geométrica: somas parciais da série geométrica" data-sec="Séries de números complexos" data-w="geo">
+<div class="wrap">
+  <h2>Interpretação geométrica: somas parciais da série geométrica</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>Cada seta azul é uma parcela \(z^n\). As somas parciais \(S_0=1\), \(S_1=1+z\), \(S_2=1+z+z^2\), … são os pontos onde as setas acabam. Cada seta é a anterior multiplicada por \(z\): roda \(\Arg z\) e o comprimento é multiplicado por \(|z|\).</div>
+<div class="cursores"><label><span>parcelas \(n\)</span><input type="range" data-in="n" min="1" max="40" step="1" value="14"><b data-out="vn"></b></label></div>
+<div class="ctrl"><button class="btn primary" data-act="play">▶ Somar uma a uma</button></div>
+<div class="box nota"><span class="k">Como explorar</span>Arraste \(\tq z\). Dentro do círculo \(|z|\lt 1\), as setas encolhem e as somas aproximam-se de \(\lr{\frac1{1-z}}\). Fora do círculo, as setas crescem e a série diverge.</div>
+</div><div><svg class="pl" viewBox="0 0 400 400" aria-label="Somas parciais da série geométrica no plano complexo"></svg><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="criterios" data-title="Critérios de convergência" data-sec="Séries de números complexos">
+<div class="wrap">
+  <h2>Critérios de convergência</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Condição necessária</span>Se \(\sum z_n\) converge, então \(z_n\to0\). Por isso, <b>se \(z_n\) não tende para \(0\), a série diverge</b>.</div>
+<div class="box def step"><span class="k">Convergência absoluta</span>A série \(\sum z_n\) é <b>absolutamente convergente</b> se \(\sum|z_n|\) converge.</div>
+<div class="box teo step"><span class="k">Convergência absoluta implica convergência</span>Se \(\sum|z_n|\) converge, então \(\sum z_n\) converge.</div>
+<div class="box ideia step"><span class="k">Ideia</span>\(\sum|z_n|\) é uma série de números reais não negativos, e para essas há vários critérios.</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Critérios para \(a_n=|z_n|\)</span><ul><li><b>Série de Dirichlet:</b> \(\sum\frac1{n^p}\) converge se e só se \(p\gt 1\).</li><li><b>Comparação:</b> se \(0\le a_n\le b_n\) e \(\sum b_n\) converge, então \(\sum a_n\) converge.</li><li><b>Razão:</b> se \(\frac{a_{n+1}}{a_n}\to L\), converge se \(L\lt 1\) e diverge se \(L\gt 1\).</li><li><b>Raiz:</b> se \(\sqrt[n]{a_n}\to L\), converge se \(L\lt 1\) e diverge se \(L\gt 1\).</li></ul></div>
+<div class="box prop step"><span class="k">Critério de Leibniz</span>Se \(a_n\) é decrescente e \(a_n\to0\), então \(\sum(-1)^na_n\) converge.</div>
+<div class="box nota step"><span class="k">Observação</span>Se \(L=1\), os critérios da razão e da raiz não permitem concluir.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-criterios" data-title="Exemplo: estudar a convergência de três séries" data-sec="Séries de números complexos">
+<div class="wrap">
+  <h2>Exemplo: estudar a convergência de três séries</h2>
+<div class="box erro"><span class="k">Enunciado</span>Estude a convergência de \(\displaystyle\text{a) }\sum_{n=1}^{+\infty}\frac{i^n}{n^2}\qquad\text{b) }\sum_{n=0}^{+\infty}\frac{(2i)^n}{n!}\qquad\text{c) }\sum_{n=1}^{+\infty}n\,i^n\).</div>
+<div class="cols3">
+<div class="box ex step"><span class="k">a) Módulo e série de Dirichlet</span>\[\left|\frac{i^n}{n^2}\right|=\frac{|i|^n}{n^2}=\frac1{n^2}\] \(\sum\frac1{n^2}\) converge, porque \(p=2\gt 1\).<br>A série a) <b>converge absolutamente</b>.</div>
+<div class="box ex step"><span class="k">b) Módulo e critério da razão</span>\[a_n=\left|\frac{(2i)^n}{n!}\right|=\frac{2^n}{n!}\]
+\[\frac{a_{n+1}}{a_n}=\frac{2^{n+1}}{(n+1)!}\cdot\frac{n!}{2^n}=\frac2{n+1}\to0\lt 1\] A série b) <b>converge absolutamente</b>.</div>
+<div class="box ex step"><span class="k">c) Condição necessária</span>\[|n\,i^n|=n\to+\infty\] O termo geral não tende para \(0\).<br>A série c) <b>diverge</b>.</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="quadro-series" data-title="Quadro-resumo: estudar a convergência de uma série" data-sec="Séries de números complexos" data-w="diag">
+<div class="wrap">
+  <h2>Quadro-resumo: estudar a convergência de uma série</h2>
+<div class="quadro esc" data-diag>
+<svg class="lig" aria-hidden="true"></svg>
+<div class="p1 perg" data-n="a"><b>1. O termo geral \(z_n\) tende para \(0\)?</b></div>
+<div class="r1 mau step" data-n="b" data-de="a" data-r="Não"><b>A série diverge</b></div>
+<div class="p2 perg step" data-n="c" data-de="a" data-r="Sim"><b>2. A série dos módulos \(\sum|z_n|\) converge?</b><span>razão, raiz, comparação, Dirichlet</span></div>
+<div class="r2 bom step" data-n="d" data-de="c" data-r="Sim"><b>A série converge absolutamente</b></div>
+<div class="p3 step" data-n="e" data-de="c" data-r="Não"><b>3. Estudar as partes real e imaginária</b><span>A série converge se e só se \(\sum\Re z_n\) e \(\sum\Im z_n\) convergem. O critério de Leibniz pode ajudar.</span></div>
+<div class="r3 step" data-n="f" data-de="e"><b>Exemplo: \(\sum\frac{(-1)^n}n\)</b><span>Converge, pelo critério de Leibniz, mas não converge absolutamente, porque \(\sum\frac1n\) diverge.</span></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-series" data-title="Exercício aleatório: séries de números complexos" data-sec="Séries de números complexos" data-w="exser">
+<div class="wrap">
+  <h2>Exercício aleatório: séries de números complexos</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Comece pelo módulo do termo geral. Só a série geométrica permite calcular logo a soma.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.2: SÉRIES DE POTÊNCIAS -->
+<section class="slide secao" data-id="sec-potencias" data-title="Séries de potências" data-sec="Séries de potências">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.2</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 2 de 7</p>
+      <h1>Séries de potências</h1>
+      <p class="lead">Uma série em que cada parcela é um número vezes uma potência de \(z-a\). Para cada \(z\) obtém-se uma série diferente.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="serie-potencias" data-title="Séries de potências" data-sec="Séries de potências">
+<div class="wrap">
+  <h2>Séries de potências</h2>
+<div class="cols c46">
+<div>
+<div class="box def"><span class="k">Série de potências</span>Uma <b>série de potências centrada em \(a\)</b> é
+\[\sum_{n=0}^{+\infty}\az{c_n}\,(z-\lr a)^n.\] \(\lr a\) é o <b>centro</b> e \(\az{c_n}\in\C\) são os <b>coeficientes</b>.</div>
+<div class="box def step"><span class="k">Raio de convergência</span>\[R=\frac1{\limsup\sqrt[n]{|\az{c_n}|}},\] com \(\frac10=+\infty\) e \(\frac1{+\infty}=0\). O \(\limsup\) é o maior limite de subsucessões. Se a sucessão tem limite, é esse limite.</div>
+<div class="box prop step"><span class="k">Cálculo com o quociente</span>Se \(c_n\neq0\) e o limite existir, \[R=\lim_{n\to+\infty}\left|\frac{\az{c_n}}{\az{c_{n+1}}}\right|.\]</div>
+</div>
+<div>
+<div class="cols c46 mid"><div><svg class="pl" viewBox="0 0 400 400" data-fig="disco" role="img" aria-label="Disco de convergência de centro a e raio R"></svg></div><div>
+<div class="box teo step"><span class="k">Disco de convergência</span><ul><li>Se \(|z-a|\lt R\), a série converge absolutamente.</li><li>Se \(|z-a|\gt R\), a série diverge.</li></ul></div>
+</div></div>
+<div class="box nota step"><span class="k">Casos extremos</span>Se \(R=0\), a série só converge em \(z=a\). Se \(R=+\infty\), converge em todo o \(\C\).</div>
+<div class="box erro step"><span class="k">Atenção</span>Nos pontos com \(|z-a|=R\), o raio não permite concluir: cada caso tem de ser estudado.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-raio" data-title="Exemplo: raio e disco de convergência" data-sec="Séries de potências">
+<div class="wrap">
+  <h2>Exemplo: raio e disco de convergência</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Considere a série \(\displaystyle\sum_{n=1}^{+\infty}\frac{(z-i)^n}{n\,3^n}\). Calcule o raio e o disco de convergência. A série converge em \(z=2\)? E em \(z=4+i\)?</div>
+<div class="box ex step"><span class="k">Passo 1: centro e coeficientes</span>\(\lr{a=i}\) e \(\az{c_n=\dfrac1{n\,3^n}}\).</div>
+<div class="box ex step"><span class="k">Passo 2: raio</span>\[\left|\frac{c_n}{c_{n+1}}\right|=\frac{(n+1)\,3^{n+1}}{n\,3^n}=3\cdot\frac{n+1}n\to3\] Logo \(R=3\) e o disco é \(|z-i|\lt 3\).</div>
+<div class="box ex step"><span class="k">Passo 3: testar os pontos</span><ul><li>\(|2-i|=\sqrt5\lt 3\): converge absolutamente em \(2\).</li><li>\(|4+i-i|=4\gt 3\): diverge em \(4+i\).</li></ul></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule o raio de convergência de \(\displaystyle\sum_{n=0}^{+\infty}\frac{z^n}{n!}\) e de \(\displaystyle\sum_{n=0}^{+\infty}n!\,z^n\).</div>
+<div class="box ex step"><span class="k">Primeira série</span>\[\left|\frac{c_n}{c_{n+1}}\right|=\frac{(n+1)!}{n!}=n+1\to+\infty\] \(R=+\infty\): converge para qualquer \(z\in\C\).</div>
+<div class="box ex step"><span class="k">Segunda série</span>\[\left|\frac{c_n}{c_{n+1}}\right|=\frac{n!}{(n+1)!}=\frac1{n+1}\to0\] \(R=0\): só converge em \(z=0\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="disco-convergencia" data-title="Interpretação geométrica: dentro e fora do disco" data-sec="Séries de potências" data-w="disco">
+<div class="wrap">
+  <h2>Interpretação geométrica: dentro e fora do disco</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>À esquerda, o ponto \(\tq z\) e o disco de convergência. À direita, as somas parciais \(S_1,S_2,\dots,S_N\) nesse ponto, ligadas por segmentos.</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>parcelas \(N\)</span><input type="range" data-in="n" min="1" max="120" step="1" value="40"><b data-out="vn"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span><span data-out="leg" style="display:block;min-height:5.9em"></span></div>
+</div><div><div class="dois"><figure><figcaption>plano de \(z\) (arraste o ponto)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Ponto z e disco de convergência"></svg></figure><figure><figcaption>somas parciais</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Somas parciais da série no ponto z"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="fronteira" data-title="Exemplo: pontos na fronteira do disco" data-sec="Séries de potências">
+<div class="wrap">
+  <h2>Exemplo: pontos na fronteira do disco</h2>
+<div class="box erro"><span class="k">Enunciado</span>As três séries \(\displaystyle\text{a) }\sum_{n=0}^{+\infty}z^n\qquad\text{b) }\sum_{n=1}^{+\infty}\frac{z^n}{n^2}\qquad\text{c) }\sum_{n=1}^{+\infty}\frac{z^n}n\) têm \(R=1\). Estude a convergência nos pontos indicados da circunferência \(|z|=1\).</div>
+<div class="cols3">
+<div class="box ex step"><span class="k">a) Todos os pontos com \(|z|=1\)</span>\[|z^n|=|z|^n=1\] O termo geral não tende para \(0\).<br>A série <b>diverge em todos</b> os pontos da circunferência.</div>
+<div class="box ex step"><span class="k">b) Todos os pontos com \(|z|=1\)</span>\[\left|\frac{z^n}{n^2}\right|=\frac1{n^2}\] \(\sum\frac1{n^2}\) converge.<br>A série <b>converge em todos</b> os pontos da circunferência.</div>
+<div class="box ex step"><span class="k">c) Os pontos \(1\) e \(-1\)</span>Em \(z=1\): \(\sum\frac1n\) diverge (\(p=1\)).<br>Em \(z=-1\): \(\sum\frac{(-1)^n}n\) converge, pelo critério de Leibniz.<br>Na mesma circunferência há pontos <b>dos dois tipos</b>.</div>
+</div>
+<div class="box prop step"><span class="k">Conclusão</span>O raio de convergência é o mesmo, mas o que acontece na fronteira depende da série.</div>
+</div>
+</section>
+
+<section class="slide" data-id="potencias-pares" data-title="Exemplo: quando o quociente não tem limite" data-sec="Séries de potências">
+<div class="wrap">
+  <h2>Exemplo: quando o quociente não tem limite</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule o raio de convergência de \(\displaystyle\sum_{n=0}^{+\infty}\frac{z^{2n}}{4^n}\).</div>
+<div class="box nota step"><span class="k">Observação</span>Só há potências pares: os coeficientes de \(z,z^3,z^5,\dots\) são \(0\) e não se pode calcular \(\left|\frac{c_n}{c_{n+1}}\right|\).</div>
+<div class="box ex step"><span class="k">Passo 1: escrever como série geométrica</span>\[\sum_{n=0}^{+\infty}\frac{z^{2n}}{4^n}=\sum_{n=0}^{+\infty}\left(\frac{z^2}4\right)^n\]</div>
+<div class="box ex step"><span class="k">Passo 2: condição de convergência</span>\[\left|\frac{z^2}4\right|\lt 1\iff|z|^2\lt 4\iff|z|\lt 2\] Logo \(R=2\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule o raio de convergência de \(\displaystyle\sum_{n=1}^{+\infty}\left(2+(-1)^n\right)(z-4)^n\).</div>
+<div class="box ex step"><span class="k">Passo 1: coeficientes</span>\(c_n\) é \(1\) se \(n\) é ímpar e \(3\) se \(n\) é par. O quociente \(\left|\frac{c_n}{c_{n+1}}\right|\) alterna entre \(\frac13\) e \(3\): não tem limite.</div>
+<div class="box ex step"><span class="k">Passo 2: usar a raiz</span>\(\sqrt[n]{|c_n|}\) é \(1\) se \(n\) é ímpar e \(\sqrt[n]3\) se \(n\) é par. Como \(\sqrt[n]3\to1\), \[\limsup\sqrt[n]{|c_n|}=1\quad\text{e}\quad R=1.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-raio" data-title="Exercício aleatório: raio e disco de convergência" data-sec="Séries de potências" data-w="exraio">
+<div class="wrap">
+  <h2>Exercício aleatório: raio e disco de convergência</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Identifique o centro e os coeficientes, calcule o raio e compare as distâncias ao centro com o raio.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.3: FUNÇÕES ANALÍTICAS E SÉRIES DE TAYLOR -->
+<section class="slide secao" data-id="sec-taylor" data-title="Funções analíticas e séries de Taylor" data-sec="Funções analíticas e séries de Taylor">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.3</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 3 de 7</p>
+      <h1>Funções analíticas e séries de Taylor</h1>
+      <p class="lead">Toda a função holomorfa se pode escrever como série de potências à volta de cada ponto do domínio.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="funcoes-analiticas" data-title="Funções analíticas" data-sec="Funções analíticas e séries de Taylor">
+<div class="wrap">
+  <h2>Funções analíticas</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Função analítica</span>\(f:\Omega\to\C\) é <b>analítica</b> no aberto \(\Omega\) se, em cada bola \(B_r(a)\subset\Omega\), é a soma de uma série de potências centrada em \(a\):
+\[f(z)=\sum_{n=0}^{+\infty}c_n(z-a)^n.\]</div>
+<div class="box teo step"><span class="k">Holomorfa é o mesmo que analítica</span>\(f\) é holomorfa em \(\Omega\) se e só se é analítica em \(\Omega\). Os coeficientes são
+\[\az{c_n}=\frac{f^{(n)}(a)}{n!}.\] É a <b>série de Taylor</b> de \(f\) em \(a\).</div>
+<div class="box nota step"><span class="k">Consequência</span>Uma função holomorfa tem derivadas de todas as ordens. Em \(\R\), ter primeira derivada não garante a segunda.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Determine a série de Taylor de \(f(z)=e^z\) em \(a=0\).</div>
+<div class="box ex step"><span class="k">Passo 1: derivadas em \(0\)</span>\(f^{(n)}(z)=e^z\) para qualquer \(n\), logo \(f^{(n)}(0)=1\).</div>
+<div class="box ex step"><span class="k">Passo 2: coeficientes</span>\[c_n=\frac{f^{(n)}(0)}{n!}=\frac1{n!}\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[e^z=\sum_{n=0}^{+\infty}\frac{z^n}{n!},\qquad z\in\C\]</div>
+<div class="box ideia step"><span class="k">A série é única</span>Se, por qualquer processo, \(f\) for escrita como série de potências centrada em \(a\), essa série é a de Taylor.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="series-fundamentais" data-title="Séries fundamentais" data-sec="Funções analíticas e séries de Taylor">
+<div class="wrap">
+  <h2>Séries fundamentais</h2>
+<div class="cols">
+<div>
+<table class="vals">
+<tr><th>Função</th><th>Série de Taylor em \(0\)</th><th>Válida em</th></tr>
+<tr><td>\(e^z\)</td><td>\(\displaystyle\sum_{n=0}^{+\infty}\frac{z^n}{n!}\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\sen z\)</td><td>\(\displaystyle\sum_{n=0}^{+\infty}\frac{(-1)^n}{(2n+1)!}\,z^{2n+1}\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\cos z\)</td><td>\(\displaystyle\sum_{n=0}^{+\infty}\frac{(-1)^n}{(2n)!}\,z^{2n}\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\dfrac1{1-z}\)</td><td>\(\displaystyle\sum_{n=0}^{+\infty}z^n\)</td><td>\(|z|\lt 1\)</td></tr>
+<tr><td>\(\Log(1-z)\)</td><td>\(\displaystyle-\sum_{n=1}^{+\infty}\frac{z^n}n\)</td><td>\(|z|\lt 1\)</td></tr>
+</table>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\lim_{z\to0}\frac{\cos z-1}{z^2}\).</div>
+<div class="box ex step"><span class="k">Passo 1: escrever as primeiras parcelas</span>\[\cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots\]</div>
+<div class="box ex step"><span class="k">Passo 2: substituir e dividir</span>\[\frac{\cos z-1}{z^2}=-\frac1{2!}+\frac{z^2}{4!}-\cdots\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>As parcelas com \(z\) tendem para \(0\). O limite é \(-\frac12\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-substituir" data-title="Exemplo: usar uma série conhecida" data-sec="Funções analíticas e séries de Taylor">
+<div class="wrap">
+  <h2>Exemplo: usar uma série conhecida</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine a série de Taylor de \(f(z)=\dfrac1{1+z^2}\) em \(a=0\).</div>
+<div class="box ex step"><span class="k">Passo 1: reconhecer a série geométrica</span>\[\frac1{1+z^2}=\frac1{1-\lr{(-z^2)}}\]</div>
+<div class="box ex step"><span class="k">Passo 2: substituir</span>\[\sum_{n=0}^{+\infty}\lr{(-z^2)}^n=\sum_{n=0}^{+\infty}(-1)^nz^{2n}\]</div>
+<div class="box ex step"><span class="k">Passo 3: onde é válida</span>\(|-z^2|\lt 1\), isto é, \(|z|\lt 1\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Determine a série de Taylor de \(f(z)=e^{2z}\) em \(a=1\).</div>
+<div class="box ex step"><span class="k">Passo 1: fazer aparecer \(z-1\)</span>\(2z=2(z-1)+2\), logo \(e^{2z}=e^2\,e^{\lr{2(z-1)}}\).</div>
+<div class="box ex step"><span class="k">Passo 2: substituir na série de \(e^w\)</span>\[e^{2z}=e^2\sum_{n=0}^{+\infty}\frac{\left(\lr{2(z-1)}\right)^n}{n!}=\sum_{n=0}^{+\infty}\frac{e^2\,2^n}{n!}\,(z-1)^n\]</div>
+<div class="box ex step"><span class="k">Passo 3: onde é válida</span>A série de \(e^w\) converge para qualquer \(w\), logo a igualdade é válida em \(\C\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-centro" data-title="Exemplo: série de 1/z centrada em 2" data-sec="Funções analíticas e séries de Taylor">
+<div class="wrap">
+  <h2>Exemplo: série de \(\frac1z\) centrada em \(2\)</h2>
+<div class="cols c64">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Determine a série de Taylor de \(f(z)=\dfrac1z\) em \(a=2\).</div>
+<div class="box ex step"><span class="k">Passo 1: fazer aparecer \(z-2\)</span>\[\frac1z=\frac1{2+(z-2)}\]</div>
+<div class="box ex step"><span class="k">Passo 2: pôr em evidência para ter \(1-w\) no denominador</span>\[\frac1{2+(z-2)}=\frac12\cdot\frac1{1+\frac{z-2}2}=\frac12\cdot\frac1{1-\lr{\left(-\frac{z-2}2\right)}}\]</div>
+<div class="box ex step"><span class="k">Passo 3: usar a série geométrica</span>\[\frac1z=\frac12\sum_{n=0}^{+\infty}\lr{\left(-\frac{z-2}2\right)}^n=\sum_{n=0}^{+\infty}\frac{(-1)^n}{2^{n+1}}\,(z-2)^n\]</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="centro" role="img" aria-label="Disco de centro 2 e raio 2, que toca na origem"></svg>
+<div class="box ex step"><span class="k">Passo 4: onde é válida</span>\(\left|-\frac{z-2}2\right|\lt 1\), isto é, \(|z-2|\lt 2\). O raio é \(2\), a distância do centro ao ponto \(0\), onde \(\frac1z\) não está definida.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="raio-taylor" data-title="Raio de convergência da série de Taylor" data-sec="Funções analíticas e séries de Taylor" data-w="raiotay">
+<div class="wrap">
+  <h2>Raio de convergência da série de Taylor</h2>
+<div class="cols c46 mid"><div>
+<div class="box teo"><span class="k">Raio da série de Taylor</span>Se \(f\) é holomorfa em \(\Omega\), a série de Taylor em \(a\) converge para \(f(z)\) na maior bola de centro \(a\) contida em \(\Omega\).</div>
+<div class="box ex step"><span class="k">Exemplo</span>\(f(z)=\dfrac{e^z}{z-3}\) é holomorfa em \(\C\setminus\{3\}\). O raio é \(|3-a|\):<ul><li>em \(a=0\), \(R=3\);</li><li>em \(a=i\), \(R=|3-i|=\sqrt{10}\).</li></ul> O raio não pode ser maior, porque \(|f(z)|\to+\infty\) quando \(z\to3\).</div>
+<div class="seg" data-out="seg"></div>
+<div class="box nota"><span class="k">Como explorar</span>Arraste o centro \(\lr a\). O disco cresce até tocar no ponto mais próximo onde \(f\) não está definida.</div>
+</div><div><svg class="pl" viewBox="0 0 400 400" aria-label="Disco de convergência da série de Taylor centrada em a"></svg><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="serie-real" data-title="Interpretação geométrica: a série de 1/(1+x²)" data-sec="Funções analíticas e séries de Taylor" data-w="parc">
+<div class="wrap">
+  <h2>Interpretação geométrica: a série de \(\frac1{1+x^2}\)</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>À esquerda, o gráfico da função real (preto) e o polinómio com as primeiras parcelas da série de Taylor em \(0\) (azul). À direita, o disco de convergência em \(\C\).</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>grau do polinómio</span><input type="range" data-in="n" min="0" max="15" step="1" value="4"><b data-out="vn"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span><span data-out="leg" style="display:block;min-height:7.4em"></span></div>
+</div><div><div class="dois"><figure><figcaption>em \(\R\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Gráfico da função e do polinómio de Taylor"></svg></figure><figure><figcaption>em \(\C\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Disco de convergência no plano complexo"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="derivar-termo" data-title="Derivar termo a termo" data-sec="Funções analíticas e séries de Taylor">
+<div class="wrap">
+  <h2>Derivar termo a termo</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Derivada de uma série de potências</span>Se \(\displaystyle f(z)=\sum_{n=0}^{+\infty}c_n(z-a)^n\) para \(|z-a|\lt R\), então, no mesmo disco,
+\[f'(z)=\sum_{n=1}^{+\infty}n\,c_n(z-a)^{n-1}.\] A série derivada tem o mesmo raio de convergência.</div>
+<div class="box erro step"><span class="k">Enunciado</span>Determine a série de Taylor de \(\dfrac1{(1-z)^2}\) em \(a=0\).</div>
+<div class="box ex step"><span class="k">Resolução</span>\(\dfrac1{(1-z)^2}\) é a derivada de \(\dfrac1{1-z}\). Para \(|z|\lt 1\),
+\[\frac1{(1-z)^2}=\left(\sum_{n=0}^{+\infty}z^n\right)'=\sum_{n=1}^{+\infty}n\,z^{n-1}=\sum_{n=0}^{+\infty}(n+1)\,z^n.\]</div>
+</div>
+<div>
+<div class="box prop step"><span class="k">Derivadas a partir dos coeficientes</span>De \(c_n=\dfrac{f^{(n)}(a)}{n!}\) resulta \[f^{(n)}(a)=n!\,c_n.\]</div>
+<div class="box erro step"><span class="k">Enunciado</span>Seja \(\displaystyle f(z)=\sum_{n=1}^{+\infty}\frac{(z-i)^n}{n\,3^n}\). Calcule \(f(i)\), \(f'(i)\) e \(f^{(4)}(i)\).</div>
+<div class="box ex step"><span class="k">Resolução</span>O centro é \(i\) e \(c_n=\dfrac1{n\,3^n}\) para \(n\ge1\).<ul><li>\(f(i)=c_0=0\), porque a soma começa em \(n=1\).</li><li>\(f'(i)=1!\,c_1=\frac13\)</li><li>\(f^{(4)}(i)=4!\,c_4=\dfrac{24}{4\cdot81}=\dfrac2{27}\)</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-taylor" data-title="Exercício aleatório: séries de Taylor" data-sec="Funções analíticas e séries de Taylor" data-w="extay">
+<div class="wrap">
+  <h2>Exercício aleatório: séries de Taylor</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Procure uma série conhecida e faça aparecer \(z-a\). Não é preciso calcular derivadas.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.4: FÓRMULA DE CAUCHY PARA AS DERIVADAS -->
+<section class="slide secao" data-id="sec-derivadas" data-title="Fórmula de Cauchy para as derivadas" data-sec="Fórmula de Cauchy para as derivadas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.4</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 4 de 7</p>
+      <h1>Fórmula de Cauchy para as derivadas</h1>
+      <p class="lead">A fórmula integral de Cauchy com uma potência maior no denominador: em vez de \(f(z_0)\) aparece uma derivada.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="formula-derivadas" data-title="Fórmula de Cauchy para as derivadas" data-sec="Fórmula de Cauchy para as derivadas">
+<div class="wrap">
+  <h2>Fórmula de Cauchy para as derivadas</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Fórmula de Cauchy para as derivadas</span>Seja \(f\) holomorfa num aberto convexo \(\Omega\), \(\gamma\) um caminho fechado seccionalmente regular em \(\Omega\) e \(\lr{z_0}\in\Omega\) um ponto fora da curva. Então
+\[\int_\gamma\frac{f(z)}{(z-\lr{z_0})^{n+1}}\,dz=\frac{2\pi i}{n!}\,\Ind_\gamma(\lr{z_0})\,f^{(n)}(\lr{z_0}).\]</div>
+<div class="box ideia step"><span class="k">Ideia</span>Com \(n=0\) é a fórmula integral de Cauchy. Derivando em ordem a \(z_0\), \(\frac1{z-z_0}\) passa a \(\frac1{(z-z_0)^2}\), depois a \(\frac2{(z-z_0)^3}\), e assim sucessivamente.</div>
+<div class="box erro step"><span class="k">Atenção</span>O expoente do denominador é \(n+1\). Com \((z-z_0)^2\) usa-se \(f'\), com \((z-z_0)^3\) usa-se \(f''\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_{|z|=2}\frac{e^{3z}}{(z-1)^2}\,dz\).</div>
+<div class="box ex step"><span class="k">Passo 1: identificar \(z_0\) e \(n\)</span>\(\lr{z_0=1}\) está dentro do caminho, com índice \(1\). O expoente é \(2=n+1\), logo \(n=1\).</div>
+<div class="box ex step"><span class="k">Passo 2: derivar o numerador</span>\(f(z)=e^{3z}\) é holomorfa em \(\C\) e \(f'(z)=3e^{3z}\). Logo \(f'(\lr1)=3e^3\).</div>
+<div class="box ex step"><span class="k">Passo 3: aplicar a fórmula</span>\[\int_{|z|=2}\frac{e^{3z}}{(z-1)^2}\,dz=\frac{2\pi i}{1!}\cdot3e^3=6\pi i\,e^3\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-voltas" data-title="Exemplo: várias voltas e pontos fora do caminho" data-sec="Fórmula de Cauchy para as derivadas">
+<div class="wrap">
+  <h2>Exemplo: várias voltas e pontos fora do caminho</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(\gamma(t)=3e^{-2it},\ t\in[0,2\pi]\). Calcule \(\displaystyle\int_\gamma\frac{z^4}{(z-i)^3}\,dz\).</div>
+<div class="box ex step"><span class="k">Passo 1: índice</span>\(|i|=1\lt 3\) e \(\gamma\) dá duas voltas no sentido negativo: \(\Ind_\gamma(\lr i)=-2\).</div>
+<div class="box ex step"><span class="k">Passo 2: segunda derivada</span>O expoente é \(3\), logo \(n=2\). Com \(f(z)=z^4\), \(f''(z)=12z^2\) e \(f''(\lr i)=-12\).</div>
+<div class="box ex step"><span class="k">Passo 3: aplicar a fórmula</span>\[\int_\gamma\frac{z^4}{(z-i)^3}\,dz=\frac{2\pi i}{2!}\cdot(-2)\cdot(-12)=24\pi i\]</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_{|z|=1}\frac{dz}{z^2(z-2)}\).</div>
+<div class="box ex step"><span class="k">Passo 1: isolar o ponto de dentro</span>Só \(\lr0\) está dentro do caminho.
+\[\frac1{z^2(z-2)}=\frac{f(z)}{z^2},\qquad f(z)=\frac1{z-2}\] \(f\) é holomorfa no disco \(|z|\lt 2\), que contém o caminho.</div>
+<div class="box ex step"><span class="k">Passo 2: derivar</span>\[f'(z)=-\frac1{(z-2)^2},\qquad f'(\lr0)=-\frac14\]</div>
+<div class="box ex step"><span class="k">Passo 3: aplicar a fórmula</span>\[\int_{|z|=1}\frac{dz}{z^2(z-2)}=\frac{2\pi i}{1!}\cdot\left(-\frac14\right)=-\frac{\pi i}2\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-derivadas" data-title="Exercício aleatório: fórmula de Cauchy para as derivadas" data-sec="Fórmula de Cauchy para as derivadas" data-w="exder">
+<div class="wrap">
+  <h2>Exercício aleatório: fórmula de Cauchy para as derivadas</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Identifique o ponto, o índice e a ordem da derivada, que é o expoente menos um.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.5: CONSEQUÊNCIAS -->
+<section class="slide secao" data-id="sec-consequencias" data-title="Consequências" data-sec="Consequências">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.5</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 5 de 7</p>
+      <h1>Consequências</h1>
+      <p class="lead">Três resultados que não têm equivalente para funções reais.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="liouville" data-title="Teorema de Liouville" data-sec="Consequências">
+<div class="wrap">
+  <h2>Teorema de Liouville</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Função inteira</span>Uma função <b>inteira</b> é uma função holomorfa em todo o \(\C\). São inteiras os polinómios, \(e^z\), \(\sen z\) e \(\cos z\).</div>
+<div class="box teo step"><span class="k">Teorema de Liouville</span>Se \(f\) é inteira e limitada, então \(f\) é constante.</div>
+<div class="box nota step"><span class="k">Observação</span>Em \(\R\) é falso: \(\sen x\) é derivável em todo o \(\R\), é limitada e não é constante. A demonstração do teorema está em <a href="#demo-liouville">Explorar em casa</a>.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Mostre que \(\sen z\) não é limitada em \(\C\).</div>
+<div class="box ex step"><span class="k">Passo 1: aplicar o teorema</span>\(\sen z\) é inteira e não é constante. Se fosse limitada, seria constante. Logo não é limitada.</div>
+<div class="box ex step"><span class="k">Passo 2: confirmar num exemplo</span>No eixo imaginário, \(\sen(iy)=i\senh y\), logo
+\[|\sen(iy)|=|\senh y|\to+\infty\quad\text{quando }y\to+\infty.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="teorema-algebra" data-title="Teorema fundamental da álgebra" data-sec="Consequências">
+<div class="wrap">
+  <h2>Teorema fundamental da álgebra</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teorema fundamental da álgebra</span>Um polinómio \(P(z)\) de grau \(n\ge1\) tem exatamente \(n\) zeros em \(\C\), contados com multiplicidade:
+\[P(z)=a_n(z-z_1)(z-z_2)\cdots(z-z_n).\]</div>
+<div class="box nota step"><span class="k">Justificação</span>Se \(P\) não tivesse zeros, \(\frac1P\) seria inteira. Como \(|P(z)|\to+\infty\) quando \(|z|\to+\infty\), também seria limitada. Pelo teorema de Liouville, \(\frac1P\) seria constante, o que é impossível. Logo \(P\) tem um zero \(z_1\). Divide-se por \(z-z_1\) e repete-se.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Determine os zeros de \(P(z)=z^4+4z^2\) e escreva \(P\) como produto de fatores de grau \(1\).</div>
+<div class="box ex step"><span class="k">Passo 1: pôr em evidência</span>\[z^4+4z^2=z^2(z^2+4)\]</div>
+<div class="box ex step"><span class="k">Passo 2: zeros de cada fator</span>\(z^2=0\) dá o zero \(0\), com multiplicidade \(2\). \(z^2=-4\) dá \(2i\) e \(-2i\).</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[P(z)=z\cdot z\cdot(z-2i)(z+2i)\] São \(4\) zeros, contados com multiplicidade. Em \(\R\) só se veria o zero \(0\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="ordem-zero" data-title="Ordem de um zero" data-sec="Consequências">
+<div class="wrap">
+  <h2>Ordem de um zero</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Ordem de um zero</span>Seja \(f\) holomorfa perto de \(a\), com \(f(a)=0\). A <b>ordem</b> do zero \(a\) é o menor \(m\ge1\) com
+\[f^{(m)}(a)\neq0.\]</div>
+<div class="box prop step"><span class="k">Ordem e série de Taylor</span>Como \(c_m=\frac{f^{(m)}(a)}{m!}\), a ordem é o menor expoente que aparece na série de Taylor em \(a\). Pondo \((z-a)^m\) em evidência,
+\[f(z)=(z-a)^m\,g(z),\qquad g(a)=c_m\neq0.\]</div>
+<div class="box ex step"><span class="k">Exemplo: ordem \(1\)</span>\(\sen z\) tem um zero de ordem \(1\) em \(0\), porque a derivada em \(0\) é \(\cos0=1\neq0\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Qual é a ordem do zero \(0\) de \(f(z)=1-\cos z\)?</div>
+<div class="box ex step"><span class="k">Passo 1: série de Taylor</span>\[1-\cos z=1-\left(1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots\right)=\frac{z^2}2-\frac{z^4}{24}+\cdots\]</div>
+<div class="box ex step"><span class="k">Passo 2: pôr em evidência</span>\[1-\cos z=z^2\left(\frac12-\frac{z^2}{24}+\cdots\right)\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>O menor expoente é \(2\): o zero tem ordem \(2\), e \(g(0)=\frac12\neq0\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="principio-identidade" data-title="Zeros isolados e princípio de identidade" data-sec="Consequências">
+<div class="wrap">
+  <h2>Zeros isolados e princípio de identidade</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Zeros isolados</span>Se \(f\) é holomorfa num aberto <b>conexo</b> \(\Omega\) e não é a função nula, então os zeros de \(f\) são <b>isolados</b>: à volta de cada zero há uma bola sem outros zeros.</div>
+<div class="box teo step"><span class="k">Princípio de identidade</span>Sejam \(f\) e \(g\) holomorfas num aberto conexo \(\Omega\). Se \(f=g\) num segmento contido em \(\Omega\), então \(f=g\) em \(\Omega\).</div>
+<div class="box nota step"><span class="k">Justificação</span>\(f-g\) é nula em todos os pontos do segmento, e esses zeros não são isolados. Logo \(f-g\) é a função nula.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Mostre que \(\sen^2z+\cos^2z=1\) para qualquer \(z\in\C\), sabendo que é verdade em \(\R\).</div>
+<div class="box ex step"><span class="k">Passo 1: escolher as funções</span>\(f(z)=\sen^2z+\cos^2z\) e \(g(z)=1\) são inteiras, e \(\C\) é aberto e conexo.</div>
+<div class="box ex step"><span class="k">Passo 2: comparar em \(\R\)</span>\(f(x)=g(x)\) para qualquer \(x\in\R\). Em particular, \(f=g\) no segmento \([0,1]\).</div>
+<div class="box prop step"><span class="k">Conclusão</span>Pelo princípio de identidade, \(f=g\) em \(\C\).</div>
+<div class="box ideia step"><span class="k">Significado</span>Só há uma função inteira que coincide com \(e^x\) em \(\R\): é \(e^z\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-zeros" data-title="Exercício aleatório: ordem de um zero" data-sec="Consequências" data-w="exzer">
+<div class="wrap">
+  <h2>Exercício aleatório: ordem de um zero</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Escreva as primeiras parcelas da série de Taylor e procure o menor expoente.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.6: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.6</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 6 de 7</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas" data-title="Perguntas rápidas: séries de potências" data-sec="Resumo e treino" data-w="mcq" data-set="geral">
+<div class="wrap">
+  <h2>Perguntas rápidas: séries de potências</h2>
+<div class="panel">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3.2em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">Anterior</button><button class="btn primary" data-act="next">Pergunta seguinte</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+<div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quando converge a série geométrica \(\sum z^n\) e qual é a soma, a partir de \(n=0\)?</div></div><div class="fc-b"><div>Se \(|z|\lt 1\). A soma é \(\dfrac1{1-z}\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que se conclui se \(z_n\) não tende para \(0\)?</div></div><div class="fc-b"><div>A série \(\sum z_n\) diverge.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é uma série absolutamente convergente?</div></div><div class="fc-b"><div>\(\sum|z_n|\) converge. Nesse caso, \(\sum z_n\) também converge.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula o raio de convergência com o quociente?</div></div><div class="fc-b"><div>\(R=\lim\left|\dfrac{c_n}{c_{n+1}}\right|\), se o limite existir</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Onde converge uma série de potências de raio \(R\)?</div></div><div class="fc-b"><div>Converge se \(|z-a|\lt R\) e diverge se \(|z-a|\gt R\). Se \(|z-a|=R\), depende.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são os coeficientes da série de Taylor de \(f\) em \(a\)?</div></div><div class="fc-b"><div>\(c_n=\dfrac{f^{(n)}(a)}{n!}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a série de \(e^z\) em \(0\)?</div></div><div class="fc-b"><div>\(\displaystyle\sum_{n=0}^{+\infty}\frac{z^n}{n!}\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quais são as primeiras parcelas das séries de \(\sen z\) e \(\cos z\) em \(0\)?</div></div><div class="fc-b"><div>\(z-\frac{z^3}{3!}+\cdots\) e \(1-\frac{z^2}{2!}+\cdots\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Se \(f\) é holomorfa em \(\Omega\), onde converge a série de Taylor em \(a\)?</div></div><div class="fc-b"><div>Na maior bola de centro \(a\) contida em \(\Omega\).</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é a fórmula de Cauchy para as derivadas?</div></div><div class="fc-b"><div>\(\int_\gamma\frac{f(z)}{(z-z_0)^{n+1}}dz\) é igual a \(\frac{2\pi i}{n!}\Ind_\gamma(z_0)f^{(n)}(z_0)\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz o teorema de Liouville?</div></div><div class="fc-b"><div>Uma função inteira e limitada é constante.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que é a ordem do zero \(a\) de \(f\)?</div></div><div class="fc-b"><div>O menor \(m\ge1\) com \(f^{(m)}(a)\neq0\).</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--teal)"><h3>Séries</h3><p class="small">\(\sum_{n=0}^{+\infty}z^n=\frac1{1-z}\) se \(|z|\lt 1\). Se \(\sum|z_n|\) converge, \(\sum z_n\) converge. Se \(z_n\not\to0\), diverge.</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Séries de potências</h3><p class="small">\(R=\lim\left|\frac{c_n}{c_{n+1}}\right|\) ou \(R=1/\limsup\sqrt[n]{|c_n|}\). Converge se \(|z-a|\lt R\) e diverge se \(|z-a|\gt R\).</p></div>
+<div class="card" style="--c:var(--purple)"><h3>Séries de Taylor</h3><p class="small">Holomorfa é o mesmo que analítica: \(f(z)=\sum c_n(z-a)^n\), com \(c_n=\frac{f^{(n)}(a)}{n!}\). Pode derivar-se termo a termo.</p></div>
+<div class="card" style="--c:var(--green)"><h3>Raio da série de Taylor</h3><p class="small">A série converge na maior bola de centro \(a\) contida no aberto onde \(f\) é holomorfa.</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Fórmula para as derivadas</h3><p class="small">\(\int_\gamma\frac{f(z)}{(z-z_0)^{n+1}}\,dz=\frac{2\pi i}{n!}\,\Ind_\gamma(z_0)\,f^{(n)}(z_0)\).</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Consequências</h3><p class="small">Inteira e limitada é constante. Um polinómio de grau \(n\) tem \(n\) zeros. Os zeros são isolados, e a ordem é o menor expoente da série.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Séries</span>Estude a convergência e calcule a soma de a):<div class="alineas"><span>a) \(\displaystyle\sum_{n=0}^{+\infty}\frac{(1+i)^n}{3^n}\)</span><span>b) \(\displaystyle\sum_{n=0}^{+\infty}\frac{(3i)^n}{n!}\)</span><span>c) \(\displaystyle\sum_{n=0}^{+\infty}\frac{(1+2i)^n}{2^n}\)</span></div></div>
+<div class="box erro"><span class="k">2. Raio de convergência</span><div class="alineas"><span>a) \(\displaystyle\sum_{n=0}^{+\infty}n^2(z+2)^n\)</span><span>b) \(\displaystyle\sum_{n=1}^{+\infty}\frac{(z-2i)^n}{n\,5^n}\)</span><span>c) \(\displaystyle\sum_{n=0}^{+\infty}\frac{z^{2n}}{9^n}\)</span></div></div>
+<div class="box erro"><span class="k">3. Séries de Taylor</span><div class="alineas"><span>a) \(\dfrac1{1+z}\) em \(0\)</span><span>b) \(\dfrac1{3-z}\) em \(1\)</span><span>c) \(z^2e^z\) em \(0\)</span></div></div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Fórmula para as derivadas</span><div class="alineas"><span>a) \(\displaystyle\int_{|z|=1}\frac{\sen z}{z^4}\,dz\)</span><span>b) \(\displaystyle\int_{|z|=2}\frac{\cos z}{(z-1)^2}\,dz\)</span><span>c) \(\displaystyle\int_{|z|=3}\frac{z^5}{(z-2)^3}\,dz\)</span></div></div>
+<div class="box erro"><span class="k">5. Ordem do zero \(0\)</span><div class="alineas"><span>a) \(z^3+z^5\)</span><span>b) \(z-\sen z\)</span><span>c) \(e^z-1\)</span></div></div>
+<div class="box nota solucoes step"><span class="k">Soluções (para confirmar)</span><ol class="small"><li>a) \(\left|\frac{1+i}3\right|=\frac{\sqrt2}3\lt 1\), soma \(\frac3{2-i}=\frac{6+3i}5\); b) converge absolutamente (razão); c) diverge, \(\left|\frac{1+2i}2\right|=\frac{\sqrt5}2\gt 1\).</li><li>a) \(1\); b) \(5\); c) \(3\).</li><li>a) \(\sum(-1)^nz^n\), \(|z|\lt 1\); b) \(\sum\frac{(z-1)^n}{2^{n+1}}\), \(|z-1|\lt 2\); c) \(\sum\frac{z^{n+2}}{n!}\), em \(\C\).</li><li>a) \(\frac{2\pi i}{3!}\cdot(-1)=-\frac{\pi i}3\); b) \(-2\pi i\sen1\); c) \(\frac{2\pi i}{2!}\cdot160=160\pi i\).</li><li>a) \(3\); b) \(3\), porque \(z-\sen z=\frac{z^3}6-\cdots\); c) \(1\).</li></ol></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">6. Derivadas a partir da série</span>Seja \(\displaystyle f(z)=\sum_{n=1}^{+\infty}\frac{n^2}{5^n}(z-2)^n\). Calcule o raio de convergência, \(f'(2)\) e \(f'''(2)\).</div>
+<div class="box erro"><span class="k">7. Raio da série de Taylor</span>Seja \(f(z)=\dfrac{\cos z}{z^2+4}\). Indique o raio de convergência da série de Taylor em \(a=0\) e em \(a=3+2i\).</div>
+<div class="box erro"><span class="k">8. Várias voltas</span>Seja \(\gamma(t)=2e^{-3it},\ t\in[0,2\pi]\). Calcule \(\displaystyle\int_\gamma\frac{e^z}{(z-1)^2}\,dz\).</div>
+</div>
+<div>
+<div class="box erro"><span class="k">9. Teorema de Liouville</span>Seja \(f\) inteira com \(|f(z)|\ge1\) para qualquer \(z\in\C\). Mostre que \(f\) é constante.</div>
+<div class="box erro"><span class="k">10. Verdadeiro ou falso</span>Indique, justificando:<div class="alineas"><span>a) Se \(\sum z_n\) converge, então \(\sum|z_n|\) converge.</span><span>b) Se \(\sum c_nz^n\) converge em \(z=3\), então converge em \(z=2i\).</span><span>c) Há uma função inteira diferente de \(\sen z\) que coincide com \(\sen x\) em \(\R\).</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota solucoes"><span class="k">Soluções (para confirmar)</span><ol start="6"><li>\(\left|\frac{c_n}{c_{n+1}}\right|=5\cdot\frac{n^2}{(n+1)^2}\to5\), logo \(R=5\). \(f'(2)=c_1=\frac15\) e \(f'''(2)=3!\,c_3=6\cdot\frac9{125}=\frac{54}{125}\).</li><li>\(f\) é holomorfa em \(\C\setminus\{2i,-2i\}\). Em \(a=0\), \(R=2\). Em \(a=3+2i\), as distâncias são \(|3+2i-2i|=3\) e \(|3+2i+2i|=|3+4i|=5\), logo \(R=3\).</li><li>\(|1|\lt 2\) e \(\Ind_\gamma(1)=-3\). A derivada de \(e^z\) em \(1\) é \(e\), logo o integral é \(2\pi i\cdot(-3)\cdot e=-6\pi i\,e\).</li><li>\(f\) não tem zeros, logo \(\frac1f\) é inteira. Como \(\left|\frac1{f(z)}\right|\le1\), pelo teorema de Liouville \(\frac1f\) é constante, e \(f\) também.</li><li>a) Falso: \(\sum\frac{(-1)^n}n\) converge, mas \(\sum\frac1n\) diverge. b) Verdadeiro: converge em \(3\), logo \(R\ge3\), e \(|2i|=2\lt 3\). c) Falso: pelo princípio de identidade, só \(\sen z\).</li></ol></div>
+</div>
+</section>
+
+<!-- SECÇÃO 5.7: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">5.7</p>
+    <div>
+      <p class="kicker">Tema 5 · Secção 7 de 7</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: convergência uniforme, a ideia por trás do teorema fundamental da álgebra e duas demonstrações.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="convergencia-uniforme" data-title="Interpretação geométrica: convergência uniforme" data-sec="Explorar em casa" data-w="unif">
+<div class="wrap">
+  <h2>Interpretação geométrica: convergência uniforme</h2>
+<div class="cols c46 mid"><div>
+<div class="box def"><span class="k">Convergência uniforme</span>\(f_n\to f\) <b>uniformemente</b> em \(D\) se, para cada \(\varepsilon\gt 0\), existe uma ordem \(p\) tal que \(|f_n(x)-f(x)|\lt \varepsilon\) para qualquer \(n\ge p\) e para <b>todos</b> os \(x\in D\) ao mesmo tempo.</div>
+<div class="box ideia"><span class="k">O que se está a ver</span>O gráfico de \(f_n(x)=x^n\) (azul), a função limite (preto) e a faixa de largura \(\varepsilon=0{,}2\) à volta do limite (verde).</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>expoente \(n\)</span><input type="range" data-in="n" min="1" max="40" step="1" value="4"><b data-out="vn"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span><span data-out="leg" style="display:block;min-height:5.9em"></span></div>
+</div><div><svg class="pl" viewBox="0 0 400 400" aria-label="Gráfico de x elevado a n e faixa à volta do limite"></svg><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="weierstrass" data-title="Teste de Weierstrass" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Teste de Weierstrass</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Teste de Weierstrass</span>Se \(|f_n(z)|\le a_n\) para todos os \(z\in D\) e \(\sum a_n\) converge, então \(\sum f_n\) converge uniformemente em \(D\).</div>
+<div class="box ex step"><span class="k">Exemplo</span>Se \(|z|\le1\), então \(\left|\frac{z^n}{n^2}\right|\le\frac1{n^2}\), e \(\sum\frac1{n^2}\) converge. Logo \(\sum\frac{z^n}{n^2}\) converge uniformemente no disco \(|z|\le1\).</div>
+<div class="box prop step"><span class="k">Porque é útil</span>Se a convergência é uniforme e as \(f_n\) são contínuas, a soma é contínua e \[\int_\gamma\sum f_n=\sum\int_\gamma f_n.\] Uma série de potências de raio \(R\) converge uniformemente em \(|z-a|\le r\), para cada \(r\lt R\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_{|z|=\frac12}\frac1{z^2}\sum_{n=0}^{+\infty}z^n\,dz\), integrando termo a termo.</div>
+<div class="box ex step"><span class="k">Passo 1: trocar a soma com o integral</span>No caminho, \(|z|=\frac12\lt 1\): a convergência é uniforme. O integral é \[\sum_{n=0}^{+\infty}\int_{|z|=\frac12}z^{n-2}\,dz.\]</div>
+<div class="box ex step"><span class="k">Passo 2: calcular cada integral</span>O integral de \(z^{n-2}\) na circunferência só não é \(0\) quando \(n-2=-1\), isto é, \(n=1\). Nesse caso é \(2\pi i\).</div>
+<div class="box prop step"><span class="k">Conclusão</span>O integral é \(2\pi i\). É também o valor que resulta da fórmula para as derivadas com \(f(z)=\frac1{1-z}\), porque \(f'(0)=1\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="zeros-polinomio" data-title="Interpretação geométrica: porque é que um polinómio tem zeros" data-sec="Explorar em casa" data-w="tfa">
+<div class="wrap">
+  <h2>Interpretação geométrica: porque é que um polinómio tem zeros</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>À esquerda, \(z\) percorre a circunferência \(|z|=r\). À direita está a curva que \(P(z)\) descreve. O índice de \(0\) em relação a essa curva é o número de voltas em torno de \(\lr0\).</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>raio \(r\)</span><input type="range" data-in="r" min="0" max="2.6" step="0.01" value="1.2"><b data-out="vr"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span>Com \(r\) pequeno, a curva está perto de \(P(0)\neq0\) e não dá voltas em torno de \(0\). Com \(r\) grande, \(P(z)\) comporta-se como \(z^n\) e dá \(n\) voltas. O número de voltas só pode mudar quando a curva passa por \(0\): aí, \(P\) tem um zero com \(|z|=r\).</div>
+</div><div><div class="dois"><figure><figcaption>plano de \(z\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Circunferência e zeros do polinómio"></svg></figure><figure><figcaption>plano de \(P(z)\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Imagem da circunferência"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-taylor" data-title="Demonstração: uma função holomorfa tem série de Taylor" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: uma função holomorfa tem série de Taylor</h2>
+<div class="box erro"><span class="k">Objetivo</span>Seja \(f\) holomorfa em \(\Omega\) e \(|w-a|\le r\) um disco contido em \(\Omega\). Mostrar que \(f\) é a soma de uma série de potências para \(|z-a|\lt r\).</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: fórmula integral de Cauchy</span>\[f(z)=\frac1{2\pi i}\int_{|w-a|=r}\frac{f(w)}{w-z}\,dw\]</div>
+<div class="box ex step"><span class="k">Passo 2: fazer aparecer uma série geométrica</span>\[\frac1{w-z}=\frac1{(w-a)-(z-a)}=\frac1{w-a}\cdot\frac1{1-\lr{\frac{z-a}{w-a}}}\] Como \(\left|\lr{\frac{z-a}{w-a}}\right|=\frac{|z-a|}r\lt 1\),
+\[\frac1{w-z}=\sum_{n=0}^{+\infty}\frac{(z-a)^n}{(w-a)^{n+1}}.\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: substituir e trocar a soma com o integral</span>A convergência é uniforme em \(w\), pelo teste de Weierstrass. Logo
+\[f(z)=\sum_{n=0}^{+\infty}\left(\frac1{2\pi i}\int_{|w-a|=r}\frac{f(w)}{(w-a)^{n+1}}\,dw\right)(z-a)^n.\]</div>
+<div class="box ex step"><span class="k">Passo 4: reconhecer os coeficientes</span>Pela fórmula de Cauchy para as derivadas, a expressão entre parênteses é \(\frac{f^{(n)}(a)}{n!}\).</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(\displaystyle f(z)=\sum_{n=0}^{+\infty}\frac{f^{(n)}(a)}{n!}(z-a)^n\) para \(|z-a|\lt r\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-liouville" data-title="Demonstração: teorema de Liouville" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: teorema de Liouville</h2>
+<div class="box erro"><span class="k">Objetivo</span>Seja \(f\) inteira com \(|f(z)|\le M\) para qualquer \(z\in\C\). Mostrar que \(f\) é constante.</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escrever a derivada como um integral</span>Seja \(z_0\in\C\). Para qualquer raio \(r\gt 0\),
+\[f'(z_0)=\frac1{2\pi i}\int_{|z-z_0|=r}\frac{f(z)}{(z-z_0)^2}\,dz.\]</div>
+<div class="box ex step"><span class="k">Passo 2: majorar</span>Na circunferência, \(\left|\frac{f(z)}{(z-z_0)^2}\right|\le\frac M{r^2}\), e o comprimento é \(2\pi r\). Logo
+\[|f'(z_0)|\le\frac1{2\pi}\cdot\frac M{r^2}\cdot2\pi r=\frac Mr.\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: aumentar o raio</span>A desigualdade \(|f'(z_0)|\le\frac Mr\) é válida para qualquer \(r\), porque \(f\) é holomorfa em todo o \(\C\). Quando \(r\to+\infty\), \(\frac Mr\to0\). Logo \(f'(z_0)=0\).</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(f'(z_0)=0\) para qualquer \(z_0\in\C\), e \(\C\) é conexo. Logo \(f\) é constante.</div>
+<div class="box nota step"><span class="k">Onde se usa cada hipótese</span>Ser inteira permite usar circunferências tão grandes quanto se queira. Ser limitada garante que \(M\) não depende do raio.</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
+Object.assign(MCQS,{
+ geral:[
+  ["O limite de \\(z_n=\\dfrac{3n+i}{n+2}\\) é…", ["\\(3\\)", "\\(3+i\\)", "\\(i\\)", "não existe"], 0, "\\(z_n=\\frac{3n}{n+2}+i\\,\\frac1{n+2}\\to3+0i\\)."],
+  ["\\(\\displaystyle\\sum_{n=0}^{+\\infty}\\left(\\frac i2\\right)^n\\) é igual a…", ["\\(\\dfrac{4-2i}5\\)", "\\(\\dfrac{4+2i}5\\)", "\\(2\\)", "a série diverge"], 1, "\\(\\left|\\frac i2\\right|=\\frac12\\lt 1\\) e a soma é \\(\\frac1{1-\\frac i2}=\\frac2{2-i}=\\frac{4+2i}5\\)."],
+  ["O raio de convergência de \\(\\displaystyle\\sum_{n=0}^{+\\infty}\\frac{(z-2)^n}{4^n}\\) é…", ["\\(\\dfrac14\\)", "\\(2\\)", "\\(4\\)", "\\(+\\infty\\)"], 2, "\\(\\left|\\frac{c_n}{c_{n+1}}\\right|=\\frac{4^{n+1}}{4^n}=4\\)."],
+  ["Uma série de potências tem centro \\(i\\) e raio \\(2\\). Converge no ponto…", ["\\(-2i\\)", "\\(3\\)", "\\(3+i\\)", "\\(1\\)"], 3, "\\(|1-i|=\\sqrt2\\lt 2\\). Os outros pontos estão a distâncias \\(3\\), \\(\\sqrt{10}\\) e \\(3\\) do centro."],
+  ["A série de Taylor de \\(\\dfrac1{1-2z}\\) em \\(0\\) é…", ["\\(\\displaystyle\\sum_{n=0}^{+\\infty}\\frac{z^n}{2^n}\\)", "\\(\\displaystyle\\sum_{n=0}^{+\\infty}2^nz^n\\)", "\\(\\displaystyle\\sum_{n=0}^{+\\infty}(-2)^nz^n\\)", "\\(\\displaystyle2\\sum_{n=0}^{+\\infty}z^n\\)"], 1, "Substitui-se \\(z\\) por \\(2z\\) na série geométrica: \\((2z)^n=2^nz^n\\)."],
+  ["A série de Taylor de \\(\\dfrac1{z^2+9}\\) em \\(a=4\\) tem raio de convergência…", ["\\(5\\)", "\\(3\\)", "\\(4\\)", "\\(7\\)"], 0, "A função não está definida em \\(3i\\) e \\(-3i\\), e \\(|4-3i|=|4+3i|=5\\)."],
+  ["Se \\(\\displaystyle f(z)=\\sum_{n=0}^{+\\infty}(n+1)(z-1)^n\\), então \\(f''(1)\\) é…", ["\\(2\\)", "\\(3\\)", "\\(6\\)", "\\(12\\)"], 2, "\\(f''(1)=2!\\,c_2=2\\cdot3=6\\)."],
+  ["\\(\\displaystyle\\int_{|z|=2}\\frac{e^z}{(z-1)^2}\\,dz\\) é igual a…", ["\\(0\\)", "\\(\\pi i\\,e\\)", "\\(2\\pi i\\)", "\\(2\\pi i\\,e\\)"], 3, "O expoente é \\(2\\), logo \\(n=1\\). A derivada de \\(e^z\\) em \\(1\\) é \\(e\\)."],
+  ["Uma função inteira e limitada é…", ["um polinómio de grau \\(1\\)", "constante", "igual a \\(\\sen z\\)", "nula"], 1, "É o teorema de Liouville. \\(\\sen z\\) é inteira, mas não é limitada em \\(\\C\\)."],
+  ["A ordem do zero \\(0\\) de \\(z^2\\sen z\\) é…", ["\\(1\\)", "\\(2\\)", "\\(3\\)", "\\(0\\)"], 2, "\\(z^2\\sen z=z^2\\left(z-\\frac{z^3}{3!}+\\cdots\\right)=z^3-\\cdots\\)"]]});
+
+const COR={az:'var(--blue)',rx:'var(--purple)',tq:'var(--teal)',lr:'var(--accent)',cz:'var(--muted)',vd:'var(--green)',vm:'var(--red)'};
+const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
+const TR='stroke-dasharray:6 5;',INF='+\\infty',SOM=s=>TX`\sum_{n=${s}}^{+\infty}`;
+const DISCO='fill:color-mix(in srgb,var(--blue) 12%,transparent);stroke:var(--blue);stroke-width:2;'+TR;
+const c1=a=>a===1?'':a===-1?'-':String(a);
+const pp=t=>/^-?[0-9]+$|^-?[0-9]*i$/.test(t)&&t[0]!=='-'?t:'('+t+')';
+const ps=t=>/^\\frac/.test(t)||/^[0-9]*(i|\\sqrt\{[0-9]+\})?$/.test(t)?t:/^-\\frac/.test(t)?'\\left('+t+'\\right)':'('+t+')';
+const raioT=r2=>r2===0?'0':raizT(r2);
+const gmag=g=>g.re.n*g.re.n+g.im.n*g.im.n;/* inteiros de Gauss */
+const eit=m=>m===0?'':'e^{'+(m===1?'':m===-1?'-':m)+'it}';
+const fat=n=>{let r=1;for(let k=2;k<=n;k++)r*=k;return r};
+const pot=(n,b)=>b===1?n:n+'^{'+b+'}';
+const gpow=(z,m)=>{let w=G(1);for(let i=0;i<m;i++)w=gmul(w,z);return w};
+/* distância entre dois pontos, com o cálculo */
+const distT=(z,a)=>TX`|${cT(z)}${gzero(a)?'':'-'+ps(cT(a))}|=${gzero(a)||gmag(gsub(z,a))===0?'':gsub(z,a).re.n&&gsub(z,a).im.n||!gzero(a)?TX`|${cT(gsub(z,a))}|=`:''}${raioT(gmag(gsub(z,a)))}`;
+
+/* ---------- capa e somas parciais da série geométrica ---------- */
+function setasGeo(P,z,N,tam){let S0=C(0),p=C(1);for(let k=0;k<=N;k++){const S1=cadd(S0,p);if(cabs(p)*P.U>9)P.arrow([S0.re,S0.im],[S1.re,S1.im],COR.az,tam||2.6);else P.seg([S0.re,S0.im],[S1.re,S1.im],'stroke:var(--blue);stroke-width:2.2');if(cabs(S1)>60)return S1;S0=S1;p=cmul(p,z)}return S0}
+W.capa={init(s){const P=PlanoC($('svg.pl',s),[-1.1,2.5,-1.4,2.2],{noGrid:true});let raf=0,t0=0;
+  function draw(t){const a=.95+.55*Math.sin(t*.5),r=.8,z=cpol(r,a),L=cdiv(C(1),csub(C(1),z));P.clear();P.circ([0,0],1,'fill:none;stroke:var(--muted);stroke-width:1.4;'+TR);setasGeo(P,z,24);P.circ(L,.07,'fill:none;stroke:var(--accent);stroke-width:2.8');P.pt(z,COR.tq,6.5);P.rot(z,'z',COR.tq,-20,-6);P.rot(L,'soma',COR.lr,12,-10,null,'')}
+  const loop=n=>{t0=t0||n;draw((n-t0)/1000);raf=requestAnimationFrame(loop)};draw(1);
+  s._enter=()=>{if(!RM){cancelAnimationFrame(raf);t0=0;raf=requestAnimationFrame(loop)}};s._leave=()=>cancelAnimationFrame(raf)}};
+W.geo={init(s){const P=PlanoC($('svg.pl',s),[-1.8,3.2,-2.3,2.7],{marcas:1}),ro=$('[data-out=ro]',s);let z=[.45,.65],n=14,stop=null;
+  function draw(){P.clear();const w=C(z[0],z[1]),m=cabs(w),S1=setasGeo(P,w,n);P.circ([0,0],1,'fill:none;stroke:var(--muted);stroke-width:1.5;'+TR);if(m<1){const L=cdiv(C(1),csub(C(1),w));P.circ(L,.08,'fill:none;stroke:var(--accent);stroke-width:2.8')}P.handle(z,COR.tq);P.txt(z,'z',COR.tq,-20,-8);
+    ro.innerHTML=lerH('|z|',fx(m,2),'teal')+(cabs(S1)<60?lerH('soma parcial',fC(S1,2),'blue'):'<span class="lh" style="color:var(--blue)">as somas parciais afastam-se cada vez mais</span>')+(m<1?lerH('1/(1−z)',fC(cdiv(C(1),csub(C(1),w)),2),'accent'):'<span class="lh"><b>a série diverge</b></span>')}
+  const c=cursor(s,'n',x=>{n=x;draw()},x=>String(x));dragPts(P,[{get:()=>z,set:p=>{z=p.map(x=>clamp(x,-1.5,1.5))}}],draw,false);c.f();
+  $('[data-act=play]',s).addEventListener('click',()=>{stop&&stop();stop=animate(4200,u=>c.set(1+Math.round(29*u)))});s._leave=()=>stop&&stop()}};
+
+/* ---------- exercícios: séries ---------- */
+const LW=[[1,1,2],[1,2,3],[2,1,3],[0,1,2],[0,1,3],[1,-1,2],[3,1,4],[0,-2,3],[-1,1,2],[1,1,3],[2,-1,4],[1,2,2],[1,1,1],[2,1,2],[-1,0,3],[0,-1,2],[3,-1,5],[2,2,5]];
+const modF=(p,q,d)=>{const[a,b]=sqrtParts(p*p+q*q),x=Q(a,d);return(b===1?qT(x):x.d===1?(x.n===1?'':x.n)+'\\sqrt{'+b+'}':TX`\frac{${x.n===1?'':x.n}\sqrt{${b}}}{${x.d}}`)};
+const elev=t=>/^[0-9]+$|^i$/.test(t)?t+'^n':/^[0-9]*i$|^-/.test(t)&&!/frac/.test(t)?'('+t+')^n':/frac/.test(t)?'\\left('+t+'\\right)^n':'('+t+')^n';
+W.exser={init(s){exAleat(s,[['geo','Série geométrica'],['cri','Critérios']],t=>{
+  if(t==='geo'){const[p,q,d]=pick(LW),w=G(Q(p,d),Q(q,d)),wt=cT(w),n0=pick([0,0,0,1,1,2]),A=pick([1,1,1,2,3]),m=p*p+q*q,ok=m<d*d,S=gscale(gdiv(gpow(w,n0),gsub(G(1),w)),A),ser=TX`${SOM(n0)}${A===1?'':A+'\\,'}${elev(wt)}`,den=gsub(G(1),w);
+    let h=XS('1. Módulo da razão',TX`A razão é \(z=${wt}\) e \[|z|=${d===1||gcd(gcd(Math.abs(p),Math.abs(q)),d)>1||!p||!q?'':TX`\frac{\sqrt{${p*p}+${q*q}}}{${d}}=`}${modF(p,q,d)}\] ${ok?'É menor do que \\(1\\): a série converge.':(m===d*d?'É igual a \\(1\\)':'É maior do que \\(1\\)')+': a série diverge, porque o termo geral não tende para \\(0\\).'}`,!ok);
+    if(ok)h+=(n0||A>1?XS('2. Escrever a partir de \\(n=0\\)',TX`${n0?TX`A primeira parcela é \(${A===1?'':A+'\\,'}z${n0===1?'':'^2'}\)`+(n0===2||A>1?'':'')+'. ':''}Pondo \(${(A===1?'':A)+(n0?'z'+(n0===1?'':'^2'):'')}\) em evidência, \[${SOM(n0)}${A===1?'':A}z^n=${A===1?'':A}${n0?'z'+(n0===1?'':'^2'):''}${SOM(0)}z^n=\frac{${(A===1?'':A)+(n0?'z'+(n0===1?'':'^2'):'')||'1'}}{1-z}\]`):'')
+      +XS((n0||A>1?'3':'2')+'. Calcular a soma',TX`\(1-z=${cT(den)}\), logo \[${ser}=${n0||A>1?TX`\frac{${(A===1?'':A)+(n0?'z'+(n0===1?'':'^2'):'')}}{1-z}`:'\\frac1{1-z}'}=${cT(S)}\]`,true);
+    return{en:TX`Estude a convergência de \(\displaystyle${ser}\) e, se convergir, calcule a soma.`,h:h}}
+  const q=rnd(6),E=x=>TX`Estude a convergência de \(\displaystyle${x}\).`,abs='A série <b>converge absolutamente</b>.';
+  if(q===0){const[a,b]=pick([[0,2],[0,3],[1,1],[1,2],[2,-1],[0,-4],[3,4],[2,2]]),r=raizT(a*a+b*b),w=giT(a,b);
+    return{en:E(TX`${SOM(0)}\frac{${elev(w)}}{n!}`),h:XS('1. Módulo do termo geral',TX`\[a_n=\left|\frac{${elev(w)}}{n!}\right|=\frac{${/sqrt/.test(r)?'('+r+')':r}^n}{n!}\quad\text{porque }|${w}|=${r}\]`)+XS('2. Critério da razão',TX`\[\frac{a_{n+1}}{a_n}=\frac{${r}}{n+1}\to0<1\]`)+XS('3. Conclusão',abs,true)}}
+  if(q===1){const[u,m]=pick([['i^n','|i|=1'],['(-i)^n','|-i|=1'],['e^{in}','|e^{in}|=1'],['\\left(\\frac{3+4i}5\\right)^n','\\left|\\frac{3+4i}5\\right|=1'],['(-1)^n','|-1|=1']]),[den,p,c]=pick([['n^2','2',1],['n^3','3',1],['n\\sqrt n','\\frac32',1],['\\sqrt n','\\frac12',0]]);if(!c&&u!=='(-1)^n')return null;
+    if(!c)return{en:E(TX`${SOM(1)}\frac{(-1)^n}{\sqrt n}`),h:XS('1. Série dos módulos',TX`\[\left|\frac{(-1)^n}{\sqrt n}\right|=\frac1{n^{1/2}}\] É uma série de Dirichlet com \(p=\frac12\le1\): diverge. A série não converge absolutamente.`)+XS('2. Critério de Leibniz',TX`\(\frac1{\sqrt n}\) é decrescente e tende para \(0\), logo \(\sum\frac{(-1)^n}{\sqrt n}\) converge.`)+XS('3. Conclusão','A série <b>converge</b>, mas não converge absolutamente.',true)};
+    return{en:E(TX`${SOM(1)}\frac{${u}}{${den}}`),h:XS('1. Módulo do termo geral',TX`Como \(${m}\), \[\left|\frac{${u}}{${den}}\right|=\frac1{${den}}${den==='n\\sqrt n'?'=\\frac1{n^{3/2}}':''}\]`)+XS('2. Série de Dirichlet',TX`\(\sum\frac1{n^p}\) com \(p=${p}>1\) converge.`)+XS('3. Conclusão',abs,true)}}
+  if(q===2){const[a,b,d]=pick(LW),k=1+rnd(3),m=a*a+b*b,M=modF(a,b,d),wt=cT(G(Q(a,d),Q(b,d))),ok=m<d*d,nk=k===1?'n':'n^'+k;if(m===d*d)return null;
+    return{en:E(TX`${SOM(1)}${nk}${elev(wt)}`),h:XS('1. Módulo do termo geral',TX`Com \(\left|${wt}\right|=${M}\), \[a_n=${nk}\left(${M}\right)^n\]`)+XS('2. Critério da razão',TX`\[\frac{a_{n+1}}{a_n}=${k===1?'\\frac{n+1}n':'\\left(\\frac{n+1}n\\right)^'+k}\cdot${M}\to${M}\] ${ok?'É menor do que \\(1\\).':'É maior do que \\(1\\): o módulo do termo geral não tende para \\(0\\).'}`)+XS('3. Conclusão',ok?abs:'A série <b>diverge</b>.',true)}}
+  if(q===3){const[x,m,l]=pick([['\\frac{n\\,i^n}{n+1}','\\frac n{n+1}','1'],['\\frac{2n+i}{n+1}','\\frac{\\sqrt{4n^2+1}}{n+1}','2'],['\\frac{n^2\\,e^{in}}{3n^2+1}','\\frac{n^2}{3n^2+1}','\\frac13'],['\\frac{(1+i)\\,n}{n+3}','\\frac{\\sqrt2\\,n}{n+3}','\\sqrt2'],['\\left(\\frac{3+4i}5\\right)^n','1','1']]);
+    return{en:E(SOM(1)+x),h:XS('1. Módulo do termo geral',TX`\[\left|${x}\right|=${m}${m===l?'':'\\to'+l}\]`)+XS('2. Condição necessária','O módulo não tende para \\(0\\), logo o termo geral também não.')+XS('3. Conclusão','A série <b>diverge</b>.',true)}}
+  if(q===4){const k=2+rnd(3),d=1+rnd(4),im=pick(['i^n','e^{in}','(-1)^n']);
+    return{en:E(TX`${SOM(1)}\frac{${im}}{${k}^n+${d}}`),h:XS('1. Módulo do termo geral',TX`\[\left|\frac{${im}}{${k}^n+${d}}\right|=\frac1{${k}^n+${d}}\]`)+XS('2. Comparação',TX`\[\frac1{${k}^n+${d}}\le\frac1{${k}^n}=\left(\frac1${k}\right)^n\] e \(\sum\left(\frac1${k}\right)^n\) converge, porque é geométrica com razão \(\frac1${k}<1\).`)+XS('3. Conclusão',abs,true)}}
+  const k=2+rnd(3),b=k+1+rnd(3);
+  return{en:E(TX`${SOM(0)}\frac{${k}^n+i^n}{${b}^n}`),h:XS('1. Separar em duas séries geométricas',TX`\[\frac{${k}^n+i^n}{${b}^n}=\left(\frac{${k}}{${b}}\right)^n+\left(\frac i{${b}}\right)^n\]`)+XS('2. Módulo das razões',TX`\[\left|\frac{${k}}{${b}}\right|<1,\qquad\left|\frac i{${b}}\right|=\frac1{${b}}<1\]`)+XS('3. Conclusão',TX`As duas séries convergem absolutamente, e a soma também. O valor é \[\frac1{1-\frac{${k}}{${b}}}+\frac1{1-\frac i{${b}}}=${qT(Q(b,b-k))}+${cT(gdiv(G(b),G(b,-1)))}=${cT(gadd(G(Q(b,b-k)),gdiv(G(b),G(b,-1))))}\]`,true)}})}};
+
+/* ---------- disco de convergência ---------- */
+FIGS.disco=v=>{const P=PlanoC(v,[-2.4,2.4,-2.4,2.4],{noAx:true,noGrid:true,eixos:null});P.circ([0,0],1.5,DISCO);const q=[1.5*Math.cos(.7),1.5*Math.sin(.7)];P.seg([0,0],q,'stroke:var(--accent);stroke-width:2.4');P.txt([.55,.5],'R',COR.lr,-6,-10);P.dot([0,0],COR.lr,6);P.txt([0,0],'a',COR.lr,-22,20);P.txt([-.62,-.85],'converge',COR.az,-10,0,null,'');P.txt([-1.9,2.02],'diverge',COR.vm,-14,4,null,'')};
+FIGS.centro=v=>{const P=PlanoC(v,[-1.6,4.9,-3.25,3.25],{marcas:1});P.circ([2,0],2,DISCO);P.seg([0,0],[2,0],'stroke:var(--accent);stroke-width:2.6');P.txt([1,0],'2',COR.lr,-4,-9);P.dot([2,0],COR.lr,6.5);P.txt([2,0],'a',COR.lr,4,-12);S('circle',{cx:P.X(0),cy:P.Y(0),r:6,class:'hole'},P.dyn)};
+W.disco={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-2.5,2.5,-2.5,2.5],{marcas:1}),ro=$('[data-out=ro]',s),leg=$('[data-out=leg]',s);let k='h',z=[.6,.6],N=40,R=null;
+  const F={h:['\\(\\sum z^n/n\\)',1,n=>1/n,[-1.6,2.6,-2.1,2.1],'\\(\\sum\\frac{z^n}n\\), \\(R=1\\). Leve \\(z\\) para a circunferência: em \\(z=1\\) as somas crescem sem parar, em \\(z=-1\\) aproximam-se lentamente de um valor.'],
+    q:['\\(\\sum z^n/n^2\\)',1,n=>1/n/n,[-1.6,2.6,-2.1,2.1],'\\(\\sum\\frac{z^n}{n^2}\\), \\(R=1\\). Em qualquer ponto da circunferência as somas aproximam-se de um valor. Fora do disco afastam-se.'],
+    f:['\\(\\sum z^n/n!\\)',Infinity,n=>{let r=1;for(let j=2;j<=n;j++)r/=j;return r},[-5,10,-7.5,7.5],'\\(\\sum\\frac{z^n}{n!}\\), \\(R=+\\infty\\). Converge em todo o plano. Quanto mais longe de \\(0\\), mais parcelas são precisas.']};
+  function plano(){v[1].innerHTML='';R=PlanoC(v[1],F[k][3],{marcas:k==='f'?2:1,noGrid:k==='f'})}
+  function draw(){P.clear();R.clear();const[,ra,c]=F[k],w=C(z[0],z[1]),m=cabs(w),L=[];if(ra===1)P.circ([0,0],1,DISCO);else P.circ([0,0],5,'fill:color-mix(in srgb,var(--blue) 12%,transparent);stroke:none');P.dot([0,0],COR.lr,5);P.handle(z,COR.tq);P.txt(z,'z',COR.tq,-20,-8);
+    let S1=C(0),p=C(1);for(let n=k==='f'?0:1;n<=N;n++){if(n)p=cmul(p,w);const q=c(n);S1=C(S1.re+p.re*q,S1.im+p.im*q);if(cabs(S1)>200)break;L.push([S1.re,S1.im])}
+    R.path(L,'fill:none;stroke:var(--blue);stroke-width:1.6;opacity:.75');L.forEach((q,j)=>R.dot(q,COR.az,j===L.length-1?6:3));
+    const fr=Math.abs(m-1)<.004,est=ra>1?'converge':m<1&&!fr?'dentro do disco: converge':fr?'na fronteira: |z| = 1':'fora do disco: diverge';ro.innerHTML=lerH('|z|',fx(m,2),'teal')+(cabs(S1)<200?lerH('S com '+N+' parcelas',fC(S1,2),'blue'):'')+'<span class="lh"><b>'+est+'</b></span>'}
+  const set=p=>{const m=Math.hypot(p[0],p[1]);if(F[k][1]===1&&Math.abs(m-1)<.07){let a=Math.atan2(p[1],p[0]);if(Math.abs(a)<.09)a=0;if(Math.abs(Math.abs(a)-Math.PI)<.09)a=Math.PI;z=[Math.cos(a),Math.sin(a)]}else z=p.map(x=>clamp(x,-2.2,2.2))};
+  dragPts(P,[{get:()=>z,set:set}],draw,false);segBtns($('[data-out=seg]',s),Object.keys(F).map(x=>[x,F[x][0]]),x=>{k=x;plano();setTeX(leg,F[k][4]);draw()},'h');plano();setTeX(leg,F.h[4]);cursor(s,'n',x=>{N=x;draw()},x=>String(x)).f()}};
+
+/* ---------- exercícios: raio de convergência ---------- */
+/* famílias de coeficientes: início, numerador/denominador com z, c_n, |c_n/c_{n+1}|, limite R (Q ou null=∞) */
+function famRaio(){const q=2+rnd(4),r=2+rnd(2);return pick([
+  {s:0,ser:u=>TX`\frac{${u}}{${q}^n}`,c:TX`\frac1{${q}^n}`,quo:TX`\frac{${q}^{n+1}}{${q}^n}=${q}`,R:Q(q)},
+  {s:1,ser:u=>TX`\frac{${u}}{n\,${q}^n}`,c:TX`\frac1{n\,${q}^n}`,quo:TX`\frac{(n+1)\,${q}^{n+1}}{n\,${q}^n}=${q}\cdot\frac{n+1}n\to${q}`,R:Q(q)},
+  {s:1,ser:u=>TX`\frac{${u}}{n^2\,${q}^n}`,c:TX`\frac1{n^2\,${q}^n}`,quo:TX`\frac{(n+1)^2\,${q}^{n+1}}{n^2\,${q}^n}=${q}\left(\frac{n+1}n\right)^2\to${q}`,R:Q(q)},
+  {s:1,ser:u=>TX`\frac{n}{${q}^n}\,${u}`,c:TX`\frac n{${q}^n}`,quo:TX`\frac{n}{${q}^n}\cdot\frac{${q}^{n+1}}{n+1}=${q}\cdot\frac n{n+1}\to${q}`,R:Q(q)},
+  {s:1,ser:u=>TX`n^${r}\,${u}`,c:TX`n^${r}`,quo:TX`\frac{n^${r}}{(n+1)^${r}}=\left(\frac n{n+1}\right)^${r}\to1`,R:Q(1)},
+  {s:1,ser:u=>TX`\frac{${u}}{\sqrt n}`,c:TX`\frac1{\sqrt n}`,quo:TX`\frac{\sqrt{n+1}}{\sqrt n}=\sqrt{\frac{n+1}n}\to1`,R:Q(1)},
+  {s:0,ser:u=>TX`${r}^n\,${u}`,c:TX`${r}^n`,quo:TX`\frac{${r}^n}{${r}^{n+1}}=\frac1${r}`,R:Q(1,r)},
+  {s:0,ser:u=>TX`\frac{${r}^n}{n!}\,${u}`,c:TX`\frac{${r}^n}{n!}`,quo:TX`\frac{${r}^n}{n!}\cdot\frac{(n+1)!}{${r}^{n+1}}=\frac{n+1}${r}\to+\infty`,R:null},
+  {s:0,ser:u=>TX`\frac{${u}}{(1+i)^n}`,c:TX`\frac1{(1+i)^n}`,quo:TX`\left|\frac{(1+i)^{n+1}}{(1+i)^n}\right|=|1+i|=\sqrt2`,R2:2},
+  {s:0,ser:u=>TX`\frac{${u}}{(3+4i)^n}`,c:TX`\frac1{(3+4i)^n}`,quo:TX`\left|\frac{(3+4i)^{n+1}}{(3+4i)^n}\right|=|3+4i|=5`,R:Q(5)},
+  {s:1,ser:u=>TX`\frac{i^n}{n}\,${u}`,c:TX`\frac{i^n}n`,quo:TX`\frac{n+1}n\to1\quad\text{porque }|i|=1`,R:Q(1)}])}
+const centro=()=>G(rnd(5)-2,rnd(5)-2),zan=(a,m)=>gzero(a)?'z^{'+m+'}':'('+zm(a)+')^{'+m+'}',zn=a=>gzero(a)?'z^n':'('+zm(a)+')^n';
+W.exraio={init(s){exAleat(s,[['coc','Raio com o quociente'],['pot','Só algumas potências']],t=>{const a=centro();
+  if(t==='coc'){const f=famRaio(),u=zn(a),ser=TX`${SOM(f.s)}${f.ser(u)}`,R2=f.R===null?Infinity:f.R2||f.R.n*f.R.n/(f.R.d*f.R.d),RT=f.R===null?INF:f.R2?raizT(f.R2):qT(f.R),zab=gzero(a)?'z':zm(a);
+    const pts=[];let g=0;while(pts.length<2&&g++<60){const z=G(rnd(9)-4,rnd(7)-3),d=gmag(gsub(z,a));if(d===0||d===R2||pts.some(x=>cT(x)===cT(z)))continue;if(pts.length===1&&R2<Infinity&&R2>=1.5&&(gmag(gsub(pts[0],a))<R2)===(d<R2)&&g<40)continue;if(d>R2*9+16)continue;pts.push(z)}
+    if(pts.length<2)return null;
+    return{en:TX`Calcule o raio e o disco de convergência de \(\displaystyle${ser}\). Diga se a série converge em \(${cT(pts[0])}\) e em \(${cT(pts[1])}\).`,
+      h:XS('1. Centro e coeficientes',TX`\(a=${cT(a)}\) e \(c_n=${f.c}\).`)+XS('2. Quociente',TX`\[\left|\frac{c_n}{c_{n+1}}\right|=${f.quo}\] Logo \(R=${RT}\).`)
+       +XS('3. Disco de convergência',f.R===null?'A série converge absolutamente para qualquer \\(z\\in\\C\\).':TX`Converge absolutamente se \(|${zab}|<${RT}\) e diverge se \(|${zab}|>${RT}\).`)
+       +XS('4. Pontos indicados',f.R===null?'Converge absolutamente nos dois pontos.':pts.map(z=>{const d=gmag(gsub(z,a));return TX`\(${distT(z,a)}${d<R2?'<':'>'}${RT}\): ${d<R2?'converge absolutamente':'diverge'} em \(${cT(z)}\).`}).join('<br>'),true)}}
+  const k=pick([2,2,2,3]),inv=Math.random()<.35,q=k===3?pick([8,27]):inv?pick([4,9,16]):pick([2,3,4,5,9,16]),alt=Math.random()<.35,z0=gzero(a)?'z':zm(a),u=zan(a,k+'n'),b=k===3?Math.round(Math.cbrt(q)):0,rq=k===3?String(b):raizT(q),RT=inv?TX`\frac1{${rq}}`:rq,sinal=alt?'(-1)^n\\,':'',zk=gzero(a)?'z^'+k:'('+zm(a)+')^'+k;
+  const ser=TX`${SOM(0)}${inv?TX`${sinal}${q}^n\,${u}`:TX`\frac{${sinal}${u}}{${q}^n}`}`,raz=inv?TX`${alt?'-':''}${q}\,${zk}`:TX`${alt?'-':''}\frac{${zk}}{${q}}`;
+  return{en:TX`Calcule o raio e o disco de convergência de \(\displaystyle${ser}\).`,
+    h:XS('1. Escrever como série geométrica',TX`Só há potências de expoente múltiplo de \(${k}\). \[${ser}=${SOM(0)}\left(${raz}\right)^n\]`)+XS('2. Condição de convergência',TX`\[\left|${raz}\right|<1\iff|${z0}|^${k}<${inv?TX`\frac1{${q}}`:q}\iff|${z0}|<${RT}\]`)
+     +XS('3. Conclusão',TX`\(R=${RT}\). A série converge absolutamente se \(|${z0}|<${RT}\) e diverge se \(|${z0}|>${RT}\).`,true)}})}};
+
+/* ---------- raio da série de Taylor ---------- */
+W.raiotay={init(s){const P=PlanoC($('svg.pl',s),[-4.6,5.4,-5,5],{marcas:2}),ro=$('[data-out=ro]',s);let k='a',a=[0,1];
+  const F={a:['\\(e^z/(z-3)\\)',[[3,0]]],b:['\\(1/(1+z^2)\\)',[[0,1],[0,-1]]],c:['\\(1/(z(z-2-2i))\\)',[[0,0],[2,2]]]};
+  function draw(){P.clear();const D=F[k][1].map(z=>Math.hypot(z[0]-a[0],z[1]-a[1])),R=Math.min(...D),nome=z=>txt(G(z[0],z[1]));if(R>.02)P.circ(a,R,DISCO);F[k][1].forEach((z,j)=>{P.seg(a,z,'stroke:'+(D[j]===R?'var(--accent);stroke-width:2.6':'var(--muted);stroke-width:1.4;'+TR));S('circle',{cx:P.X(z[0]),cy:P.Y(z[1]),r:6,class:'hole'},P.dyn);P.txt(z,nome(z),COR.vm,10,-10,null,'')});P.handle(a,COR.lr);P.txt(a,'a',COR.lr,-22,-8);
+    ro.innerHTML=lerH('a',fC(C(a[0],a[1]),2),'accent')+(R>.02?lerH('raio de convergência',fx(R,2),'blue'):'<span class="lh">f não está definida em a</span>')}
+  dragPts(P,[{get:()=>a,set:p=>{a=p.map(x=>clamp(x,-4,4.6))}}],draw,.5);segBtns($('[data-out=seg]',s),Object.keys(F).map(x=>[x,F[x][0]]),x=>{k=x;draw()},'a');draw()}};
+/* ---------- somas parciais em R ---------- */
+W.parc={init(s){const v=$$('svg.pl',s),ro=$('[data-out=ro]',s),leg=$('[data-out=leg]',s);let k='r',n=4,P=null,R=null;
+  const F={r:['\\(1/(1+x^2)\\)',x=>1/(1+x*x),j=>j%2?0:(j%4?-1:1),[-2,2,-1.4,2.6],[-2,2,-2,2],1.5,'A função é regular em todo o \\(\\R\\), mas os polinómios só se aproximam dela para \\(|x|<1\\), por maior que seja o grau. O motivo vê-se em \\(\\C\\): \\(\\frac1{1+z^2}\\) não está definida em \\(\\pm i\\), que estão à distância \\(1\\) de \\(0\\).'],
+    s:['\\(\\sen x\\)',Math.sin,j=>j%2?(j%4===1?1:-1)/fat(j):0,[-7.5,7.5,-7.5,7.5],[-2,2,-2,2],5,'\\(\\sen z\\) é holomorfa em todo o \\(\\C\\). Os polinómios aproximam-se da função em qualquer ponto. Quanto maior o grau, maior o intervalo onde a aproximação é boa.'],
+    e:['\\(e^x\\)',Math.exp,j=>1/fat(j),[-4.5,3.5,-2,6],[-2,2,-2,2],2,'\\(e^z\\) é holomorfa em todo o \\(\\C\\), logo \\(R=+\\infty\\). Com grau \\(1\\), o polinómio é a reta tangente em \\(0\\).']};
+  function planos(){v.forEach(x=>x.innerHTML='');P=PlanoC(v[0],F[k][3],{marcas:k==='s'?2:1,eixos:['x','y']});R=PlanoC(v[1],F[k][4],{marcas:1})}
+  function draw(){P.clear();R.clear();const[,f,c,B,,x0]=F[k],p=x=>{let r=0;for(let j=n;j>=0;j--)r=r*x+c(j);return r},cl=y=>clamp(y,-60,60);P.curva(x=>[x,cl(f(x))],B[0],B[1],'fill:none;stroke:var(--ink);stroke-width:3',200);P.curva(x=>[x,cl(p(x))],B[0],B[1],'fill:none;stroke:var(--blue);stroke-width:2.6',260);
+    if(k==='r'){[-1,1].forEach(x=>P.seg([x,B[2]],[x,B[3]],'stroke:var(--accent);stroke-width:1.6;'+TR));R.circ([0,0],1,DISCO);R.seg([-1,0],[1,0],'stroke:var(--accent);stroke-width:3.4');[[0,1,'i'],[0,-1,'−i']].forEach(([x,y,t])=>{S('circle',{cx:R.X(x),cy:R.Y(y),r:6,class:'hole'},R.dyn);R.txt([x,y],t,COR.vm,12,y>0?-8:20)})}
+    else{R.circ([0,0],4,'fill:color-mix(in srgb,var(--blue) 12%,transparent);stroke:none');R.txt([-1,1.2],'converge em todo o plano',COR.az,-36,0,null,'')}
+    ro.innerHTML='<span class="lh">em x = '+fx(x0,1)+':</span>'+lerH('função',fx(f(x0),3))+lerH('polinómio',Math.abs(p(x0))>1e4?fx(p(x0),0):fx(p(x0),3),'blue')}
+  segBtns($('[data-out=seg]',s),Object.keys(F).map(x=>[x,F[x][0]]),x=>{k=x;planos();setTeX(leg,F[k][6]);draw()},'r');planos();setTeX(leg,F.r[6]);cursor(s,'n',x=>{n=x;draw()},x=>String(x)).f()}};
+
+/* ---------- exercícios: séries de Taylor ---------- */
+const zma=a=>gzero(a)?'z':zm(a),bom=g=>cT(g)[0]!=='-'&&!gzero(g);
+W.extay={init(s){exAleat(s,[['fra','Frações'],['exp','Séries conhecidas'],['der','Derivadas'],['dis','Raio']],t=>{
+  if(t==='fra'){const a=G(rnd(5)-2,pick([0,0,0,1,-1,2])),A=pick([1,1,1,2,3]),fa=Math.random()<.5,c=G(rnd(7)-3,pick([0,0,0,1,-1,2]));/* A/(c-z) ou A/(z-c) */
+    const d=fa?gsub(c,a):gsub(a,c);if(!bom(d))return null;if(fa&&(!bom(c)))return null;const dT=cT(d),r=raizT(gmag(d)),um=dT==='1',f=fa?TX`\frac{${A}}{${cT(c)}-z}`:TX`\frac{${A}}{${zma(c)}}`,u=zma(a),un=gzero(a)?'z':'('+zm(a)+')',dp=(e)=>/^[0-9]+$|^i$/.test(dT)?dT+'^{'+e+'}':'('+dT+')^{'+e+'}',fr=um?u:TX`\frac{${u}}{${dT}}`,w=fa?fr:(um&&gzero(a)?'-z':um?'-('+u+')':'-'+fr);
+    const cn=(A===1&&um&&!fa?'(-1)^n':fa?(um?(A===1?'':String(A)):TX`\frac{${A}}{${dp('n+1')}}`):um?A+'\\,(-1)^n':TX`\frac{${A===1?'':A+'\\,'}(-1)^n}{${dp('n+1')}}`),S1=TX`${SOM(0)}${cn}${cn?'\\,':''}${gzero(a)?'z^n':un+'^n'}`;
+    let h='',q=1;if(!gzero(a))h+=XS(q+++TX`. Fazer aparecer \(${u}\)`,fa?TX`\[${cT(c)}-z=${dT}-(${u})\]`:TX`\[${zma(c)}=${dT}+(${u})\]`);
+    if(!um)h+=XS(q+++TX`. Pôr \(${dT}\) em evidência`,TX`\[${f}=\frac{${A}}{${pp(dT)==='('+dT+')'?'('+dT+')':dT}\left(1${fa?'-':'+'}${fr}\right)}=${A===1&&/^[0-9]+$/.test(dT)?TX`\frac1{${dT}}`:TX`\frac{${A}}{${dT}}`}\cdot\frac1{1-${fa?fr:TX`\left(${w}\right)`}}\]`);
+    else if(!fa)h+=XS(q+++'. Escrever na forma \\(\\frac1{1-w}\\)',TX`\[${f}=${A===1?'':A+'\\cdot'}\frac1{1-\left(${w}\right)}\]`);
+    return{en:TX`Determine a série de Taylor de \(f(z)=${f}\) em \(a=${cT(a)}\) e indique onde é válida.`,
+      h:h+XS(q+++'. Usar a série geométrica',TX`Com \(w=${w}\), \[f(z)=${S1}\]`)+XS(q+'. Onde é válida',TX`\(|w|<1\), isto é, \(|${u}|<${r}\). O raio \(${r}\) é a distância de \(${cT(a)}\) a \(${cT(c)}\).`,true)}}
+  if(t==='exp'){const k=pick([2,3,-1,-2,4]),m=1+rnd(3),q=rnd(5),K=1+rnd(3),kn=(k,e)=>k===1?'':k===-1?'(-1)^{'+e+'}':k<0?'('+k+')^{'+e+'}':k+'^{'+e+'}',zmT=m===1?'z':'z^'+m,kz=c1(k)+'z';
+    if(q===0){const a=pick([1,-1,2,-2]),e=k*a,eT=e===1?'e':'e^{'+e+'}',u=zm(G(a));
+      return{en:TX`Determine a série de Taylor de \(f(z)=e^{${kz}}\) em \(a=${a}\).`,h:XS(TX`1. Fazer aparecer \(${u}\)`,TX`\[${kz}=${c1(k)}(${u})${sg(e)}\] Logo \(e^{${kz}}=${eT}\,e^{${c1(k)}(${u})}\).`)+XS('2. Substituir na série de \\(e^w\\)',TX`Com \(w=${c1(k)}(${u})\), \[e^{${kz}}=${eT}${SOM(0)}\frac{w^n}{n!}=${SOM(0)}\frac{${eT}\,${kn(k,'n')}}{n!}\,(${u})^n\]`)+XS('3. Onde é válida','A série de \\(e^w\\) converge para qualquer \\(w\\), logo a igualdade é válida em \\(\\C\\).',true)}}
+    if(q===1)return{en:TX`Determine a série de Taylor de \(f(z)=${zmT}\,e^{${kz}}\) em \(a=0\).`,h:XS('1. Série da exponencial',TX`Com \(w=${kz}\), \[e^{${kz}}=${SOM(0)}\frac{(${kz})^n}{n!}=${SOM(0)}\frac{${kn(k,'n')}}{n!}\,z^n\]`)+XS(TX`2. Multiplicar por \(${zmT}\)`,TX`\[${zmT}\,e^{${kz}}=${SOM(0)}\frac{${kn(k,'n')}}{n!}\,z^{n+${m}}\]`)+XS('3. Onde é válida','Em todo o \\(\\C\\).',true)};
+    if(q===2||q===3){const se=q===2,Kz=K===1?'z':K+'z',nm=se?'\\sen':'\\cos',ex=se?'2n+1':'2n',mm=rnd(3),pre=mm===0?'':mm===1?'z':'z^2',arg=K===1?' z':'('+Kz+')',kk=K===1?'':'\\,'+K+'^{'+ex+'}',fim=mm===0?ex:se?'2n+'+(1+mm):'2n+'+mm;
+      let h=XS('1. Série de \\('+nm+' w\\)',TX`\[${nm} w=${SOM(0)}\frac{(-1)^n}{(${ex})!}\,w^{${ex}}\]`),j=2;if(K>1)h+=XS(j+++TX`. Substituir \(w=${Kz}\)`,TX`\[${nm}${arg}=${SOM(0)}\frac{(-1)^n${kk}}{(${ex})!}\,z^{${ex}}\]`);if(mm)h+=XS(j+++TX`. Multiplicar por \(${pre}\)`,TX`\[${pre}\,${nm}${arg}=${SOM(0)}\frac{(-1)^n${kk}}{(${ex})!}\,z^{${fim}}\]`);if(!mm&&K===1)return null;
+      return{en:TX`Determine a série de Taylor de \(f(z)=${pre}${mm?'\\,':''}${nm}${arg}\) em \(a=0\).`,h:h+XS(j+'. Onde é válida','Em todo o \\(\\C\\).',true)}}
+    const b=pick([1,4,9]),neg=Math.random()<.5,mm=rnd(3),pre=mm===0?'1':mm===1?'z':'z^2',R=b===1?'1':b===4?'\\frac12':'\\frac13',bz=(b===1?'':b)+'z^2',w=neg?bz:'-'+bz;if(neg&&b===1&&mm===0)return null;
+    return{en:TX`Determine a série de Taylor de \(f(z)=\frac{${pre}}{1${neg?'-':'+'}${bz}}\) em \(a=0\) e indique onde é válida.`,h:XS('1. Usar a série geométrica',TX`Com \(w=${w}\), \[\frac1{1${neg?'-':'+'}${bz}}=\frac1{1-w}=${SOM(0)}w^n=${SOM(0)}${neg?(b===1?'':b+'^n\\,'):b===1?'(-1)^n':'(-'+b+')^n\\,'}z^{2n}\]`)+(mm?XS(TX`2. Multiplicar por \(${pre}\)`,TX`\[f(z)=${SOM(0)}${neg?(b===1?'':b+'^n\\,'):b===1?'(-1)^n':'(-'+b+')^n\\,'}z^{2n+${mm}}\]`):'')+XS((mm?3:2)+'. Onde é válida',TX`\(|w|<1\), isto é, ${b===1?'':TX`\(|z|^2<\frac1${b}\), ou seja, `}\(|z|<${R}\).`,true)}}
+  if(t==='der'){const a=centro(),q=2+rnd(3),[cT_,cv,s0]=pick([[TX`\frac n{${q}^n}`,n=>Q(n,Math.pow(q,n)),1],[TX`\frac{n^2}{${q}^n}`,n=>Q(n*n,Math.pow(q,n)),1],[TX`\frac{2n+1}{${q}^n}`,n=>Q(2*n+1,Math.pow(q,n)),0],[TX`\frac{(-1)^n}{n+1}`,n=>Q(n%2?-1:1,n+1),0],[TX`\frac1{n\,${q}^n}`,n=>Q(1,n*Math.pow(q,n)),1],[TX`\frac{${q}^n}{n!}`,n=>Q(Math.pow(q,n),fat(n)),0]]),m=2+rnd(3),aT=cT(a),D=qmul(cv(m),Q(fat(m)));
+    return{en:TX`Seja \(\displaystyle f(z)=${SOM(s0)}${cT_}\,${zn(a)}\). Calcule \(f(${aT})\), \(f'(${aT})\) e \(f^{(${m})}(${aT})\).`,
+      h:XS('1. Coeficientes',TX`O centro é \(a=${aT}\) e \(c_n=${cT_}\)${s0?' para \\(n\\ge1\\). Como a soma começa em \\(n=1\\), \\(c_0=0\\)':''}.`)+XS('2. Relação com as derivadas',TX`\[c_n=\frac{f^{(n)}(a)}{n!}\iff f^{(n)}(a)=n!\,c_n\]`)
+       +XS('3. Calcular',TX`\[f(${aT})=c_0=${s0?'0':qT(cv(0))},\qquad f'(${aT})=c_1=${qT(cv(1))}\]\[f^{(${m})}(${aT})=${m}!\,c_${m}=${fat(m)}\cdot${qT(cv(m))[0]==='-'?'\\left('+qT(cv(m))+'\\right)':qT(cv(m))}=${qT(D)}\]`,true)}}
+  const a=G(rnd(7)-3,rnd(7)-3),p=G(rnd(7)-3,rnd(5)-2),q=G(rnd(7)-3,rnd(5)-2),con=Math.random()<.35,k=1+rnd(3),P0=con?G(0,k):p,Q0=con?G(0,-k):q;if(cT(P0)===cT(Q0)||cT(a)===cT(P0)||cT(a)===cT(Q0))return null;const d1=gmag(gsub(P0,a)),d2=gmag(gsub(Q0,a)),num=pick(['1','e^z','e^{2z}']);if(d1===d2)return null;
+  const den=con?'z^2+'+k*k:zpow(P0,1)+zpow(Q0,1),R=Math.min(d1,d2);
+  return{en:TX`Indique o raio de convergência da série de Taylor de \(f(z)=\frac{${num}}{${den}}\) em \(a=${cT(a)}\).`,
+    h:XS('1. Pontos onde \\(f\\) não é holomorfa',TX`O denominador anula-se em \(${cT(P0)}\) e em \(${cT(Q0)}\).`)+XS('2. Distâncias ao centro',TX`\[${distT(P0,a)}\]\[${distT(Q0,a)}\]`)+XS('3. Raio',TX`A maior bola de centro \(${cT(a)}\) sem esses pontos tem raio igual à menor distância: \[R=${raizT(R)}\]`,true)}})}};
+
+/* ---------- exercícios: fórmula de Cauchy para as derivadas ---------- */
+/* funções com derivadas exatas: [f, [f', f'', f'''], valor de f^(n)(p): {g: G} ou {c: fator, e: expoente}] */
+function funDer(p){const re=p.im.n===0,N=3+rnd(3),k=pick([1,1,3,-1]),c=nz(3),L=[];
+  L.push({f:'z^'+N,d:n=>{let q=1;for(let j=0;j<n;j++)q*=N-j;return[(q===1?'':q)+(N===n?(q===1?'1':''):N-n===1?'z':'z^'+(N-n)),gscale(gpow(p,N-n),q)]}});
+  L.push({f:'z^3'+(c>0?'+':'-')+(Math.abs(c)===1?'':Math.abs(c))+'z',d:n=>n===1?['3z^2'+sg(c),gadd(gscale(gmul(p,p),3),G(c))]:n===2?['6z',gscale(p,6)]:['6',G(6)]});
+  if(re)L.push({f:'e^{'+c1(k)+'z}',d:n=>{const q=Math.pow(k,n),e=k*p.re.n;return[c1(q)+'e^{'+c1(k)+'z}',e===0?G(q):null,q,e]}});
+  if(gzero(p)){const K=1+rnd(3),kz=K===1?' z':'('+K+'z)';L.push({f:'\\sen'+kz,d:n=>{const q=Math.pow(K,n)*(n===1?1:-1);return n===2?[c1(q)+'\\sen'+kz,G(0)]:[c1(q)+'\\cos'+kz,G(q)]}});L.push({f:'\\cos'+kz,d:n=>{const q=Math.pow(K,n)*(n===3?1:-1);return n===2?[c1(q)+'\\cos'+kz,G(q)]:[c1(q)+'\\sen'+kz,G(0)]}})}
+  if(re&&!gzero(p))L.push({f:'e^{\\pi z}'.replace('\\pi','\\pi i'),d:null});
+  return pick(L.filter(x=>x.d))}
+const LIN=n=>n===1?"f'":n===2?"f''":"f'''";
+const valT=v=>v[1]?cT(v[1]):c1(v[2])+(v[3]===1?'e':'e^{'+v[3]+'}');
+const res2=(n,I,v)=>{/* 2πi/n!·I·v */const c=G(0,Q(2*I,fat(n)));if(v[1])return piT(gmul(c,v[1]));const w=piT(gscale(c,v[2]));return w+'\\,'+(v[3]===1?'e':'e^{'+v[3]+'}')};
+const vz=v=>v[1]?ps(cT(v[1])):v[2]===1||v[2]>1?valT(v):'('+valT(v)+')';
+W.exder={init(s){exAleat(s,[['uma','Uma volta'],['vol','Várias voltas'],['iso','Isolar o ponto']],t=>{
+  if(t==='iso'){const p=pick([G(0),G(0),G(1),G(-1),G(0,1)]),q=G(rnd(9)-4,pick([0,0,0,2,-2])),m=2+rnd(2),r=1+rnd(2),dq=gmag(gsub(q,p)),n=m-1;if(dq<=r*r)return null;const D=gsub(p,q),v=gdiv(G(n===1?-1:2),gpow(D,n+1)),den=zpow(p,m)+zpow(q,1),cam=gzero(p)?'|z|='+r:TX`|${zm(p)}|=${r}`,It=TX`\int_{${cam}}\frac{dz}{${den}}`,Zq=zma(q);
+    return{en:TX`Calcule \(\displaystyle${It}\).`,h:XS('1. Pontos dentro do caminho',TX`O centro é \(${cT(p)}\) e o raio é \(${r}\). \(\lr{${cT(p)}}\) está dentro. \(${distT(q,p)}>${r}\), logo \(${cT(q)}\) está fora.`)
+      +XS('2. Isolar o ponto de dentro',TX`\[f(z)=\frac1{${Zq}},\qquad\frac1{${den}}=\frac{f(z)}{${zpow(p,m)}}\] O expoente é \(${m}\), logo \(n=${n}\).`)
+      +XS('3. Derivar',TX`\[f'(z)=-\frac1{${gzero(q)?'z^2':'('+Zq+')^2'}}${n===2?TX`,\qquad f''(z)=\frac2{${gzero(q)?'z^3':'('+Zq+')^3'}}`:''}\]\[${LIN(n)}(${cT(p)})=${cT(v)}\]`)
+      +XS('4. Aplicar a fórmula',TX`\[${It}=\frac{2\pi i}{${n}!}\cdot${ps(cT(v))}=${piT(gmul(G(0,Q(2,fat(n))),v))}\]`,true)}}
+  const p=G(pick([0,0,1,-1,2]),pick([0,0,0,1,-1])),m=2+rnd(3),n=m-1,F=funDer(p),v=F.d(n),fT=F.f,den=zpow(p,m);if(m===4&&fT.startsWith('z^3')&&Math.random()<.6)return null;if(gzero(p)&&/^z/.test(fT))return null;if(v[1]&&gzero(v[1])&&Math.random()<.7)return null;
+  const ders=[1,2,3].slice(0,n).map(j=>TX`${LIN(j)}(z)=${F.d(j)[0]}`).join(',\\quad ');
+  if(t==='uma'){const r=2+rnd(2),a=Math.random()<.6?G(0):gadd(p,G(rnd(3)-1)),d=gmag(gsub(p,a));if(d>=r*r)return null;const cam=gzero(a)?'|z|='+r:TX`|${zm(a)}|=${r}`,It=TX`\int_{${cam}}\frac{${fT}}{${den}}\,dz`;
+    return{en:TX`Calcule \(\displaystyle${It}\).`,h:XS('1. Identificar o ponto e a ordem',TX`\(z_0=\lr{${cT(p)}}\). ${d?TX`\(${distT(p,a)}<${r}\): está dentro do caminho.`:'É o centro do caminho.'} O expoente é \(${m}\), logo \(n=${n}\).`)
+      +XS('2. Derivar o numerador',TX`\(f(z)=${fT}\) é holomorfa em \(\C\). \[${ders}\] Logo \(${LIN(n)}(\lr{${cT(p)}})=${valT(v)}\).`)
+      +XS('3. Aplicar a fórmula',TX`\[${It}=\frac{2\pi i}{${n}!}\cdot${vz(v)}=${res2(n,1,v)}\]`,true)}}
+  const r=2+rnd(3),a=Math.random()<.5?G(0):gadd(p,G(rnd(3)-1)),d=gmag(gsub(p,a)),k=pick([2,3,-1,-2,-3]),ak=Math.abs(k);if(d>=r*r)return null;const It=TX`\int_\gamma\frac{${fT}}{${den}}\,dz`;
+  return{en:TX`Seja \(\gamma(t)=${gzero(a)?'':cT(a)+'+'}${r}${eit(k)},\ t\in[0,2\pi]\). Calcule \(\displaystyle${It}\).`,
+    h:XS('1. Índice',TX`\(z_0=\lr{${cT(p)}}\) ${d?TX`está à distância \(${raioT(d)}\) do centro \(${cT(a)}\), menor do que \(${r}\)`:'é o centro da circunferência'}. \(\gamma\) dá ${ak===1?'uma volta':ak+' voltas'} no sentido ${k>0?'positivo':'negativo'}: \(\Ind_\gamma(${cT(p)})=${k}\).`)
+     +XS('2. Derivar o numerador',TX`O expoente é \(${m}\), logo \(n=${n}\). Com \(f(z)=${fT}\), \[${ders}\] Logo \(${LIN(n)}(\lr{${cT(p)}})=${valT(v)}\).`)
+     +XS('3. Aplicar a fórmula',TX`\[${It}=\frac{2\pi i}{${n}!}\cdot${pn(k)}\cdot${vz(v)}=${res2(n,k,v)}\]`,true)}})}};
+
+/* ---------- exercícios: ordem de um zero ---------- */
+/* [f, série, ordem m, g(0), função numérica] */
+const zk=m=>m===0?'':m===1?'z':'z^'+m;
+function funZer(){const m=rnd(4),k=1+rnd(3),K=k===1?'':k,kz=k===1?' z':'('+k+'z)',pre=zk(m),P2=m?pre+'\\,':'',q=rnd(9),c=x=>qT(x);const soma=(L)=>somaT(L)+(L.length>1?'+\\cdots':'');
+  const e=(q0,p)=>[q0,zk(p)];
+  switch(q){
+   case 0:return[P2+'\\sen'+kz,somaT([e(Q(k),m+1),e(Q(-k*k*k,6),m+3)])+'+\\cdots',m+1,Q(k),z=>cmul(cpow(z,m),csin(C(k*z.re,k*z.im)))];
+   case 1:return[m?pre+'\\,(e^{'+K+'z}-1)':'e^{'+K+'z}-1',somaT([e(Q(k),m+1),e(Q(k*k,2),m+2)])+'+\\cdots',m+1,Q(k),z=>cmul(cpow(z,m),csub(cexp(C(k*z.re,k*z.im)),C(1)))];
+   case 2:return[m?pre+'\\,(1-\\cos'+kz+')':'1-\\cos'+kz,somaT([e(Q(k*k,2),m+2),e(Q(-k*k*k*k,24),m+4)])+'+\\cdots',m+2,Q(k*k,2),z=>cmul(cpow(z,m),csub(C(1),ccos(C(k*z.re,k*z.im))))];
+   case 3:return['z-\\sen z',somaT([e(Q(1,6),3),e(Q(-1,120),5)])+'+\\cdots',3,Q(1,6),z=>csub(z,csin(z))];
+   case 4:return['e^z-1-z',somaT([e(Q(1,2),2),e(Q(1,6),3)])+'+\\cdots',2,Q(1,2),z=>csub(csub(cexp(z),C(1)),z)];
+   case 5:return['\\cos z-1+\\frac{z^2}2',somaT([e(Q(1,24),4),e(Q(-1,720),6)])+'+\\cdots',4,Q(1,24),z=>cadd(csub(ccos(z),C(1)),C((z.re*z.re-z.im*z.im)/2,z.re*z.im))];
+   case 6:{const a=2+rnd(2);return['e^{z^'+a+'}-1',somaT([e(Q(1),a),e(Q(1,2),2*a)])+'+\\cdots',a,Q(1),z=>csub(cexp(cpow(z,a)),C(1))]}
+   case 7:{const a=2+rnd(2);return['\\sen(z^'+a+')',somaT([e(Q(1),a),e(Q(-1,6),3*a)])+'+\\cdots',a,Q(1),z=>csin(cpow(z,a))]}
+   default:{const a=2+rnd(2),b=nz(5),d=nz(4);return[somaT([e(Q(b),a),e(Q(d),a+1+rnd(2))]),null,a,Q(b),null]}}}
+W.exzer={init(s){exAleat(s,[['ori','Zero em \\(0\\)'],['out','Outros zeros']],t=>{
+  if(t==='ori'){const[f,ser,m,g]=funZer();if(ser===null)return{en:TX`Determine a ordem do zero \(0\) de \(f(z)=${f}\).`,h:XS('1. Série de Taylor','Um polinómio já é a sua série de Taylor em \\(0\\).')+XS('2. Menor expoente',TX`O menor expoente é \(${m}\), com coeficiente \(${qT(g)}\neq0\).`)+XS('3. Conclusão',TX`O zero \(0\) tem ordem \(${m}\).`,true)};
+    return{en:TX`Determine a ordem do zero \(0\) de \(f(z)=${f}\).`,h:XS('1. Primeiras parcelas da série de Taylor',TX`\[f(z)=${ser}\]`)+XS('2. Menor expoente',TX`O menor expoente é \(${m}\), com coeficiente \(${qT(g)}\neq0\).`)+XS('3. Conclusão',TX`\(f(z)=${m===1?'z':'z^'+m}\,g(z)\) com \(g(0)=${qT(g)}\neq0\): o zero tem ordem \(${m}\).`,true)}}
+  const q=rnd(3);
+  if(q===0){const[f,a,d,v]=pick([['\\sen(\\pi z)','2','\\pi\\cos(\\pi z)','\\pi\\cos(2\\pi)=\\pi'],['\\sen(\\pi z)','1','\\pi\\cos(\\pi z)','\\pi\\cos\\pi=-\\pi'],['\\cos z','\\frac\\pi2','-\\sen z','-\\sen\\frac\\pi2=-1'],['e^z-1','2\\pi i','e^z','e^{2\\pi i}=1'],['e^z+1','\\pi i','e^z','e^{\\pi i}=-1'],['\\sen z','\\pi','\\cos z','\\cos\\pi=-1'],['\\Log z','1','\\frac1z','\\frac11=1']]);
+    return{en:TX`Determine a ordem do zero \(${a}\) de \(f(z)=${f}\).`,h:XS('1. Confirmar que é um zero',TX`\(f\left(${a}\right)=0\)`)+XS('2. Primeira derivada',TX`\(f'(z)=${d}\) e \(f'\left(${a}\right)=${v}\neq0\).`)+XS('3. Conclusão','A primeira derivada já não é \\(0\\): o zero tem ordem \\(1\\).',true)}}
+  if(q===1){const k=1+rnd(3),m=1+rnd(3),i=k===1?'i':k+'i',f=TX`(z^2+${k*k})${m===1?'':'^'+m}`,ex=m===1?'':'^'+m,g=gpow(G(0,2*k),m);
+    return{en:TX`Determine a ordem do zero \(${i}\) de \(f(z)=${f}\).`,h:XS('1. Decompor em fatores',TX`\[z^2+${k*k}=(z-${i})(z+${i})\] Logo \(f(z)=(z-${i})${ex}\,(z+${i})${ex}\).`)+XS('2. Confirmar que o outro fator não se anula',TX`Com \(g(z)=(z+${i})${ex}\), \(g(${i})=(${2*k}i)${ex}=${cT(g)}\neq0\).`)+XS('3. Conclusão',TX`O zero \(${i}\) tem ordem \(${m}\).`,true)}}
+  const a=nz(3),m=2+rnd(2),b=nz(4);if(a===b)return null;const f=zpow(G(a),m)+zpow(G(b),1)+(Math.random()<.5?'\\,e^z':'');
+  return{en:TX`Determine a ordem de cada zero de \(f(z)=${f}\).`,h:XS('1. Encontrar os zeros',TX`${/e\^z/.test(f)?'\\(e^z\\) nunca se anula. ':''}Os zeros são \(${a}\) e \(${b}\).`)+XS(TX`2. Zero \(${a}\)`,TX`\(f(z)=${zpow(G(a),m)}\,g(z)\) com \(g(${a})\neq0\): ordem \(${m}\).`)+XS(TX`3. Zero \(${b}\)`,TX`\(f(z)=${zpow(G(b),1)}\,h(z)\) com \(h(${b})\neq0\): ordem \(1\).`,true)}})}};
+
+/* ---------- explorar ---------- */
+W.unif={init(s){const P=PlanoC($('svg.pl',s),[-.12,1.18,-.12,1.18],{eixos:['x','y'],noGrid:true}),ro=$('[data-out=ro]',s),leg=$('[data-out=leg]',s);let k='u',n=4;const e=.2;
+  T(P.base,P.X(1),P.Y(0)+20,'1','mrc',{'text-anchor':'middle'});T(P.base,P.X(0)-10,P.Y(1)+5,'1','mrc',{'text-anchor':'end'});T(P.base,P.X(0)-7,P.Y(e)+5,'0,2','mrc',{'text-anchor':'end'});
+  const L={u:'Em \\([0,1]\\), o limite é \\(0\\) para \\(x\\lt1\\) e \\(1\\) para \\(x=1\\). Há sempre pontos perto de \\(1\\) onde \\(x^n\\) está fora da faixa (vermelho), por maior que seja \\(n\\). A convergência não é uniforme.',b:'Em \\([0;\\,0{,}8]\\), a maior distância ao limite é \\(0{,}8^n\\), que tende para \\(0\\). A partir de \\(n=8\\), todo o gráfico está dentro da faixa. A convergência é uniforme.'};
+  function draw(){P.clear();const b=k==='u'?1:.8,xs=Math.pow(e,1/n);P.path([[0,-.12],[b,-.12],[b,e],[0,e]],'fill:color-mix(in srgb,var(--green) 16%,transparent);stroke:none',null,true);P.seg([0,e],[b,e],'stroke:var(--green);stroke-width:1.6;'+TR);if(k==='b')P.seg([.8,-.12],[.8,1.1],'stroke:var(--muted);stroke-width:1.4;'+TR);
+    P.seg([0,0],[b,0],'stroke:var(--ink);stroke-width:3.4');P.curva(x=>[x,Math.pow(x,n)],0,Math.min(xs,b),'fill:none;stroke:var(--blue);stroke-width:3',160);if(xs<b)P.curva(x=>[x,Math.pow(x,n)],xs,b,'fill:none;stroke:var(--red);stroke-width:3.4',120);
+    if(k==='u'){S('circle',{cx:P.X(1),cy:P.Y(0),r:5.5,class:'hole'},P.dyn);P.dot([1,1],'var(--ink)',6)}else P.dot([.8,Math.pow(.8,n)],n>=8?COR.az:COR.vm,5.5);
+    ro.innerHTML=k==='u'?'<span>há pontos com distância ao limite tão perto de <b>1</b> quanto se queira</span>':lerH('maior distância ao limite',fx(Math.pow(.8,n),3),n>=8?'blue':'red')}
+  segBtns($('[data-out=seg]',s),[['u','em \\([0,1]\\)'],['b','em \\([0;\\,0{,}8]\\)']],x=>{k=x;setTeX(leg,L[k]);draw()},'u');setTeX(leg,L.u);cursor(s,'n',x=>{n=x;draw()},x=>String(x)).f()}};
+W.tfa={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-2.8,2.8,-2.8,2.8],{marcas:1}),ro=$('[data-out=ro]',s);let k='c',r=1.2,R=null;
+  const F={c:['\\(P(z)=z^3-z^2+2\\)',z=>cadd(csub(cpow(z,3),cpow(z,2)),C(2)),[[-1,0],[1,1],[1,-1]],[-14,14,-14,14],4],q:['\\(P(z)=z^2-z-2\\)',z=>csub(csub(cpow(z,2),z),C(2)),[[-1,0],[2,0]],[-10,10,-10,10],4]};
+  function plano(){v[1].innerHTML='';R=PlanoC(v[1],F[k][3],{marcas:F[k][4],noGrid:true})}
+  function draw(){P.clear();R.clear();const f=F[k][1],Z=F[k][2],g=t=>{const w=f(cpol(r,t));return[w.re,w.im]};P.circ([0,0],Math.max(r,.001),'fill:color-mix(in srgb,var(--teal) 9%,transparent);stroke:var(--teal);stroke-width:3');Z.forEach(z=>{const m=Math.hypot(z[0],z[1]);P.dot(z,m<r?COR.lr:COR.cz,6)});
+    R.curva(g,0,2*Math.PI,'fill:none;stroke:var(--teal);stroke-width:2.8',360);if(r>.12)[.6,2.7,4.8].forEach(t=>R.seta(g,t,COR.tq));R.dot([0,0],COR.lr,6);R.pt(f(C(0)),COR.cz,4);R.rot(f(C(0)),'P(0)',COR.cz,8,-9,null,'');
+    let a=0,q=null,m=1e9;for(let j=0;j<=1440;j++){const w=g(j/1440*2*Math.PI),b=Math.atan2(w[1],w[0]);m=Math.min(m,Math.hypot(w[0],w[1]));if(q!==null){let d=b-q;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;a+=d}q=b}
+    const n=Math.round(a/2/Math.PI);ro.innerHTML=m<.03?'<span class="lh" style="color:var(--accent)">a curva passa por 0: há um zero com |z| = r</span>':lerH('voltas em torno de 0',String(n),'teal')+lerH('zeros com |z| < r',String(Z.filter(z=>Math.hypot(z[0],z[1])<r).length),'accent')}
+  segBtns($('[data-out=seg]',s),[['c','\\(z^3-z^2+2\\)'],['q','\\(z^2-z-2\\)']],x=>{k=x;plano();draw()},'c');plano();cursor(s,'r',x=>{r=x;draw()},x=>fx(x,2)).f()}};
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Matemática Computacional, Iscte Sintra: caminhos, integral ao longo de um caminho, primitivas, teorema de Cauchy, índice de um ponto e fórmula integral de Cauchy. Slides interativos com exemplos resolvidos, exercícios aleatórios passo a passo e flashcards.">
+<title>4. Integração complexa · Matemática Computacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/css/slides.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"></script>
+</head>
+<body data-tema="4">
+<div class="loading" id="loading"><div class="sp"></div>A preparar as fórmulas…</div>
+
+<main class="stage" id="stage">
+
+<!-- CAPA -->
+<section class="slide" data-id="capa" data-title="Capa" data-sec="" data-w="capa">
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <p class="kicker">Tema 4 · Licenciatura em MATD</p>
+      <h1>Integração complexa</h1>
+      <p class="lead">Em \(\C\), um integral calcula-se ao longo de um caminho. Para funções holomorfas, o resultado depende muito pouco do caminho, e é isso que torna os cálculos simples.</p>
+      <p class="date">João Rijo · Iscte Sintra</p>
+      <p class="keys"><span><kbd>→</kbd><kbd>↓</kbd> avançar</span><span><kbd>←</kbd><kbd>↑</kbd> recuar</span><span><kbd>I</kbd> índice</span><span><kbd>E</kbd> modo estudo</span><span><kbd>F</kbd> ecrã inteiro</span></p>
+    </div>
+    <figure>
+      <svg class="pl cv" viewBox="0 0 400 400" aria-label="Um ponto percorre uma curva fechada à volta de outro ponto"></svg>
+      <figcaption><span data-out="cap" style="display:block;min-height:3em">Um caminho fechado à volta de um ponto. O número de voltas vai ser decisivo para calcular integrais.</span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<!-- PLANO -->
+<section class="slide" data-id="plano" data-title="Plano" data-sec="Plano">
+<div class="wrap">
+  <h2>Plano</h2>
+  <div style="max-width:62em">
+    <ol class="plan duas">
+      <li data-go="sec-caminhos"><span><b>Caminhos</b><span class="small muted">Segmentos, circunferências, operações e comprimento.</span></span></li>
+      <li data-go="sec-integral"><span><b>Integral ao longo de um caminho</b><span class="small muted">Definição, exemplos, propriedades e estimativas.</span></span></li>
+      <li data-go="sec-primitivas"><span><b>Primitivas</b><span class="small muted">Quando o integral só depende das extremidades.</span></span></li>
+      <li data-go="sec-cauchy"><span><b>Teorema de Cauchy</b><span class="small muted">Funções holomorfas em conjuntos convexos.</span></span></li>
+      <li data-go="sec-indice"><span><b>Índice de um ponto</b><span class="small muted">Quantas voltas dá um caminho à volta de um ponto.</span></span></li>
+      <li data-go="sec-formula-cauchy"><span><b>Fórmula integral de Cauchy</b><span class="small muted">Calcular integrais a partir do valor num ponto.</span></span></li>
+      <li data-go="sec-resumo"><span><b>Resumo e treino</b><span class="small muted">Perguntas rápidas, flashcards, resumo e exercícios.</span></span></li>
+      <li data-go="explorar"><span><b>Explorar em casa</b><span class="small muted">Deformar caminhos, valor médio e uma demonstração.</span></span></li>
+    </ol>
+    <p class="antes"><b>Antes de começar:</b> convém dominar a <a href="../numeros-complexos/index.html#forma-polar">forma polar</a> (Tema 1), a <a href="../funcoes-complexas/index.html#exponencial">exponencial complexa</a> (Tema 2) e as <a href="../diferenciabilidade/index.html#holomorfa">funções holomorfas</a> (Tema 3).</p>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.1: CAMINHOS -->
+<section class="slide secao" data-id="sec-caminhos" data-title="Caminhos" data-sec="Caminhos">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.1</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 1 de 8</p>
+      <h1>Caminhos</h1>
+      <p class="lead">Em \(\R\), para ir de \(a\) até \(b\) há um só trajeto. Em \(\C\) há infinitos, por isso é preciso indicar o caminho.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="caminhos" data-title="Caminhos" data-sec="Caminhos">
+<div class="wrap">
+  <h2>Caminhos</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Caminho</span>Um <b>caminho</b> em \(\Omega\subset\C\) é uma função contínua \(\tq\gamma:[a,b]\to\Omega\). O conjunto dos pontos \(\tq{\gamma(t)}\) é uma <b>curva</b>. O caminho começa em \(\gamma(a)\) e acaba em \(\gamma(b)\).</div>
+<div class="box ex step"><span class="k">Segmento de \(z_1\) para \(z_2\)</span>\[\tq{\gamma(t)}=z_1+t\,(z_2-z_1),\qquad t\in[0,1]\]</div>
+<div class="box ex step"><span class="k">Circunferência de centro \(a\) e raio \(r\)</span>\[\tq{\gamma(t)}=a+r\,e^{it},\qquad t\in[0,2\pi]\] É percorrida uma vez no <b>sentido positivo</b>, contrário ao dos ponteiros do relógio.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Escreva um caminho para o segmento de \(1\) para \(2+3i\).</div>
+<div class="box ex step"><span class="k">Resolução</span>\(z_2-z_1=2+3i-1=1+3i\), logo
+\[\gamma(t)=1+t\,(1+3i),\qquad t\in[0,1].\] Verificação: \(\gamma(0)=1\) e \(\gamma(1)=2+3i\).</div>
+<div class="box nota step"><span class="k">Variantes da circunferência</span><ul><li>\(t\in[0,\pi]\): só a metade de cima.</li><li>\(t\in[0,2\pi n]\): \(n\) voltas.</li><li>\(a+r\,e^{-it}\): sentido negativo.</li></ul></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="percorrer-caminhos" data-title="Interpretação geométrica: percorrer um caminho" data-sec="Caminhos" data-w="cam4">
+<div class="wrap">
+  <h2>Interpretação geométrica: percorrer um caminho</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>O parâmetro \(t\) funciona como o tempo: \(\tq{\gamma(t)}\) é a posição e \(\gamma'(t)\) (a seta laranja) é a velocidade, sempre tangente à curva.</div>
+<div class="seg" data-out="seg"></div>
+<div class="panel" data-out="form" style="text-align:center;padding:.5em;min-height:3em"></div>
+<div class="cursores"><label><span>tempo \(t\)</span><input type="range" data-in="t" min="0" max="1" step="0.005" value="0.3"><b data-out="vt"></b></label></div>
+<div class="ctrl"><button class="btn primary" data-act="play">▶ Percorrer</button></div>
+<div class="box nota"><span class="k">Como explorar</span>Compare a circunferência percorrida uma vez com a percorrida duas vezes: a curva é a mesma, mas o caminho é diferente.</div>
+</div><div><svg class="pl" viewBox="0 0 400 400" aria-label="Curva com o ponto gama de t e a velocidade"></svg><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="operacoes-caminhos" data-title="Operações com caminhos" data-sec="Caminhos">
+<div class="wrap">
+  <h2>Operações com caminhos</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Caminho inverso</span>\(-\gamma\) percorre a mesma curva no sentido contrário: \((-\gamma)(t)=\gamma(a+b-t)\).</div>
+<div class="box def step"><span class="k">Soma de caminhos</span>Se \(\gamma_2\) começa onde \(\gamma_1\) acaba, a soma \(\gamma_1+\gamma_2\) percorre primeiro \(\gamma_1\) e depois \(\gamma_2\).</div>
+<div class="box def step"><span class="k">Caminho fechado</span>\(\gamma:[a,b]\to\C\) é <b>fechado</b> se começa e acaba no mesmo ponto: \(\gamma(a)=\gamma(b)\).</div>
+<div class="box def step"><span class="k">Caminho regular</span>\(\gamma\) é <b>regular</b> se tem derivada contínua e \(\gamma'(t)\neq0\) para todo o \(t\). É <b>seccionalmente regular</b> se é soma de um número finito de caminhos regulares.</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="quadrado" role="img" aria-label="Fronteira de um quadrado percorrida no sentido positivo"></svg>
+<div class="box ex step"><span class="k">Exemplo</span>A fronteira de um quadrado é uma soma de 4 segmentos, \(\gamma_1+\gamma_2+\gamma_3+\gamma_4\). É um caminho fechado e seccionalmente regular. Não é regular, porque muda de direção de repente nos vértices.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="comprimento" data-title="Comprimento de um caminho" data-sec="Caminhos">
+<div class="wrap">
+  <h2>Comprimento de um caminho</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Comprimento</span>O comprimento de um caminho seccionalmente regular \(\gamma:[a,b]\to\C\) é
+\[L_\gamma=\int_a^b|\gamma'(t)|\,dt.\]</div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule o comprimento de \(\gamma(t)=a+r\,e^{it}\), com \(t\in[0,2\pi]\).</div>
+<div class="box ex step"><span class="k">Resolução</span>\(\gamma'(t)=r\,i\,e^{it}\) e \(|\gamma'(t)|=r\,|i|\,|e^{it}|=r\). Logo
+\[L_\gamma=\int_0^{2\pi}r\,dt=2\pi r.\]</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule o comprimento de \(\gamma(t)=t^2e^{it},\ t\in[0,\sqrt5]\).</div>
+<div class="box ex step"><span class="k">Passo 1: derivar e pôr em evidência</span>\[\gamma'(t)=2t\,e^{it}+t^2\,i\,e^{it}=t\,(2+it)\,e^{it}\]</div>
+<div class="box ex step"><span class="k">Passo 2: módulo</span>Como \(|e^{it}|=1\) e \(t\ge0\), \[|\gamma'(t)|=t\,|2+it|=t\sqrt{4+t^2}.\]</div>
+<div class="box ex step"><span class="k">Passo 3: integrar</span>\[L_\gamma=\int_0^{\sqrt5}t\sqrt{4+t^2}\,dt=\left[\frac{(4+t^2)^{3/2}}3\right]_0^{\sqrt5}=\frac{27-8}3=\frac{19}3\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-caminhos" data-title="Exercício aleatório: caminhos e comprimentos" data-sec="Caminhos" data-w="expar4">
+<div class="wrap">
+  <h2>Exercício aleatório: caminhos e comprimentos</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Para o comprimento, calcule \(|\gamma'(t)|\) e integre. Lembre-se de que \(|e^{i\alpha}|=1\) para \(\alpha\in\R\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.2: INTEGRAL AO LONGO DE UM CAMINHO -->
+<section class="slide secao" data-id="sec-integral" data-title="Integral ao longo de um caminho" data-sec="Integral ao longo de um caminho">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.2</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 2 de 8</p>
+      <h1>Integral ao longo de um caminho</h1>
+      <p class="lead">Para calcular um integral em \(\C\), percorre-se o caminho e transforma-se o integral num integral em \(t\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="integral" data-title="Integral ao longo de um caminho" data-sec="Integral ao longo de um caminho">
+<div class="wrap">
+  <h2>Integral ao longo de um caminho</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Integral de \(f\) ao longo de \(\gamma\)</span>Sejam \(f:\Omega\to\C\) contínua e \(\tq\gamma:[a,b]\to\Omega\) seccionalmente regular. Então
+\[\int_{\tq\gamma}f(z)\,dz=\int_a^bf(\tq{\gamma(t)})\,\lr{\gamma'(t)}\,dt.\]</div>
+<div class="box nota step"><span class="k">Como calcular</span>Substituir \(z=\tq{\gamma(t)}\) e \(dz=\lr{\gamma'(t)}\,dt\). O integral em \(t\) calcula-se com as regras habituais: o número \(i\) é uma constante.</div>
+<div class="box nota step"><span class="k">Notação</span>\(\displaystyle\int_{|z-a|=r}f(z)\,dz\) é o integral ao longo da circunferência de centro \(a\) e raio \(r\), percorrida uma vez no sentido positivo.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_\gamma\conj z\,dz\), onde \(\gamma\) é o segmento de \(0\) para \(1+i\).</div>
+<div class="box ex step"><span class="k">Passo 1: parametrizar e derivar</span>\(\tq{\gamma(t)=t(1+i),\ t\in[0,1]}\), e \(\lr{\gamma'(t)=1+i}\).</div>
+<div class="box ex step"><span class="k">Passo 2: calcular \(f(\gamma(t))\)</span>\[\conj{\tq{\gamma(t)}}=\conj{t(1+i)}=t(1-i)\]</div>
+<div class="box ex step"><span class="k">Passo 3: substituir e integrar</span>\[\int_\gamma\conj z\,dz=\int_0^1t(1-i)\,\lr{(1+i)}\,dt=\int_0^12t\,dt=1\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="outro-caminho" data-title="Exemplo: o mesmo integral por outro caminho" data-sec="Integral ao longo de um caminho">
+<div class="wrap">
+  <h2>Exemplo: o mesmo integral por outro caminho</h2>
+<div class="cols c64">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_{\gamma_1+\gamma_2}\conj z\,dz\), onde \(\gamma_1\) é o segmento de \(0\) para \(1\) e \(\gamma_2\) é o segmento de \(1\) para \(1+i\).</div>
+<div class="box ex step"><span class="k">Passo 1: primeiro segmento</span>\(\gamma_1(t)=t\) e \(\gamma_1'(t)=1\), com \(t\in[0,1]\):
+\[\int_{\gamma_1}\conj z\,dz=\int_0^1t\,dt=\frac12\]</div>
+<div class="box ex step"><span class="k">Passo 2: segundo segmento</span>\(\gamma_2(t)=1+it\) e \(\gamma_2'(t)=i\), com \(t\in[0,1]\):
+\[\int_{\gamma_2}\conj z\,dz=\int_0^1(1-it)\,i\,dt=\int_0^1(i+t)\,dt=i+\frac12\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[\int_{\gamma_1+\gamma_2}\conj z\,dz=\frac12+\frac12+i=1+i\]</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="doiscam" role="img" aria-label="Dois caminhos de 0 para 1+i"></svg>
+<div class="box erro step"><span class="k">Atenção</span>Pelo segmento direto obteve-se \(1\). Por este caminho, \(1+i\). O integral <b>pode depender do caminho</b>, mesmo com as mesmas extremidades.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="integral-soma" data-title="Interpretação geométrica: o integral é uma soma de setas" data-sec="Integral ao longo de um caminho" data-w="soma">
+<div class="wrap">
+  <h2>Interpretação geométrica: o integral é uma soma de setas</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>Divide-se o caminho em \(N\) partes, \(\Delta z_k\). Cada produto \(f(z_k)\,\Delta z_k\) é um número complexo, isto é, uma seta. À direita, as setas estão somadas umas a seguir às outras.</div>
+<div class="cursores"><label>função</label></div><div class="seg" data-out="segf"></div>
+<div class="cursores"><label>caminho</label></div><div class="seg" data-out="segc"></div>
+<div class="cursores"><label><span>partes \(N\)</span><input type="range" data-in="n" min="2" max="60" step="2" value="8"><b data-out="vn"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span><span data-out="leg" style="display:block;min-height:4.4em"></span></div>
+</div><div><div class="dois"><figure><figcaption>caminho</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Caminho dividido em partes"></svg></figure><figure><figcaption>soma das parcelas</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Parcelas somadas como setas"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="potencias-circunferencia" data-title="Exemplo: potências de z-a numa circunferência" data-sec="Integral ao longo de um caminho">
+<div class="wrap">
+  <h2>Exemplo: potências de \(z-a\) numa circunferência</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Seja \(n\in\Z\). Calcule \(\displaystyle\int_\gamma(z-a)^n\,dz\), onde \(\gamma(t)=a+r\,e^{it}\), com \(t\in[0,2\pi]\).</div>
+<div class="box ex step"><span class="k">Passo 1: preparar</span>\(\tq{\gamma(t)}-a=r\,e^{it}\) e \(\lr{\gamma'(t)}=i\,r\,e^{it}\).</div>
+<div class="box ex step"><span class="k">Passo 2: substituir</span>\[\int_\gamma(z-a)^n\,dz=\int_0^{2\pi}r^ne^{int}\;\lr{i\,r\,e^{it}}\,dt=i\,r^{n+1}\int_0^{2\pi}e^{i(n+1)t}\,dt\]</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: caso \(n=-1\)</span>A exponencial é \(1\) e \(r^0=1\):
+\[\int_\gamma\frac{dz}{z-a}=i\int_0^{2\pi}1\,dt=2\pi i\]</div>
+<div class="box ex step"><span class="k">Passo 4: caso \(n\neq-1\)</span>\[\int_0^{2\pi}e^{i(n+1)t}\,dt=\left[\frac{e^{i(n+1)t}}{i(n+1)}\right]_0^{2\pi}=\frac{1-1}{i(n+1)}=0\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[\int_{|z-a|=r}(z-a)^n\,dz=\begin{cases}2\pi i&amp;\text{se }n=-1\\0&amp;\text{se }n\neq-1\end{cases}\] O resultado não depende do raio.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="acumular" data-title="Interpretação geométrica: o integral de zⁿ na circunferência" data-sec="Integral ao longo de um caminho" data-w="potint">
+<div class="wrap">
+  <h2>Interpretação geométrica: o integral de \(z^n\) na circunferência</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>À esquerda, \(\tq{\gamma(t)}\) percorre a circunferência. À direita está o valor do integral acumulado desde o início até ao instante \(t\).</div>
+<div class="cursores"><label><span>expoente \(n\)</span><input type="range" data-in="n" min="-4" max="3" step="1" value="-1"><b data-out="vn"></b></label><label><span>raio \(r\)</span><input type="range" data-in="r" min="0.6" max="1.4" step="0.1" value="1"><b data-out="vr"></b></label><label><span>instante \(t\)</span><input type="range" data-in="t" min="0" max="6.2832" step="0.0314" value="4.2"><b data-out="vt"></b></label></div>
+<div class="ctrl"><button class="btn primary" data-act="play">▶ Percorrer a circunferência</button></div>
+<div class="box nota"><span class="k">Como explorar</span>Com \(n=-1\), o integral cresce sempre na mesma direção e chega a \(2\pi i\). Com os outros expoentes, dá voltas e regressa a \(0\). Mude o raio: com \(n=-1\) nada se altera.</div>
+</div><div><div class="dois"><figure><figcaption>caminho</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Circunferência percorrida"></svg></figure><figure><figcaption>integral acumulado</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Valor do integral acumulado"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="propriedades-integral" data-title="Propriedades do integral" data-sec="Integral ao longo de um caminho">
+<div class="wrap">
+  <h2>Propriedades do integral</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Linearidade</span>Para \(\lambda,\mu\in\C\), \[\int_\gamma(\lambda f+\mu g)=\lambda\int_\gamma f+\mu\int_\gamma g.\]</div>
+<div class="box prop step"><span class="k">Caminho inverso e soma</span>\[\int_{-\gamma}f=-\int_\gamma f,\qquad\int_{\gamma_1+\gamma_2}f=\int_{\gamma_1}f+\int_{\gamma_2}f\]</div>
+<div class="box prop step"><span class="k">A velocidade não conta</span>Se dois caminhos percorrem a mesma curva, no mesmo sentido e o mesmo número de vezes, mas com velocidades diferentes, os integrais são iguais.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Compare \(\displaystyle\int\conj z\,dz\) ao longo de \(\gamma_1(t)=e^{it}\), com \(t\in[0,\pi]\), e de \(\gamma_2(t)=e^{2it}\), com \(t\in[0,\frac\pi2]\).</div>
+<div class="box ex step"><span class="k">Resolução</span>\[\int_{\gamma_1}\conj z\,dz=\int_0^\pi e^{-it}\;i\,e^{it}\,dt=\int_0^\pi i\,dt=\pi i\] \[\int_{\gamma_2}\conj z\,dz=\int_0^{\pi/2}e^{-2it}\;2i\,e^{2it}\,dt=\int_0^{\pi/2}2i\,dt=\pi i\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>São iguais: os dois percorrem a semicircunferência de \(1\) para \(-1\), e o segundo vai com o dobro da velocidade. De \(-1\) para \(1\), o resultado seria \(-\pi i\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-integral" data-title="Exercício aleatório: integrais pela definição" data-sec="Integral ao longo de um caminho" data-w="exint">
+<div class="wrap">
+  <h2>Exercício aleatório: integrais pela definição</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Quatro passos: parametrizar, derivar, substituir e integrar.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="estimativa" data-title="Estimar o módulo de um integral" data-sec="Integral ao longo de um caminho">
+<div class="wrap">
+  <h2>Estimar o módulo de um integral</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Estimativa</span>Se \(|f(z)|\le M\) em todos os pontos do caminho \(\gamma\), então
+\[\left|\int_\gamma f(z)\,dz\right|\le M\,L_\gamma,\] em que \(L_\gamma\) é o comprimento de \(\gamma\).</div>
+<div class="box nota step"><span class="k">Justificação</span>O módulo de um integral é menor ou igual ao integral do módulo:
+\[\left|\int_a^bf(\gamma(t))\gamma'(t)\,dt\right|\le\int_a^b|f(\gamma(t))|\,|\gamma'(t)|\,dt\le M\int_a^b|\gamma'(t)|\,dt.\]</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Mostre que \(\displaystyle\left|\int_{|z|=2}\frac{dz}{z^2+1}\right|\le\frac{4\pi}3\).</div>
+<div class="box ex step"><span class="k">Passo 1: comprimento</span>\(L_\gamma=2\pi\cdot2=4\pi\).</div>
+<div class="box ex step"><span class="k">Passo 2: majorar a função</span>Se \(|z|=2\), pela desigualdade triangular
+\[|z^2+1|\ge|z|^2-1=3,\quad\text{logo}\quad\left|\frac1{z^2+1}\right|\le\frac13.\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[\left|\int_{|z|=2}\frac{dz}{z^2+1}\right|\le\frac13\cdot4\pi=\frac{4\pi}3\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.3: PRIMITIVAS -->
+<section class="slide secao" data-id="sec-primitivas" data-title="Primitivas" data-sec="Primitivas">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.3</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 3 de 8</p>
+      <h1>Primitivas</h1>
+      <p class="lead">Quando a função tem primitiva, não é preciso parametrizar: basta conhecer o princípio e o fim do caminho.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="primitiva" data-title="Primitivas e integrais" data-sec="Primitivas">
+<div class="wrap">
+  <h2>Primitivas e integrais</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Primitiva</span>\(F\) é uma <b>primitiva</b> de \(f\) no aberto \(\Omega\) se \(F'(z)=f(z)\) em todos os pontos de \(\Omega\).</div>
+<div class="box teo step"><span class="k">Teorema fundamental</span>Se \(F\) é uma primitiva de \(f\) em \(\Omega\), com \(f\) contínua, e \(\gamma:[a,b]\to\Omega\) é seccionalmente regular, então
+\[\int_\gamma f(z)\,dz=F(\gamma(b))-F(\gamma(a)).\]</div>
+<div class="box nota step"><span class="k">Justificação</span>Pela regra da cadeia, \(f(\gamma(t))\,\gamma'(t)\) é a derivada de \(F(\gamma(t))\). Basta integrar em \(t\).</div>
+<div class="box ideia step"><span class="k">Consequência</span>O integral só depende das <b>extremidades</b> do caminho.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_\gamma(z^3+1)\,dz\), com \(\gamma(t)=e^{it},\ t\in[0,\pi]\).</div>
+<div class="box ex step"><span class="k">Passo 1: encontrar uma primitiva</span>Em \(\C\), \[F(z)=\frac{z^4}4+z,\quad\text{porque}\quad F'(z)=z^3+1.\]</div>
+<div class="box ex step"><span class="k">Passo 2: extremidades</span>\(\gamma(0)=1\) e \(\gamma(\pi)=-1\).</div>
+<div class="box ex step"><span class="k">Passo 3: calcular</span>\[\int_\gamma(z^3+1)\,dz=F(-1)-F(1)=\left(\frac14-1\right)-\left(\frac14+1\right)=-2\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="primitivas-usuais" data-title="Primitivas mais usadas" data-sec="Primitivas">
+<div class="wrap">
+  <h2>Primitivas mais usadas</h2>
+<div class="cols">
+<div>
+<table class="vals">
+<tr><th>\(f(z)\)</th><th>Primitiva \(F(z)\)</th><th>Em</th></tr>
+<tr><td>\(z^n\), \(n\ge0\)</td><td>\(\dfrac{z^{n+1}}{n+1}\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\dfrac1{z^n}\), \(n\ge2\)</td><td>\(-\dfrac1{(n-1)\,z^{n-1}}\)</td><td>\(\C\setminus\{0\}\)</td></tr>
+<tr><td>\(e^{\alpha z}\), \(\alpha\neq0\)</td><td>\(\dfrac{e^{\alpha z}}\alpha\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\cos z\)</td><td>\(\sen z\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\sen z\)</td><td>\(-\cos z\)</td><td>\(\C\)</td></tr>
+<tr><td>\(\dfrac1z\)</td><td>\(\Log z\)</td><td>\(\C\setminus\R_0^-\)</td></tr>
+</table>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_\gamma z\,e^{z^2}\,dz\), para qualquer caminho \(\gamma\) de \(0\) para \(i\).</div>
+<div class="box ex step"><span class="k">Passo 1: encontrar uma primitiva</span>A derivada de \(z^2\) é \(2z\), logo
+\[F(z)=\frac{e^{z^2}}2,\qquad F'(z)=\frac{2z\,e^{z^2}}2=z\,e^{z^2}.\]</div>
+<div class="box ex step"><span class="k">Passo 2: calcular</span>\[\int_\gamma z\,e^{z^2}\,dz=F(i)-F(0)=\frac{e^{-1}-1}2\]</div>
+<div class="box erro step"><span class="k">Atenção</span>Todo o caminho tem de estar no aberto onde \(F'=f\). Com \(\Log z\), o caminho não pode tocar no semieixo real negativo.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="caminhos-fechados" data-title="Primitivas e caminhos fechados" data-sec="Primitivas">
+<div class="wrap">
+  <h2>Primitivas e caminhos fechados</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Integral num caminho fechado</span>Se \(f\) é contínua e tem primitiva em \(\Omega\), então, para qualquer caminho fechado \(\gamma\) em \(\Omega\),
+\[\int_\gamma f(z)\,dz=0.\] As duas extremidades são iguais e \(F(\gamma(b))-F(\gamma(a))=0\).</div>
+<div class="box ex step"><span class="k">Exemplo: uma função com primitiva</span>\(\dfrac1{z^2}\) tem a primitiva \(-\dfrac1z\) em \(\C\setminus\{0\}\). Logo \(\displaystyle\int_{|z|=1}\frac{dz}{z^2}=0\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Exemplo: \(\frac1z\) em \(\C\setminus\{0\}\)</span>Já vimos que \(\displaystyle\int_{|z|=1}\frac{dz}z=2\pi i\neq0\). Logo \(\dfrac1z\) <b>não tem primitiva</b> em \(\C\setminus\{0\}\). A função \(\Log z\) só é primitiva em \(\C\setminus\R_0^-\), onde não é possível dar a volta à origem.</div>
+<div class="box ex step"><span class="k">Exemplo: \(\conj z\)</span>O integral de \(\conj z\) de \(0\) para \(1+i\) depende do caminho. Logo \(\conj z\) não tem primitiva em \(\C\).</div>
+<div class="box nota step"><span class="k">Ideia a reter</span>Um só caminho fechado com integral diferente de \(0\) mostra que não existe primitiva.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-primitivas" data-title="Exercício aleatório: integrais com primitivas" data-sec="Primitivas" data-w="exprim">
+<div class="wrap">
+  <h2>Exercício aleatório: integrais com primitivas</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">O resultado é \(F(\text{fim})-F(\text{início})\).</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.4: TEOREMA DE CAUCHY -->
+<section class="slide secao" data-id="sec-cauchy" data-title="Teorema de Cauchy" data-sec="Teorema de Cauchy">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.4</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 4 de 8</p>
+      <h1>Teorema de Cauchy</h1>
+      <p class="lead">Para funções holomorfas, não é preciso conhecer a primitiva: em muitos casos, basta saber que ela existe.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="teorema-cauchy" data-title="Teorema de Cauchy" data-sec="Teorema de Cauchy">
+<div class="wrap">
+  <h2>Teorema de Cauchy</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Conjunto convexo</span>\(\Omega\) é <b>convexo</b> se, para quaisquer \(z,w\in\Omega\), o segmento de \(z\) a \(w\) está contido em \(\Omega\).</div>
+<div class="dois step"><figure><figcaption>convexo</figcaption><svg class="pl" viewBox="0 0 400 400" data-fig="cvx" role="img" aria-label="Conjunto convexo com um segmento"></svg></figure><figure><figcaption>não é convexo</figcaption><svg class="pl" viewBox="0 0 400 400" data-fig="ncv" role="img" aria-label="Conjunto não convexo com um segmento que sai do conjunto"></svg></figure></div>
+<div class="box ex step"><span class="k">Exemplos</span>São convexos: \(\C\), os discos e os semiplanos. Não são: \(\C\setminus\{0\}\) e as coroas circulares.</div>
+</div>
+<div>
+<div class="box teo step"><span class="k">Existência de primitiva</span>Se \(\Omega\) é um aberto convexo e \(f\) é holomorfa em \(\Omega\), então \(f\) tem primitiva em \(\Omega\).</div>
+<div class="box teo step"><span class="k">Teorema de Cauchy</span>Se \(\Omega\) é um aberto convexo, \(f\) é holomorfa em \(\Omega\) e \(\gamma\) é um caminho <b>fechado</b> em \(\Omega\), então
+\[\int_\gamma f(z)\,dz=0.\]</div>
+<div class="box nota step"><span class="k">Conjuntos sem buracos</span>O teorema de Cauchy também é válido se \(\Omega\) for <a href="../diferenciabilidade/index.html#conjugadas">simplesmente conexo</a>, isto é, se não tiver buracos.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-cauchy" data-title="Exemplo: aplicar o teorema de Cauchy" data-sec="Teorema de Cauchy">
+<div class="wrap">
+  <h2>Exemplo: aplicar o teorema de Cauchy</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_{|z|=1}\frac{e^z}{z-3}\,dz\).</div>
+<div class="box ex step"><span class="k">Passo 1: onde é que a função não está definida</span>O denominador anula-se só em \(\lr{z=3}\). A função é holomorfa em \(\C\setminus\{3\}\).</div>
+<div class="box ex step"><span class="k">Passo 2: escolher um conjunto convexo</span>O disco \(|z|\lt 2\) é convexo, contém o caminho \(|z|=1\) e não contém \(3\).</div>
+<div class="box prop step"><span class="k">Conclusão</span>Pelo teorema de Cauchy, \[\int_{|z|=1}\frac{e^z}{z-3}\,dz=0.\]</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="cauchyex" role="img" aria-label="Circunferência de raio 1 e o ponto 3 fora dela"></svg>
+<div class="box erro step"><span class="k">Atenção</span>\(\dfrac1z\) é holomorfa em \(\C\setminus\{0\}\), que não é convexo. O teorema não se aplica a \(\displaystyle\int_{|z|=1}\frac{dz}z\), que vale \(2\pi i\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="treino-cauchy" data-title="Exercício aleatório: verificar se o teorema de Cauchy se aplica" data-sec="Teorema de Cauchy" data-w="banco" data-set="cauchy">
+<div class="wrap">
+  <h2>Exercício aleatório: verificar se o teorema de Cauchy se aplica</h2>
+<div class="cols c64">
+<div>
+<div class="panel">
+      <div class="qf" data-out="q" style="min-height:4.5em"></div>
+      <div class="opts" data-out="opts"></div>
+      <div class="fb" data-out="fb"></div>
+      <div class="ctrl"><button class="btn primary" data-act="new">Nova pergunta</button><span class="mono small muted" data-out="score"></span></div>
+    </div>
+</div>
+<div>
+<div class="box nota"><span class="k">Como verificar</span><ol><li>Encontrar os pontos onde \(f\) não é holomorfa.</li><li>Ver se algum está dentro do caminho ou em cima dele.</li><li>Se não houver nenhum, o integral é \(0\).</li></ol></div>
+<div class="box erro"><span class="k">Atenção</span>\(\conj z\), \(|z|\), \(\Re z\) e \(\Im z\) não são holomorfas em nenhum aberto: o teorema de Cauchy nunca se aplica.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.5: ÍNDICE DE UM PONTO -->
+<section class="slide secao" data-id="sec-indice" data-title="Índice de um ponto" data-sec="Índice de um ponto">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.5</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 5 de 8</p>
+      <h1>Índice de um ponto</h1>
+      <p class="lead">O integral de \(\frac1{z-z_0}\) conta as voltas que o caminho dá em torno de \(z_0\).</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="indice" data-title="Índice de um ponto em relação a um caminho fechado" data-sec="Índice de um ponto">
+<div class="wrap">
+  <h2>Índice de um ponto em relação a um caminho fechado</h2>
+<div class="cols">
+<div>
+<div class="box def"><span class="k">Índice</span>Seja \(\gamma\) um caminho fechado seccionalmente regular e \(\lr{z_0}\) um ponto fora da curva. O <b>índice</b> de \(\lr{z_0}\) em relação a \(\gamma\) é
+\[\Ind_\gamma(\lr{z_0})=\frac1{2\pi i}\int_\gamma\frac{dz}{z-\lr{z_0}}.\]</div>
+<div class="box ideia step"><span class="k">Significado</span>É o número de voltas que \(\gamma\) dá em torno de \(\lr{z_0}\). As voltas no sentido positivo contam \(+1\) e as voltas no sentido negativo contam \(-1\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Seja \(\gamma(t)=a+r\,e^{it}\), com \(t\in[0,2\pi n]\) e \(n\in\N\). Calcule \(\Ind_\gamma(a)\).</div>
+<div class="box ex step"><span class="k">Passo 1: preparar</span>\(\gamma(t)-a=r\,e^{it}\) e \(\gamma'(t)=i\,r\,e^{it}\).</div>
+<div class="box ex step"><span class="k">Passo 2: substituir na definição</span>\[\Ind_\gamma(a)=\frac1{2\pi i}\int_0^{2\pi n}\frac{i\,r\,e^{it}}{r\,e^{it}}\,dt=\frac1{2\pi i}\int_0^{2\pi n}i\,dt=n\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>O caminho dá \(n\) voltas em torno de \(a\) e o índice é \(n\).</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="voltas" data-title="Interpretação geométrica: contar voltas" data-sec="Índice de um ponto" data-w="ind">
+<div class="wrap">
+  <h2>Interpretação geométrica: contar voltas</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>O segmento a tracejado liga \(\lr{z_0}\) a \(\tq{\gamma(t)}\). O índice é o ângulo total que ele roda, a dividir por \(360^\circ\). Os números indicam o índice em cada região.</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>instante \(t\)</span><input type="range" data-in="t" min="0" max="1" step="0.0025" value="0.35"><b data-out="vt"></b></label></div>
+<div class="ctrl"><button class="btn primary" data-act="play">▶ Percorrer</button></div>
+<div class="box nota"><span class="k">Como explorar</span>Arraste \(z_0\) para outras regiões. Dentro da mesma região o índice não muda. No exterior da curva é sempre \(0\).</div>
+</div><div><svg class="pl" viewBox="0 0 400 400" aria-label="Curva fechada e ponto z0"></svg><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="propriedades-indice" data-title="Propriedades do índice" data-sec="Índice de um ponto">
+<div class="wrap">
+  <h2>Propriedades do índice</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Propriedades</span>Seja \(\gamma\) um caminho fechado seccionalmente regular.<ul><li>\(\Ind_\gamma(z_0)\) é sempre um número <b>inteiro</b>.</li><li>É constante em cada região em que a curva divide o plano.</li><li>É \(0\) na região ilimitada, isto é, no exterior da curva.</li></ul></div>
+<div class="box prop step"><span class="k">Circunferência percorrida \(n\) vezes no sentido positivo</span>\[\Ind_\gamma(z_0)=\begin{cases}n&amp;\text{se }|z_0-a|\lt r\\0&amp;\text{se }|z_0-a|\gt r\end{cases}\] No sentido negativo, o índice nos pontos de dentro é \(-n\).</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Seja \(\gamma(t)=4e^{2it},\ t\in[0,2\pi]\). Calcule \(\Ind_\gamma(1+i)\) e \(\Ind_\gamma(5)\).</div>
+<div class="box ex step"><span class="k">Passo 1: contar as voltas</span>Quando \(t\) vai de \(0\) a \(2\pi\), o ângulo \(2t\) vai de \(0\) a \(4\pi\). São \(2\) voltas no sentido positivo.</div>
+<div class="box ex step"><span class="k">Passo 2: ver se os pontos estão dentro</span>\(|1+i|=\sqrt2\lt 4\): está dentro. \(|5|=5\gt 4\): está fora.</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(\Ind_\gamma(1+i)=2\) e \(\Ind_\gamma(5)=0\). Por exemplo,
+\[\int_\gamma\frac{dz}{z-(1+i)}=2\pi i\cdot2=4\pi i.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-indice" data-title="Exercício aleatório: índice de um ponto" data-sec="Índice de um ponto" data-w="exind">
+<div class="wrap">
+  <h2>Exercício aleatório: índice de um ponto</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Conte as voltas, veja o sentido e confirme se o ponto está dentro da circunferência.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.6: FÓRMULA INTEGRAL DE CAUCHY -->
+<section class="slide secao" data-id="sec-formula-cauchy" data-title="Fórmula integral de Cauchy" data-sec="Fórmula integral de Cauchy">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.6</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 6 de 8</p>
+      <h1>Fórmula integral de Cauchy</h1>
+      <p class="lead">Se o denominador se anula num ponto dentro do caminho, o integral calcula-se com o valor da função nesse ponto.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="formula-cauchy" data-title="Fórmula integral de Cauchy" data-sec="Fórmula integral de Cauchy">
+<div class="wrap">
+  <h2>Fórmula integral de Cauchy</h2>
+<div class="cols">
+<div>
+<div class="box teo"><span class="k">Fórmula integral de Cauchy</span>Seja \(f\) holomorfa num aberto convexo \(\Omega\), \(\gamma\) um caminho fechado seccionalmente regular em \(\Omega\) e \(\lr{z_0}\in\Omega\) um ponto fora da curva. Então
+\[\int_\gamma\frac{f(z)}{z-\lr{z_0}}\,dz=2\pi i\;\Ind_\gamma(\lr{z_0})\,f(\lr{z_0}).\]</div>
+<div class="box prop step"><span class="k">Casos mais frequentes</span><ul><li>\(\gamma\) dá uma volta no sentido positivo e \(\lr{z_0}\) está dentro: o integral é \(2\pi i\,f(\lr{z_0})\).</li><li>\(\lr{z_0}\) está fora: o integral é \(0\).</li></ul></div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_{|z|=2}\frac{e^z}{z-1}\,dz\).</div>
+<div class="box ex step"><span class="k">Passo 1: ponto onde o denominador se anula</span>\(\lr{z_0=1}\). Está dentro do caminho, porque \(|1|\lt 2\). O índice é \(1\).</div>
+<div class="box ex step"><span class="k">Passo 2: identificar a função</span>O integrando é \(\dfrac{f(z)}{z-\lr1}\) com \(f(z)=e^z\), holomorfa em \(\C\).</div>
+<div class="box ex step"><span class="k">Passo 3: aplicar a fórmula</span>\[\int_{|z|=2}\frac{e^z}{z-\lr1}\,dz=2\pi i\,f(\lr1)=2\pi i\,e\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-isolar" data-title="Exemplo: só um dos pontos está dentro do caminho" data-sec="Fórmula integral de Cauchy">
+<div class="wrap">
+  <h2>Exemplo: só um dos pontos está dentro do caminho</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_{|z-i|=1}\frac{dz}{z^2+1}\).</div>
+<div class="box ex step"><span class="k">Passo 1: zeros do denominador</span>\(z^2+1=(z-i)(z+i)\) anula-se em \(\lr i\) e em \(-i\).</div>
+<div class="box ex step"><span class="k">Passo 2: ver quais estão dentro</span>O centro do caminho é \(i\) e o raio é \(1\).<ul><li>\(|\lr i-i|=0\lt 1\): está dentro.</li><li>\(|-i-i|=2\gt 1\): está fora.</li></ul></div>
+<div class="box ex step"><span class="k">Passo 3: isolar o ponto de dentro</span>\[\frac1{z^2+1}=\frac{\frac1{z+i}}{z-\lr i},\qquad f(z)=\frac1{z+i}\] \(f\) é holomorfa no disco \(|z-i|\lt \frac32\), que contém o caminho.</div>
+</div>
+<div>
+<svg class="pl" viewBox="0 0 400 400" data-fig="isolar" role="img" aria-label="Circunferência de centro i e raio 1, com i dentro e menos i fora"></svg>
+<div class="box ex step"><span class="k">Passo 4: aplicar a fórmula</span>\[\int_{|z-i|=1}\frac{dz}{z^2+1}=2\pi i\,f(\lr i)=2\pi i\cdot\frac1{2i}=\pi\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-fracoes" data-title="Exemplo: dois pontos dentro do caminho" data-sec="Fórmula integral de Cauchy">
+<div class="wrap">
+  <h2>Exemplo: dois pontos dentro do caminho</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_{|z|=2}\frac{z+1}{z(z-1)}\,dz\).</div>
+<div class="box ex step"><span class="k">Passo 1: zeros do denominador</span>\(\lr0\) e \(\lr1\). Estão os dois dentro do caminho, porque \(|0|\lt 2\) e \(|1|\lt 2\). Não se pode isolar só um.</div>
+<div class="box ex step"><span class="k">Passo 2: decompor em frações simples</span>\[\frac{z+1}{z(z-1)}=\frac Az+\frac B{z-1}\] \[z+1=A(z-1)+Bz\] Com \(z=0\): \(1=-A\), logo \(A=-1\). Com \(z=1\): \(2=B\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: integrar cada parcela</span>\[\int_{|z|=2}\frac{-1}z\,dz=2\pi i\cdot(-1),\qquad\int_{|z|=2}\frac2{z-1}\,dz=2\pi i\cdot2\]</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[\int_{|z|=2}\frac{z+1}{z(z-1)}\,dz=2\pi i\,(-1+2)=2\pi i\]</div>
+<div class="box nota step"><span class="k">Outro caminho</span>Na circunferência \(|z-1|=\frac12\), só o ponto \(1\) está dentro. O integral é
+\[\int_{|z-1|=\frac12}\frac{z+1}{z(z-1)}\,dz=2\pi i\cdot2=4\pi i.\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="aleatorio-cauchy" data-title="Exercício aleatório: fórmula integral de Cauchy" data-sec="Fórmula integral de Cauchy" data-w="excau">
+<div class="wrap">
+  <h2>Exercício aleatório: fórmula integral de Cauchy</h2>
+<div class="cols c46">
+    <div class="panel sticky">
+      <div class="seg" data-out="tseg"></div>
+      <div class="enun" data-out="enun"></div>
+      <p class="tiny muted">Comece sempre pelos zeros do denominador e veja quais estão dentro do caminho.</p>
+    </div>
+    <div>
+      <div class="xsteps" data-out="steps"></div>
+      <div class="ctrl"><button class="btn primary" data-act="next">Passo seguinte</button><button class="btn" data-act="all">Mostrar tudo</button><button class="btn" data-act="new">↻ Novo exercício</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="valor-medio" data-title="Propriedade do valor médio" data-sec="Fórmula integral de Cauchy">
+<div class="wrap">
+  <h2>Propriedade do valor médio</h2>
+<div class="cols">
+<div>
+<div class="box prop"><span class="k">Valor médio</span>Se \(f\) é holomorfa num aberto convexo que contém o disco \(|z-z_0|\le r\), então
+\[f(\lr{z_0})=\frac1{2\pi}\int_0^{2\pi}f(\lr{z_0}+r\,e^{it})\,dt.\] O valor no centro é a <b>média</b> dos valores na circunferência.</div>
+<div class="box nota step"><span class="k">Justificação</span>Na fórmula integral de Cauchy, com \(\gamma(t)=z_0+r\,e^{it}\),
+\[f(z_0)=\frac1{2\pi i}\int_0^{2\pi}\frac{f(z_0+r\,e^{it})}{r\,e^{it}}\;i\,r\,e^{it}\,dt.\] Os fatores \(r\,e^{it}\) e \(i\) simplificam-se.</div>
+</div>
+<div>
+<div class="box erro step"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_0^{2\pi}\cos\left(1+2e^{it}\right)dt\).</div>
+<div class="box ex step"><span class="k">Passo 1: reconhecer \(f(z_0+r\,e^{it})\)</span>\(f(z)=\cos z\), \(\lr{z_0=1}\) e \(r=2\). A função \(\cos z\) é holomorfa em \(\C\).</div>
+<div class="box ex step"><span class="k">Passo 2: aplicar a propriedade</span>\[\int_0^{2\pi}\cos\left(1+2e^{it}\right)dt=2\pi\,f(\lr1)=2\pi\cos1\]</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="quadro-integrais" data-title="Quadro-resumo: calcular um integral ao longo de um caminho" data-sec="Fórmula integral de Cauchy" data-w="diag">
+<div class="wrap">
+  <h2>Quadro-resumo: calcular um integral ao longo de um caminho</h2>
+<div class="quadro esc" data-diag>
+<svg class="lig" aria-hidden="true"></svg>
+<div class="p1 perg" data-n="a"><b>1. Conhece-se uma primitiva \(F\) num aberto que contém \(\gamma\)?</b></div>
+<div class="r1 bom step" data-n="b" data-de="a" data-r="Sim"><b>Primitiva</b><span>\(\int_\gamma f=F(\text{fim})-F(\text{início})\)</span></div>
+<div class="p2 perg step" data-n="c" data-de="a" data-r="Não"><b>2. \(\gamma\) é fechado e \(f\) é holomorfa, exceto em alguns pontos?</b></div>
+<div class="r2 step" data-n="d" data-de="c" data-r="Não"><b>Definição</b><span>\(\int_\gamma f=\int_a^bf(\gamma(t))\,\gamma'(t)\,dt\)</span></div>
+<div class="p3 perg step" data-n="e" data-de="c" data-r="Sim"><b>3. Algum desses pontos está dentro de \(\gamma\)?</b></div>
+<div class="r3 bom step" data-n="f" data-de="e" data-r="Não"><b>Teorema de Cauchy</b><span>\(\int_\gamma f=0\)</span></div>
+<div class="r4 bom step" data-n="g" data-de="e" data-r="Sim"><b>Fórmula integral de Cauchy</b><span>\(\int_\gamma\frac{g(z)}{z-z_0}\,dz=2\pi i\,\Ind_\gamma(z_0)\,g(z_0)\), com frações simples se houver vários pontos.</span></div>
+</div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.7: RESUMO E TREINO -->
+<section class="slide secao" data-id="sec-resumo" data-title="Resumo e treino" data-sec="Resumo e treino">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.7</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 7 de 8</p>
+      <h1>Resumo e treino</h1>
+      <p class="lead">O essencial do tema em poucas linhas, cartões para testar a memória e exercícios para fazer sem ajuda.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="perguntas" data-title="Perguntas rápidas: integração complexa" data-sec="Resumo e treino" data-w="mcq" data-set="geral">
+<div class="wrap">
+  <h2>Perguntas rápidas: integração complexa</h2>
+<div class="panel">
+    <div class="qnum" data-out="n"></div>
+    <div class="enun" data-out="q" style="min-height:3.2em"></div>
+    <div class="qopts" data-out="opts"></div>
+    <div class="fb" data-out="fb"></div>
+    <div class="ctrl"><button class="btn" data-act="prev">Anterior</button><button class="btn primary" data-act="next">Pergunta seguinte</button><span class="mono small muted" data-out="score"></span></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="flashcards" data-title="Flashcards" data-sec="Resumo e treino" data-w="flash">
+<div class="wrap">
+  <h2>Flashcards</h2>
+<div class="ctrl" style="margin:-.4em 0 .5em"><span class="small muted">Clique num cartão para o virar.</span><button class="btn" data-act="flipall">Virar todos</button><button class="btn" data-act="shuffle">↻ Baralhar</button></div>
+  <div class="flashcards" data-out="cards">
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se parametriza o segmento de \(z_1\) para \(z_2\)?</div></div><div class="fc-b"><div>\(\gamma(t)=z_1+t(z_2-z_1)\), \(t\in[0,1]\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se parametriza uma circunferência?</div></div><div class="fc-b"><div>\(\gamma(t)=a+re^{it}\), \(t\in[0,2\pi]\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se calcula o comprimento de \(\gamma\)?</div></div><div class="fc-b"><div>\(L_\gamma=\displaystyle\int_a^b|\gamma'(t)|\,dt\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se define \(\displaystyle\int_\gamma f(z)\,dz\)?</div></div><div class="fc-b"><div>\(\displaystyle\int_a^bf(\gamma(t))\,\gamma'(t)\,dt\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto vale \(\displaystyle\int_{|z-a|=r}\frac{dz}{z-a}\)?</div></div><div class="fc-b"><div>\(2\pi i\), para qualquer raio \(r\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Quanto vale \(\displaystyle\int_{|z-a|=r}(z-a)^n\,dz\) com \(n\neq-1\)?</div></div><div class="fc-b"><div>\(0\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Como se majora \(\left|\displaystyle\int_\gamma f\right|\)?</div></div><div class="fc-b"><div>Por \(M\,L_\gamma\), se \(|f|\le M\) no caminho.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que muda se \(f\) tem primitiva \(F\)?</div></div><div class="fc-b"><div>\(\displaystyle\int_\gamma f=F(\text{fim})-F(\text{início})\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que diz o teorema de Cauchy?</div></div><div class="fc-b"><div>\(\displaystyle\int_\gamma f=0\) se \(f\) é holomorfa num aberto convexo e \(\gamma\) é fechado.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>O que conta o índice \(\Ind_\gamma(z_0)\)?</div></div><div class="fc-b"><div>As voltas de \(\gamma\) em torno de \(z_0\), com sinal.</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Qual é o índice de um ponto fora da curva fechada, no exterior?</div></div><div class="fc-b"><div>\(0\)</div></div></div></div>
+    <div class="flash" tabindex="0"><div class="in"><div class="fc-f"><div>Pela fórmula de Cauchy, quanto vale \(\displaystyle\int_\gamma\frac{f(z)}{z-z_0}\,dz\)?</div></div><div class="fc-b"><div>\(2\pi i\,\Ind_\gamma(z_0)\,f(z_0)\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="resumo" data-title="Resumo" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Resumo</h2>
+<div class="cols3">
+<div class="card" style="--c:var(--teal)"><h3>Caminhos</h3><p class="small">Segmento: \(z_1+t(z_2-z_1)\). Circunferência: \(a+re^{it}\). Comprimento: \(\int_a^b|\gamma'(t)|\,dt\).</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Definição</h3><p class="small">\(\int_\gamma f(z)\,dz=\int_a^bf(\gamma(t))\,\gamma'(t)\,dt\). Pode depender do caminho.</p></div>
+<div class="card" style="--c:var(--purple)"><h3>Primitivas</h3><p class="small">Se \(F'=f\), então \(\int_\gamma f=F(\text{fim})-F(\text{início})\). Num caminho fechado, o integral é \(0\).</p></div>
+<div class="card" style="--c:var(--green)"><h3>Teorema de Cauchy</h3><p class="small">\(f\) holomorfa num aberto convexo e \(\gamma\) fechado: \(\int_\gamma f=0\).</p></div>
+<div class="card" style="--c:var(--accent)"><h3>Índice</h3><p class="small">\(\Ind_\gamma(z_0)\) é o número de voltas de \(\gamma\) em torno de \(z_0\). É inteiro e é \(0\) no exterior.</p></div>
+<div class="card" style="--c:var(--blue)"><h3>Fórmula integral de Cauchy</h3><p class="small">\(\int_\gamma\frac{f(z)}{z-z_0}\,dz=2\pi i\,\Ind_\gamma(z_0)\,f(z_0)\). Com vários pontos, usam-se frações simples.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="para-casa" data-title="Para casa" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Para casa</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">1. Caminhos</span><div class="alineas"><span>a) Escreva um caminho para o segmento de \(1\) para \(4+4i\) e calcule o comprimento.</span><span>b) Calcule o comprimento de \(\gamma(t)=3e^{2it},\ t\in[0,\pi]\).</span></div></div>
+<div class="box erro"><span class="k">2. Definição de integral</span><div class="alineas"><span>a) \(\displaystyle\int_\gamma\Im z\,dz\), com \(\gamma(t)=e^{it},\ t\in[0,\pi]\)</span><span>b) \(\displaystyle\int_\gamma|z|^2\,dz\), no segmento de \(0\) para \(1+i\)</span></div></div>
+<div class="box erro"><span class="k">3. Primitivas</span>Calcule, para qualquer caminho com as extremidades indicadas:<div class="alineas"><span>a) \(\displaystyle\int_\gamma z^2\,dz\), de \(0\) para \(1+i\)</span><span>b) \(\displaystyle\int_\gamma\cos z\,dz\), de \(0\) para \(\pi+i\)</span><span>c) \(\displaystyle\int_\gamma e^{iz}\,dz\), de \(0\) para \(\pi\)</span></div></div>
+</div>
+<div>
+<div class="box erro"><span class="k">4. Teorema e fórmula integral de Cauchy</span><div class="alineas"><span>a) \(\displaystyle\int_{|z-2|=1}\frac{dz}z\)</span><span>b) \(\displaystyle\int_{|z|=1}\frac{z^2}{2z-1}\,dz\)</span><span>c) \(\displaystyle\int_{|z|=2}\frac{e^z}{z(z-1)}\,dz\)</span></div></div>
+<div class="box erro"><span class="k">5. Valor médio</span><div class="alineas"><span>a) \(\displaystyle\int_0^{2\pi}\left(1+3e^{it}\right)^2dt\)</span><span>b) \(\displaystyle\int_0^{2\pi}e^{e^{it}}\,dt\)</span></div></div>
+<div class="box nota solucoes step"><span class="k">Soluções (para confirmar)</span><ol class="small"><li>a) \(\gamma(t)=1+t(3+4i)\), \(t\in[0,1]\), e \(L_\gamma=5\); b) \(|\gamma'(t)|=6\) e \(L_\gamma=6\pi\).</li><li>a) \(\displaystyle\int_0^\pi i\,e^{it}\sen t\,dt=-\frac\pi2\); b) \(\displaystyle\int_0^12t^2(1+i)\,dt=\frac{2(1+i)}3\).</li><li>a) \(\frac{(1+i)^3}3=\frac{-2+2i}3\); b) \(\sen(\pi+i)=-i\senh1\); c) \(\frac{e^{i\pi}-1}i=2i\).</li><li>a) \(0\), porque \(0\) está fora do caminho; b) \(\frac12\cdot2\pi i\cdot\frac14=\frac{\pi i}4\); c) \(\frac1{z(z-1)}=\frac1{z-1}-\frac1z\), logo o integral é \(2\pi i\,(e-1)\).</li><li>a) \(2\pi\cdot1^2=2\pi\); b) \(2\pi e^0=2\pi\).</li></ol></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-exercicios" data-title="Mais exercícios" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">6. Índice</span>Seja \(\gamma(t)=1+2e^{-it},\ t\in[0,2\pi]\). Calcule \(\Ind_\gamma(0)\) e \(\Ind_\gamma(4)\).</div>
+<div class="box erro"><span class="k">7. Estimativa</span>Mostre que \(\displaystyle\left|\int_{|z|=3}\frac{dz}{z^2-1}\right|\le\frac{3\pi}4\).</div>
+<div class="box erro"><span class="k">8. Várias voltas</span>Seja \(\gamma(t)=4e^{2it},\ t\in[0,2\pi]\). Calcule \(\displaystyle\int_\gamma\frac{\cos z}{z-\pi}\,dz\).</div>
+</div>
+<div>
+<div class="box erro"><span class="k">9. Integral nulo</span>A função \(\dfrac1{z^2}\) não está definida em \(0\). Explique porque é que, mesmo assim, \(\displaystyle\int_{|z|=1}\frac{dz}{z^2}=0\).</div>
+<div class="box erro"><span class="k">10. Verdadeiro ou falso</span>Indique, justificando:<div class="alineas"><span>a) Se \(\int_\gamma f=0\) para um caminho fechado \(\gamma\), então \(f\) é holomorfa em todos os pontos dentro de \(\gamma\).</span><span>b) Se \(f\) é holomorfa em \(\C\), o integral de \(z_1\) para \(z_2\) não depende do caminho.</span><span>c) \(\displaystyle\int_{|z|=1}\conj z\,dz=0\), pelo teorema de Cauchy.</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="mais-solucoes" data-title="Mais exercícios: soluções" data-sec="Resumo e treino">
+<div class="wrap">
+  <h2>Mais exercícios: soluções</h2>
+<div class="box nota solucoes"><span class="k">Soluções (para confirmar)</span><ol start="6"><li>Centro \(1\), raio \(2\), uma volta no sentido negativo. \(|0-1|=1\lt 2\), logo \(\Ind_\gamma(0)=-1\). \(|4-1|=3\gt 2\), logo \(\Ind_\gamma(4)=0\).</li><li>\(L_\gamma=6\pi\). Se \(|z|=3\), \(|z^2-1|\ge9-1=8\), logo o integral é menor ou igual a \(\frac18\cdot6\pi=\frac{3\pi}4\) em módulo.</li><li>\(|\pi|\lt 4\) e \(\Ind_\gamma(\pi)=2\), logo o integral é \(2\pi i\cdot2\cdot\cos\pi=-4\pi i\).</li><li>Porque \(\frac1{z^2}\) tem a primitiva \(-\frac1z\) em \(\C\setminus\{0\}\), que contém o caminho, e o caminho é fechado.</li><li>a) Falso: \(\frac1{z^2}\) em \(|z|=1\). b) Verdadeiro: \(\C\) é convexo, logo \(f\) tem primitiva e o integral só depende das extremidades. c) Falso: \(\conj z\) não é holomorfa. Pela definição, \(\int_0^{2\pi}e^{-it}\,i\,e^{it}\,dt=2\pi i\).</li></ol></div>
+</div>
+</section>
+
+<!-- SECÇÃO 4.8: EXPLORAR EM CASA -->
+<section class="slide secao" data-id="explorar" data-title="Explorar em casa" data-sec="Explorar em casa">
+<div class="wrap">
+  <div class="sec-hero">
+    <p class="sec-num" aria-hidden="true">4.8</p>
+    <div>
+      <p class="kicker">Tema 4 · Secção 8 de 8</p>
+      <h1>Explorar em casa</h1>
+      <p class="lead">Para quem quer ver mais: deformar caminhos sem mudar o integral, a média numa circunferência e a demonstração da fórmula integral de Cauchy.</p>
+      <ol class="sec-list" data-out="seclist" aria-label="Diapositivos desta secção"></ol>
+      <div class="sec-track" data-out="sectrack"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="slide" data-id="deformar-caminhos" data-title="Interpretação geométrica: deformar um caminho" data-sec="Explorar em casa" data-w="homot">
+<div class="wrap">
+  <h2>Interpretação geométrica: deformar um caminho</h2>
+<div class="cols c46 mid"><div>
+<div class="box def"><span class="k">Caminhos homotópicos</span>Dois caminhos fechados são <b>homotópicos</b> em \(\Omega\) se é possível deformar um no outro de forma contínua, sem sair de \(\Omega\) e mantendo-os sempre fechados.</div>
+<div class="box teo step"><span class="k">Deformar não muda o integral</span>Se \(f\) é holomorfa em \(\Omega\) e \(\gamma_1\) e \(\gamma_2\) são homotópicos em \(\Omega\), então \(\displaystyle\int_{\gamma_1}f=\int_{\gamma_2}f\).</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>deformação</span><input type="range" data-in="s" min="0" max="1" step="0.01" value="0"><b data-out="vs"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span><span data-out="leg" style="display:block;min-height:4.4em"></span></div>
+</div><div><svg class="pl" viewBox="0 0 400 400" aria-label="Caminho fechado que se deforma à volta da origem"></svg><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="exemplo-elipse" data-title="Exemplo: integral ao longo de uma elipse" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Exemplo: integral ao longo de uma elipse</h2>
+<div class="cols">
+<div>
+<div class="box erro"><span class="k">Enunciado</span>Calcule \(\displaystyle\int_{\gamma_1}\frac{dz}z\), onde \(\gamma_1(t)=2\cos t+i\sen t\), com \(t\in[0,2\pi]\), é uma elipse.</div>
+<div class="box ex step"><span class="k">Passo 1: deformar a elipse</span>Para \(s\in[0,1]\), considere-se
+\[H(t,s)=(2-s)\cos t+i\sen t.\] Com \(s=0\) é a elipse. Com \(s=1\) é a circunferência \(\gamma_2(t)=e^{it}\).</div>
+<div class="box ex step"><span class="k">Passo 2: confirmar que são sempre caminhos fechados</span>\(H(0,s)=H(2\pi,s)=2-s\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: confirmar que nunca passa por \(0\)</span>Se \(H(t,s)=0\), então \(\sen t=0\) e \((2-s)\cos t=0\). Mas se \(\sen t=0\), então \(\cos t=\pm1\), e \(2-s\ge1\). É impossível.</div>
+<div class="box prop step"><span class="k">Conclusão</span>\(\frac1z\) é holomorfa em \(\C\setminus\{0\}\) e os dois caminhos são homotópicos em \(\C\setminus\{0\}\). Logo
+\[\int_{\gamma_1}\frac{dz}z=\int_{|z|=1}\frac{dz}z=2\pi i.\]</div>
+<div class="box nota step"><span class="k">Observação</span>Pela definição, o integral ao longo da elipse seria muito mais difícil de calcular.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-id="media-circunferencia" data-title="Interpretação geométrica: a média numa circunferência" data-sec="Explorar em casa" data-w="media">
+<div class="wrap">
+  <h2>Interpretação geométrica: a média numa circunferência</h2>
+<div class="cols c46 mid"><div>
+<div class="box ideia"><span class="k">O que se está a ver</span>À esquerda, \(16\) pontos numa circunferência de centro \(z_0\). À direita, os valores de \(f\) nesses pontos (azul), a sua média (cruz) e o valor no centro, \(\lr{f(z_0)}\).</div>
+<div class="seg" data-out="seg"></div>
+<div class="cursores"><label><span>raio \(r\)</span><input type="range" data-in="r" min="0.1" max="1.2" step="0.05" value="0.8"><b data-out="vr"></b></label></div>
+<div class="box nota"><span class="k">Como explorar</span><span data-out="leg" style="display:block;min-height:4.4em"></span></div>
+</div><div><div class="dois"><figure><figcaption>plano de \(z\) (arraste \(z_0\))</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Pontos numa circunferência de centro z0"></svg></figure><figure><figcaption>valores de \(f\)</figcaption><svg class="pl" viewBox="0 0 400 400" aria-label="Valores da função e a média"></svg></figure></div><div class="leituras" data-out="ro" style="justify-content:center"></div></div></div>
+</div>
+</section>
+
+<section class="slide" data-id="demo-formula-cauchy" data-title="Demonstração: fórmula integral de Cauchy" data-sec="Explorar em casa">
+<div class="wrap">
+  <h2>Demonstração: fórmula integral de Cauchy</h2>
+<div class="box erro"><span class="k">Objetivo</span>Se \(f\) é holomorfa num aberto convexo \(\Omega\) e \(\gamma\) é fechado em \(\Omega\), mostrar que \(\displaystyle\int_\gamma\frac{f(z)}{z-z_0}\,dz=2\pi i\,\Ind_\gamma(z_0)\,f(z_0)\).</div>
+<div class="cols">
+<div>
+<div class="box ex step"><span class="k">Passo 1: escolher uma função auxiliar</span>\[g(z)=\begin{cases}\dfrac{f(z)-f(z_0)}{z-z_0}&amp;\text{se }z\neq z_0\\[2mm]f'(z_0)&amp;\text{se }z=z_0\end{cases}\] \(g\) é contínua em \(\Omega\), por definição de derivada, e é holomorfa em \(\Omega\setminus\{z_0\}\).</div>
+<div class="box ex step"><span class="k">Passo 2: aplicar o teorema de Cauchy a \(g\)</span>Pode mostrar-se que o teorema de Cauchy continua válido quando a função é apenas contínua num dos pontos. Logo \(\displaystyle\int_\gamma g(z)\,dz=0\).</div>
+</div>
+<div>
+<div class="box ex step"><span class="k">Passo 3: separar o integral</span>Como \(\gamma\) não passa por \(z_0\),
+\[0=\int_\gamma\frac{f(z)-f(z_0)}{z-z_0}\,dz=\int_\gamma\frac{f(z)}{z-z_0}\,dz-f(z_0)\int_\gamma\frac{dz}{z-z_0}.\]</div>
+<div class="box ex step"><span class="k">Passo 4: reconhecer o índice</span>Por definição, \(\displaystyle\int_\gamma\frac{dz}{z-z_0}=2\pi i\,\Ind_\gamma(z_0)\).</div>
+<div class="box prop step"><span class="k">Conclusão</span>\[\int_\gamma\frac{f(z)}{z-z_0}\,dz=2\pi i\,\Ind_\gamma(z_0)\,f(z_0)\]</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script src="../../assets/js/slides.js"></script>
+<script>
+'use strict';
+/* perguntas rápidas: [enunciado, opções, índice da certa, explicação] */
+Object.assign(MCQS,{
+ geral:[
+  ["O caminho \\(\\gamma(t)=2+3e^{it}\\), com \\(t\\in[0,2\\pi]\\), é a circunferência…", ["de centro \\(2\\) e raio \\(3\\), no sentido positivo", "de centro \\(3\\) e raio \\(2\\), no sentido positivo", "de centro \\(2\\) e raio \\(3\\), no sentido negativo", "de centro \\(2i\\) e raio \\(3\\)"], 0, "\\(\\gamma(t)=a+re^{it}\\) com \\(a=2\\) e \\(r=3\\)."],
+  ["Um caminho para o segmento de \\(1\\) para \\(i\\) é, com \\(t\\in[0,1]\\), …", ["\\(\\gamma(t)=i+t(1-i)\\)", "\\(\\gamma(t)=1+ti\\)", "\\(\\gamma(t)=1+t(i-1)\\)", "\\(\\gamma(t)=t(1+i)\\)"], 2, "\\(\\gamma(0)=1\\) e \\(\\gamma(1)=1+i-1=i\\). A opção \\(i+t(1-i)\\) vai no sentido contrário."],
+  ["O comprimento de \\(\\gamma(t)=2e^{3it}\\), com \\(t\\in[0,\\pi]\\), é…", ["\\(2\\pi\\)", "\\(4\\pi\\)", "\\(6\\pi\\)", "\\(12\\pi\\)"], 2, "\\(|\\gamma'(t)|=|6i\\,e^{3it}|=6\\), logo \\(L_\\gamma=6\\pi\\)."],
+  ["\\(\\displaystyle\\int_{|z|=5}\\frac{dz}z\\) é igual a…", ["\\(0\\)", "\\(10\\pi i\\)", "\\(\\frac{2\\pi i}5\\)", "\\(2\\pi i\\)"], 3, "O resultado não depende do raio."],
+  ["\\(\\displaystyle\\int_{|z|=1}\\frac{dz}{z^2}\\) é igual a…", ["\\(0\\)", "\\(2\\pi i\\)", "\\(-2\\pi i\\)", "\\(4\\pi i\\)"], 0, "\\(\\int_{|z|=1}z^n\\,dz=0\\) para \\(n\\neq-1\\). Aqui \\(n=-2\\)."],
+  ["Para qualquer caminho \\(\\gamma\\) de \\(0\\) para \\(1+i\\), \\(\\displaystyle\\int_\\gamma2z\\,dz\\) é igual a…", ["\\(2+2i\\)", "\\(2i\\)", "\\(2\\)", "depende do caminho"], 1, "\\(F(z)=z^2\\) é uma primitiva, logo o integral é \\((1+i)^2-0=2i\\)."],
+  ["Se \\(\\displaystyle\\int_\\gamma f=3-i\\), então \\(\\displaystyle\\int_{-\\gamma}f\\) é igual a…", ["\\(3+i\\)", "\\(3-i\\)", "\\(-3+i\\)", "\\(\\frac1{3-i}\\)"], 2, "Trocar o sentido do caminho troca o sinal do integral."],
+  ["\\(\\displaystyle\\int_{|z|=1}\\frac{e^z}{z-2}\\,dz\\) é igual a…", ["\\(2\\pi i\\,e^2\\)", "\\(0\\)", "\\(2\\pi i\\)", "\\(\\pi i\\,e^2\\)"], 1, "O ponto \\(2\\) está fora do caminho: a função é holomorfa num disco que contém o caminho."],
+  ["\\(\\displaystyle\\int_{|z|=3}\\frac{\\cos z}z\\,dz\\) é igual a…", ["\\(0\\)", "\\(2\\pi\\)", "\\(2\\pi i\\)", "\\(-2\\pi i\\)"], 2, "Fórmula integral de Cauchy com \\(z_0=0\\): \\(2\\pi i\\cos0=2\\pi i\\)."],
+  ["Seja \\(\\gamma(t)=3e^{-2it}\\), com \\(t\\in[0,2\\pi]\\). O índice \\(\\Ind_\\gamma(1)\\) é…", ["\\(2\\)", "\\(-1\\)", "\\(0\\)", "\\(-2\\)"], 3, "São duas voltas no sentido negativo e \\(|1|\\lt 3\\)."]]});
+
+const COR={az:'var(--blue)',rx:'var(--purple)',tq:'var(--teal)',lr:'var(--accent)',cz:'var(--muted)',vd:'var(--green)',vm:'var(--red)'};
+const nz=m=>{let x=0;while(!x)x=rnd(2*m+1)-m;return x};
+const TR='stroke-dasharray:6 5;',CAM='fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round',CAMF='fill:none;stroke:var(--teal);stroke-width:2;opacity:.4';
+const c1=a=>a===1?'':a===-1?'-':String(a);
+const pp=t=>/^-?[0-9]+$|^-?[0-9]*i$/.test(t)&&t[0]!=='-'?t:'('+t+')';
+const raioT=r2=>r2===0?'0':raizT(r2);
+/* parcela a subtrair: parênteses só quando fazem falta */
+const ps=t=>/^\\frac/.test(t)||/^[0-9]*(i|\\sqrt\{[0-9]+\})?$/.test(t)?t:/^-\\frac/.test(t)?'\\left('+t+'\\right)':'('+t+')';
+const dif0=(b,a,w)=>gzero(a)?cT(w):cT(b)+'-'+ps(cT(a))+'='+cT(w);
+/* parcelas em t: coeficiente complexo e expoente */
+const pwt=n=>n===0?'':n===1?'t':'t^'+n;
+const polt=L=>gsT(L.map(([g,n])=>[g,pwt(n)]).sort((a,b)=>0));
+const eit=m=>m===0?'':'e^{'+(m===1?'':m===-1?'-':m)+'it}';
+const gmag=g=>g.re.n*g.re.n+g.im.n*g.im.n;/* inteiros de Gauss */
+
+/* ---------- capa: caminho à volta de um ponto ---------- */
+W.capa={init(s){const P=PlanoC($('svg.pl',s),[-2.6,2.6,-2.6,2.6],{noGrid:true}),z0=[.25,.2];let raf=0,t0=0;const g=t=>{const r=1.75+.32*Math.cos(3*t)+.16*Math.sin(2*t);return[r*Math.cos(t)+.1,r*Math.sin(t)*.92]};
+  P.curva(g,0,2*Math.PI,CAMF,160,P.base);[1,3,5].forEach(k=>P.seta(g,k*Math.PI/3+.2,COR.tq,P.base));
+  function draw(t){P.clear();const q=t%(2*Math.PI),p=g(q),A=u=>Math.atan2(g(u)[1]-z0[1],g(u)[0]-z0[0]),a0=A(0);let a=A(q);while(a<a0-1e-6)a+=2*Math.PI;P.curva(g,0,q||1e-3,CAM,120);P.seg(z0,p,'stroke:var(--accent);stroke-width:2.2;'+TR);P.seg(z0,g(0),'stroke:var(--muted);stroke-width:1.4;'+TR);arcoEm(P,z0,a0,a,34,'fill:none;stroke:var(--accent);stroke-width:3');
+    P.dot(z0,COR.lr,6);P.txt(z0,'z₀',COR.lr,-26,20);P.dot(p,COR.tq,7);P.txt([-2.6,2.6],'ângulo: '+fx((a-a0)*180/Math.PI,0)+'°',COR.lr,16,28)}
+  const loop=n=>{t0=t0||n;draw((n-t0)/900);raf=requestAnimationFrame(loop)};draw(2.2);
+  s._enter=()=>{if(!RM){cancelAnimationFrame(raf);t0=0;raf=requestAnimationFrame(loop)}};s._leave=()=>cancelAnimationFrame(raf)}};
+
+/* ---------- percorrer caminhos ---------- */
+W.cam4={init(s){const P=PlanoC($('svg.pl',s),[-3,3,-3,3],{marcas:1}),form=$('[data-out=form]',s),ro=$('[data-out=ro]',s);let k='seg',u=.3,stop=null;const pi=Math.PI;
+  const F={seg:[t=>C(-2+4*t,-1+3*t),t=>C(4,3),0,1,'\\(\\gamma(t)=-2-i+t\\,(4+3i),\\ t\\in[0,1]\\)',.3],
+    c1:[t=>cadd(C(.5,0),cpol(2,t)),t=>cpol(2,t+pi/2),0,2*pi,'\\(\\gamma(t)=\\frac12+2e^{it},\\ t\\in[0,2\\pi]\\)',.6],
+    c2:[t=>cadd(C(.5,0),cpol(2,2*t)),t=>cpol(4,2*t+pi/2),0,2*pi,'\\(\\gamma(t)=\\frac12+2e^{2it},\\ t\\in[0,2\\pi]\\)',.6],
+    cn:[t=>cadd(C(.5,0),cpol(2,-t)),t=>cpol(2,-t-pi/2),0,2*pi,'\\(\\gamma(t)=\\frac12+2e^{-it},\\ t\\in[0,2\\pi]\\)',.6],
+    sc:[t=>cpol(2,t),t=>cpol(2,t+pi/2),0,pi,'\\(\\gamma(t)=2e^{it},\\ t\\in[0,\\pi]\\)',.6]};
+  function draw(){const[g,dg,a,b,,e]=F[k],t=a+(b-a)*u,p=g(t),v=dg(t);P.clear();P.curva(g,a,b,CAMF,140);P.curva(g,a,Math.max(t,a+1e-4),CAM,140);P.arrow([p.re,p.im],[p.re+e*v.re,p.im+e*v.im],COR.lr,3);P.pt(g(a),COR.cz,5);P.rot(g(a),'início',COR.cz,k==='c1'||k==='c2'||k==='cn'||k==='sc'?10:-20,k==='seg'?22:20,null,'');P.pt(p,COR.tq,7);
+    ro.innerHTML=lerH('γ(t)',fC(p,2),'teal')+lerH('|γ′(t)|',fx(cabs(v),2),'accent')}
+  const c=cursor(s,'t',x=>{u=x;draw()},x=>{const[,,a,b]=F[k];return fx(a+(b-a)*x,2)});
+  segBtns($('[data-out=seg]',s),[['seg','Segmento'],['c1','Circunferência'],['c2','Duas voltas'],['cn','Sentido negativo'],['sc','Meia volta']],x=>{stop&&stop();k=x;setTeX(form,F[k][4]);c.f()},'seg');setTeX(form,F.seg[4]);c.f();
+  $('[data-act=play]',s).addEventListener('click',()=>{stop&&stop();stop=animate(k==='seg'?2200:4200,q=>c.set(q))});s._leave=()=>stop&&stop()}};
+const seta2=(P,a,b,col)=>P.seta(t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],.55,col);
+FIGS.quadrado=v=>{const P=PlanoC(v,[-2,2,-2,2],{}),Z=[[1.2,-1.2],[1.2,1.2],[-1.2,1.2],[-1.2,-1.2]],L=[[1.2,0,12,5,'γ₁'],[0,1.2,-6,-12,'γ₂'],[-1.2,0,-32,5,'γ₃'],[0,-1.2,-6,24,'γ₄']];Z.forEach((z,k)=>{const w=Z[(k+1)%4];P.seg(z,w,'stroke:var(--teal);stroke-width:3.2;stroke-linecap:round');seta2(P,z,w,COR.tq)});Z.forEach(z=>P.dot(z,COR.lr,6));L.forEach(([x,y,dx,dy,t])=>P.txt([x,y],t,COR.tq,dx,dy))};
+/* ---------- exercícios: caminhos e comprimentos ---------- */
+const GW=[[3,4],[4,3],[1,1],[2,-1],[-3,4],[4,-3],[2,2],[1,-2],[0,2],[-2,0],[3,0],[0,-3],[1,3],[-1,1],[2,1],[6,8]];
+W.expar4={init(s){exAleat(s,[['seg','Segmento'],['cir','Circunferência'],['com','Outros caminhos']],t=>{
+  if(t==='seg'){const a=G(rnd(7)-3,rnd(5)-2),[p,q]=pick(GW),w=G(p,q),b=gadd(a,w),r2=p*p+q*q;
+    return{en:TX`Escreva um caminho para o segmento de \(${cT(a)}\) para \(${cT(b)}\) e calcule o comprimento.`,
+      h:XS('1. Diferença das extremidades',TX`\[${dif0(b,a,w)}\]`)+XS('2. Caminho',TX`\[\gamma(t)=${gsT([[a,''],[w,'\\,t']])},\ t\in[0,1]\] Verificação: \(\gamma(0)=${cT(a)}\) e \(\gamma(1)=${cT(b)}\).`)
+       +XS('3. Derivada',TX`\(\gamma'(t)=${cT(w)}\), logo \(|\gamma'(t)|=${p&&q?TX`\sqrt{${pn(p)}^2+${pn(q)}^2}=${raizT(r2)}`:raizT(r2)}\).`)+XS('4. Comprimento',TX`\[L_\gamma=\int_0^1${raizT(r2)}\,dt=${raizT(r2)}\]`,true)}}
+  if(t==='cir'){const a=G(rnd(5)-2,rnd(5)-2),r=1+rnd(5),m=pick(['p','n','2','3','s']),k=m==='n'?-1:1,n=m==='2'?2:m==='3'?3:1,fim=m==='s'?'\\pi':(2*n)+'\\pi',at=gzero(a)?'':cT(a)+'+',rt=r===1?'':r;
+    const tx={p:'uma vez no sentido positivo',n:'uma vez no sentido negativo','2':'duas vezes no sentido positivo','3':'três vezes no sentido positivo',s:'só na metade de cima, no sentido positivo'}[m];
+    return{en:TX`Escreva um caminho para a circunferência de centro \(${cT(a)}\) e raio \(${r}\), percorrida ${tx}. Calcule o comprimento do caminho.`,
+      h:XS('1. Caminho',TX`\[\gamma(t)=${at}${rt}${eit(k)},\ t\in[0,${fim}]\] ${m==='n'?'O sinal menos no expoente inverte o sentido.':m==='s'?'Na metade de cima, o ângulo vai de \\(0\\) a \\(\\pi\\).':n>1?'Cada volta corresponde a \\(2\\pi\\).':'O ângulo vai de \\(0\\) a \\(2\\pi\\).'}`)
+       +XS('2. Derivada',TX`\[\gamma'(t)=${k<0?'-':''}${rt}i\,${eit(k)},\qquad|\gamma'(t)|=${r}\]`)+XS('3. Comprimento',TX`\[L_\gamma=\int_0^{${fim}}${r}\,dt=${piT(G(m==='s'?r:2*n*r))}\]`,true)}}
+  const q=rnd(3);
+  if(q===0){const k=1+rnd(3),[s2,st,val]=pick([[5,'\\sqrt5',19],[12,'2\\sqrt3',56]]),T=k===1?st:s2===5?'\\frac{\\sqrt5}{'+k+'}':k===2?'\\sqrt3':'\\frac{2\\sqrt3}{3}',kk=k===1?'':k,R=k===1?'4+t^2':'4+'+k*k+'t^2';
+    return{en:TX`Calcule o comprimento de \(\gamma(t)=t^2${eit(k)},\ t\in[0,${T}]\).`,
+      h:XS('1. Derivar e pôr em evidência',TX`\[\gamma'(t)=2t\,${eit(k)}+t^2\cdot${kk}i\,${eit(k)}=t\,(2+${kk}it)\,${eit(k)}\]`)+XS('2. Módulo',TX`Como \(|${eit(k)}|=1\) e \(t\ge0\), \[|\gamma'(t)|=t\,|2+${kk}it|=t\sqrt{${R}}.\]`)
+       +XS('3. Integrar',TX`\[L_\gamma=\int_0^{${T}}t\sqrt{${R}}\,dt=\left[\frac{(${R})^{3/2}}{${3*k*k}}\right]_0^{${T}}=\frac{${s2===5?27:64}-8}{${3*k*k}}=${qT(Q(val,3*k*k))}\]`,true)}}
+  if(q===1){const a=G(rnd(5)-2,rnd(3)-1),r=1+rnd(4),k=2+rnd(3),[n,d]=pick([[1,1],[1,2],[2,1],[3,2]]),T=angT(n,d),L=Q(r*k*n,d);
+    return{en:TX`Calcule o comprimento de \(\gamma(t)=${gzero(a)?'':cT(a)+'+'}${r===1?'':r}${eit(k)},\ t\in[0,${T}]\).`,
+      h:XS('1. Derivada',TX`\[\gamma'(t)=${r*k}i\,${eit(k)}\]`)+XS('2. Módulo',TX`Como \(|i|=1\) e \(|${eit(k)}|=1\), \(|\gamma'(t)|=${r*k}\).`)+XS('3. Integrar',TX`\[L_\gamma=\int_0^{${T}}${r*k}\,dt=${piT(G(L))}\]`,true)}}
+  const [p,w]=pick([[3,4],[4,3],[-3,4],[4,-3],[5,12],[6,8]]),m=2+rnd(2),T=1+rnd(2),R=Math.round(Math.hypot(p,w)),z1=G(rnd(5)-2,rnd(3)-1);
+  return{en:TX`Calcule o comprimento de \(\gamma(t)=${gsT([[z1,''],[G(p,w),'\\,t^'+m]])},\ t\in[0,${T}]\).`,
+    h:XS('1. Derivada',TX`\[\gamma'(t)=${m}(${giT(p,w)})\,${pw(m-1)}\]`)+XS('2. Módulo',TX`Como \(t\ge0\), \[|\gamma'(t)|=${m}\,|${giT(p,w)}|\,${pw(m-1)}=${m*R}${pw(m-1)}.\]`)+XS('3. Integrar',TX`\[L_\gamma=\int_0^{${T}}${m*R}${pw(m-1)}\,dt=\left[${R}t^${m}\right]_0^{${T}}=${R*Math.pow(T,m)}\]`,true)}})}};
+const pw=n=>n===1?'t':'t^'+n;
+
+/* ---------- integral como soma ---------- */
+FIGS.doiscam=v=>{const P=PlanoC(v,[-.6,1.8,-.6,1.8],{marcas:1});P.seg([0,0],[1,1],'stroke:var(--muted);stroke-width:2.4;'+TR);P.seg([0,0],[1,0],'stroke:var(--teal);stroke-width:3.6');P.seg([1,0],[1,1],'stroke:var(--teal);stroke-width:3.6');seta2(P,[0,0],[1,0],COR.tq);seta2(P,[1,0],[1,1],COR.tq);P.dot([0,0],COR.lr,6);P.dot([1,1],COR.lr,6);P.txt([.5,0],'γ₁',COR.tq,-6,30);P.txt([1,.5],'γ₂',COR.tq,14,4);P.txt([.5,.5],'segmento direto',COR.cz,-118,-8,null,'');P.txt([1,1],'1+i',COR.lr,10,-8)};
+W.soma={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-.6,1.8,-.6,1.8],{marcas:1}),R=PlanoC(v[1],[-1,2,-1.2,1.8],{marcas:1}),ro=$('[data-out=ro]',s),leg=$('[data-out=leg]',s);let f='c',c='d',N=8;
+  const F={c:z=>C(z.re,-z.im),i:z=>z,r:z=>C(z.re)},K={d:[[0,0],[1,1]],b:[[0,0],[1,0],[1,1]],e:[[0,0],[0,1],[1,1]]};
+  const V={cd:C(1),cb:C(1,1),ce:C(1,-1),id:C(0,1),ib:C(0,1),ie:C(0,1),rd:C(.5,.5),rb:C(.5,1),re:C(.5)};
+  const L={c:'\\(\\conj z\\): o resultado muda com o caminho (\\(1\\), \\(1+i\\) ou \\(1-i\\)).',i:'\\(z\\): os três caminhos dão o mesmo resultado, \\(i\\). A função \\(z\\) é holomorfa.',r:'\\(\\Re z\\): o resultado muda com o caminho. Esta função não é holomorfa.'};
+  function draw(){const k=K[c],n=k.length-1,m=Math.max(1,Math.round(N/n)),Z=[];for(let j=0;j<n;j++)for(let q=0;q<m;q++)Z.push([k[j][0]+(k[j+1][0]-k[j][0])*q/m,k[j][1]+(k[j+1][1]-k[j][1])*q/m]);Z.push(k[n]);P.clear();R.clear();P.path(k,CAMF);let S0=C(0);
+    for(let j=0;j+1<Z.length;j++){const a=Z[j],b=Z[j+1],d=C(b[0]-a[0],b[1]-a[1]),w=cmul(F[f](C(a[0],a[1])),d),S1=cadd(S0,w);P.arrow(a,b,COR.tq,2.4);if(cabs(w)>1e-9){if(cabs(w)*R.U>7)R.arrow([S0.re,S0.im],[S1.re,S1.im],COR.az,2.4);else R.seg([S0.re,S0.im],[S1.re,S1.im],'stroke:var(--blue);stroke-width:2.4')}S0=S1}
+    if(Z.length<24)Z.forEach(z=>P.dot(z,COR.tq,3.6));const x=V[f+c];R.circ(x,.07,'fill:none;stroke:var(--accent);stroke-width:2.6');R.pt(S0,COR.az,4);R.rot(x,'integral',COR.lr,12,-10,null,'');
+    ro.innerHTML=lerH('soma',fC(S0,2),'blue')+lerH('integral',fC(x,2),'accent')}
+  cursor(s,'n',x=>{N=x;draw()},x=>String(x)).f();
+  segBtns($('[data-out=segf]',s),[['c','\\(\\conj z\\)'],['i','\\(z\\)'],['r','\\(\\Re z\\)']],x=>{f=x;setTeX(leg,'Aumente \\(N\\): a soma aproxima-se do integral. '+L[f]);draw()},'c');segBtns($('[data-out=segc]',s),[['d','direto'],['b','por \\(1\\)'],['e','por \\(i\\)']],x=>{c=x;draw()},'d');setTeX(leg,'Aumente \\(N\\): a soma aproxima-se do integral. '+L.c);draw()}};
+W.potint={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-2,2,-2,2],{marcas:1}),R=PlanoC(v[1],[-4,4,-1.2,6.8],{marcas:2}),ro=$('[data-out=ro]',s);let n=-1,r=1,t=4.2,stop=null;
+  const S1=q=>n===-1?C(0,q):(()=>{const m=n+1,k=Math.pow(r,m)/m,w=cis(m*q);return C(k*(w.re-1),k*w.im)})();
+  function draw(){P.clear();R.clear();P.circ([0,0],r,CAMF);P.curva(q=>cpol(r,q),0,Math.max(t,1e-3),CAM,120);const z=cpol(r,t);P.arrow([0,0],[z.re,z.im],COR.cz,1.6);P.pt(z,COR.tq,7);P.dot([0,0],COR.lr,5);
+    R.dot([0,2*Math.PI],COR.lr,4);R.txt([0,2*Math.PI],'2πi',COR.lr,10,5);R.curva(S1,0,Math.max(t,1e-3),'fill:none;stroke:var(--blue);stroke-width:3',160);R.pt(S1(t),COR.az,7);ro.innerHTML=lerH('integral até t',fC(S1(t),2),'blue')}
+  cursor(s,'n',x=>{n=x;draw()},x=>String(x).replace('-','−')).f();cursor(s,'r',x=>{r=x;draw()},x=>fx(x,1)).f();const c=cursor(s,'t',x=>{t=x;draw()},x=>fx(x,2));c.f();
+  $('[data-act=play]',s).addEventListener('click',()=>{stop&&stop();stop=animate(4500,u=>{c.el.value=2*Math.PI*u;t=2*Math.PI*u;$('[data-out=vt]',s).textContent=fx(t,2);draw()})});s._leave=()=>stop&&stop()}};
+
+/* ---------- exercícios: integrais pela definição ---------- */
+const lin=(a,w)=>polt([[a,0],[w,1]]);
+W.exint={init(s){exAleat(s,[['seg','Segmento'],['cir','Circunferência']],t=>{
+  if(t==='seg'){const[p,q]=pick(GW.slice(0,15)),w=G(p,q),f=pick(['c','r','i','m','q']),a=f==='m'||f==='q'?G(0):G(rnd(4)-1,rnd(3)-1),b=gadd(a,w);
+    let P;/* f(γ(t)) = Σ c t^k */
+    if(f==='c')P=[[gconj(a),0],[gconj(w),1]];else if(f==='r')P=[[G(a.re),0],[G(w.re),1]];else if(f==='i')P=[[G(a.im),0],[G(w.im),1]];else if(f==='m')P=[[G(p*p+q*q),2]];else P=[[gmul(w,w),2]];
+    if(P.every(x=>gzero(x[0])))return null;const ft={c:'\\conj z',r:'\\Re z',i:'\\Im z',m:'|z|^2',q:'z^2'}[f],sub={c:TX`\conj{\gamma(t)}`,r:TX`\Re\gamma(t)`,i:TX`\Im\gamma(t)`,m:TX`|\gamma(t)|^2`,q:TX`\gamma(t)^2`}[f];
+    const Pt=polt(P),T2=P.map(([c,k])=>[gmul(c,w),k]),V=T2.reduce((r,[c,k])=>gadd(r,gscale(c,Q(1,k+1))),G(0)),simp=/[+-]/.test(Pt.slice(1))?'('+Pt+')':Pt;
+    const Fp=polt(T2.map(([c,k])=>[gscale(c,Q(1,k+1)),k+1]).filter(x=>!gzero(x[0])).sort((x,y)=>x[1]-y[1]));
+    return{en:TX`Calcule \(\displaystyle\int_\gamma ${ft}\,dz\), onde \(\gamma\) é o segmento de \(${cT(a)}\) para \(${cT(b)}\).`,
+      h:XS('1. Parametrizar e derivar',TX`\(\gamma(t)=${lin(a,w)},\ t\in[0,1]\) <br>\(\gamma'(t)=${cT(w)}\)`)+XS('2. Calcular \\(f(\\gamma(t))\\)',TX`\[${sub}=${Pt}\]`)
+       +XS('3. Substituir',TX`\[\int_\gamma ${ft}\,dz=\int_0^1${simp}\,${pp(cT(w))}\,dt=\int_0^1${T2.filter(x=>!gzero(x[0])).length>1||polt(T2)[0]==='-'?'\\left('+polt(T2)+'\\right)':polt(T2)}\,dt\]`)
+       +XS('4. Integrar',TX`\[\int_\gamma ${ft}\,dz=\left[${Fp}\right]_0^1=${cT(V)}\]`,true)}}
+  const r=1+rnd(3),sem=Math.random()<.45,R2=r*r,k0=pick(['c','r','i','m','n','c2','z']);
+  const D={c:['\\conj z',[[G(r),-1]],TX`${r===1?'':r}e^{-it}`],r:['\\Re z',[[G(Q(r,2)),1],[G(Q(r,2)),-1]],TX`${r===1?'':r}\cos t=${r===2?'':r===1?'\\frac12':'\\frac{'+r+'}2'}\left(e^{it}+e^{-it}\right)`],i:['\\Im z',[[G(0,Q(-r,2)),1],[G(0,Q(r,2)),-1]],TX`${r===1?'':r}\sen t=\frac{${r}}{2i}\left(e^{it}-e^{-it}\right)`],
+    m:['|z|',[[G(r),0]],String(r)],n:['\\frac1z',[[G(Q(1,r)),-1]],TX`${r===1?'':'\\frac1{'+r+'}'}e^{-it}`],c2:['\\conj z^{\\,2}',[[G(R2),-2]],TX`${R2===1?'':R2}e^{-2it}`],z:['z\\,\\conj z',[[G(R2),0]],String(R2)]}[k0];
+  const[ft,Cf,sub]=D,I=Cf.map(([c,k])=>[gmul(c,G(0,r)),k+1]).sort((a,b)=>b[1]-a[1]),It=gsT(I.map(([c,m])=>[c,(m===0||cT(c).endsWith('i')&&!cT(c).includes('frac')?'':'')+eit(m)])),fim=sem?'\\pi':'2\\pi';
+  let pi0=G(0),rac=G(0);I.forEach(([c,m])=>{if(m===0)pi0=gscale(c,sem?1:2);else if(sem&&m%2)rac=gadd(rac,gmul(c,G(0,Q(2,m))))});
+  const val=(gzero(rac)?'':cT(rac))+(gzero(pi0)?'':(gzero(rac)||piT(pi0)[0]==='-'?'':'+')+piT(pi0))||'0',rt=r===1?'':r;
+  const ms=[...new Set(I.map(x=>x[1]).filter(m=>m))],nota=ms.length?(sem?ms.map(m=>TX`\(\int_0^\pi${eit(m)}\,dt=\left[\frac{${eit(m)}}{${m===1?'':m===-1?'-':m}i}\right]_0^\pi=${m%2?cT(G(0,Q(2,m))):'0'}\)`).join('<br>'):ms.map(m=>TX`\(\int_0^{2\pi}${eit(m)}\,dt=0\)`).join(' e '))+(I.length>ms.length?TX`<br>\(\int_0^{${fim}}1\,dt=${fim}\)`:''):TX`A função a integrar é constante.`;
+  return{en:TX`Calcule \(\displaystyle\int_\gamma ${ft}\,dz\), onde \(\gamma(t)=${rt}e^{it},\ t\in[0,${fim}]\).`,
+    h:XS('1. Derivar',TX`\[\gamma'(t)=${rt}i\,e^{it}\]`)+XS('2. Calcular \\(f(\\gamma(t))\\)',TX`Com \(z=${rt}e^{it}\): \[${ft.replace(/\\frac1z/,'\\frac1z')}=${sub}\]`)
+     +XS('3. Substituir',TX`\[\int_\gamma ${ft}\,dz=\int_0^{${fim}}${I.length>1?'\\left('+It+'\\right)':It}\,dt\]`)+XS('4. Integrar cada parcela',nota)
+     +XS('5. Resultado',TX`\[\int_\gamma ${ft}\,dz=${val}\]`,true)}})}};
+
+/* ---------- exercícios: primitivas ---------- */
+W.exprim={init(s){exAleat(s,[['pol','Polinómio'],['ele','Exponencial e trigonométricas'],['log','Logaritmo']],t=>{
+  if(t==='pol'){const a=pick([1,-1,2,3,-3,6]),b=pick([0,2,-2,4,1,-1,-4]),c=rnd(7)-3,n=pick([2,2,3]),A=n===2?a:pick([1,4,-4,2]),k=rnd(5);let z1,z2,cam;
+    if(k===0){z1=G(rnd(3)-1,rnd(2));z2=pick([G(1,1),G(0,2),G(2,1),G(1,-1),G(2,0),G(-1,1)]);if(cT(z1)===cT(z2))return null;cam=TX`para qualquer caminho \(\gamma\) de \(${cT(z1)}\) para \(${cT(z2)}\)`}
+    else if(k===1){const T=1+rnd(2);z1=G(0);z2=G(T,T*T);cam=TX`com \(\gamma(t)=t+it^2,\ t\in[0,${T}]\)`}
+    else if(k===2){const r=1+rnd(2);z1=G(r);z2=G(-r);cam=TX`com \(\gamma(t)=${r===1?'':r}e^{it},\ t\in[0,\pi]\)`}
+    else if(k===3){const r=1+rnd(2);z1=G(r);z2=G(0,r);cam=TX`com \(\gamma(t)=${r===1?'':r}e^{it},\ t\in[0,\frac{\pi}{2}]\)`}
+    else{const r=1+rnd(3);z1=G(1+r);z2=G(1+r);cam=TX`com \(\gamma(t)=1+${r===1?'':r}e^{it},\ t\in[0,2\pi]\)`}
+    const f=[[G(A),'z^'+n],[G(b),'z'],[G(c),'']],F=[[G(Q(A,n+1)),'z^'+(n+1)],[G(Q(b,2)),'z^2'],[G(c),'z']],ft=gsT(f),Ft=gsT(F),ev=z=>{let z2_=gmul(z,z),h=gmul(z2_,z);if(n===3)h=gmul(h,z);return gadd(gadd(gscale(h,Q(A,n+1)),gscale(z2_,Q(b,2))),gscale(z,c))},v1=ev(z1),v2=ev(z2),fe=k===4;
+    return{en:TX`Calcule \(\displaystyle\int_\gamma${b||c||A<0?'('+ft+')':ft}\,dz\), ${cam}.`,
+      h:XS('1. Encontrar uma primitiva',TX`\(f(z)=${ft}\) tem em \(\C\) a primitiva \[F(z)=${Ft}.\]`)+XS('2. Extremidades',fe?TX`\(\gamma(0)=${cT(z1)}\) e \(\gamma(2\pi)=${cT(z2)}\): o caminho é fechado.`:k===0?TX`Início em \(${cT(z1)}\) e fim em \(${cT(z2)}\).`:TX`\(\gamma\) começa em \(${cT(z1)}\) e acaba em \(${cT(z2)}\).`)
+       +(fe?XS('3. Resultado',TX`\[\int_\gamma${b||c||A<0?'('+ft+')':ft}\,dz=F(${cT(z2)})-F(${cT(z1)})=0\]`,true):XS('3. Calcular',TX`\[F(${cT(z2)})=${cT(v2)},\qquad F(${cT(z1)})=${cT(v1)}\]`)+XS('4. Resultado',TX`\[\int_\gamma${b||c||A<0?'('+ft+')':ft}\,dz=${cT(v2)}${gzero(v1)?'-0':'-'+ps(cT(v1))}=${cT(gsub(v2,v1))}\]`,true))}}
+  if(t==='ele'){const q=rnd(5);
+    if(q===0){const k=pick([1,2,3,-1,-2]),[n,d,v,vt]=pick([[1,1,G(-1),'-1'],[1,2,G(0,1),'i'],[-1,2,G(0,-1),'-i']]),e=Q(n,d*k),z2=piT(G(Q(0),e)),V=gscale(gsub(v,G(1)),Q(1,k)),kz=c1(k)+'z';
+      return{en:TX`Calcule \(\displaystyle\int_\gamma e^{${kz}}\,dz\), para qualquer caminho \(\gamma\) de \(0\) para \(${z2}\).`,h:XS('1. Encontrar uma primitiva',TX`\(f(z)=e^{${kz}}\) tem a primitiva \[F(z)=${k===1?'e^z':k===-1?'-e^{-z}':k<0?TX`-\frac{e^{${kz}}}{${-k}}`:TX`\frac{e^{${kz}}}{${k}}`}.\]`)
+        +XS('2. Valor da exponencial no fim',TX`\[e^{${c1(k)==='-'?'-':c1(k)}${k===1||k===-1?z2:'\\cdot '+pp(z2).replace(/^\((\\frac.*)\)$/,'$1')}}=e^{${angE(n,d).replace(/^(-?)i/,'$1i')}}=${vt}\]`)+XS('3. Resultado',TX`\[\int_\gamma e^{${kz}}\,dz=${k===1?'':k===-1?'-':k<0?'-\\frac1{'+-k+'}':'\\frac1{'+k+'}'}(${vt}-1)=${cT(V)}\]`,true)}}
+    if(q===1){const k=1+rnd(4),se=Math.random()<.5,kz=k===1?' z':'('+k+'z)',e=se?angT(1,k):angT(1,2*k);/* ∫sen(kz) de 0 a π/k = 2/k; ∫cos(kz) de 0 a π/(2k) = 1/k */
+      return{en:TX`Calcule \(\displaystyle\int_\gamma${se?'\\sen':'\\cos'}${kz}\,dz\), para qualquer caminho \(\gamma\) de \(0\) para \(${e}\).`,h:XS('1. Encontrar uma primitiva',TX`\(f(z)=${se?'\\sen':'\\cos'}${kz}\) tem a primitiva \[F(z)=${se?'-':''}${k===1?(se?'\\cos z':'\\sen z'):TX`\frac{${se?'\\cos':'\\sen'}${kz}}{${k}}`}.\]`)
+        +XS('2. Valores nas extremidades',se?TX`\[\cos\pi=-1,\qquad\cos0=1\]`:TX`\[\sen\frac{\pi}{2}=1,\qquad\sen0=0\]`)+XS('3. Resultado',TX`\[\int_\gamma${se?'\\sen':'\\cos'}${kz}\,dz=${se?(k===1?'-(-1)+1':TX`-\frac{-1}{${k}}+\frac1{${k}}`):(k===1?'1-0':TX`\frac1{${k}}-0`)}=${qT(Q(se?2:1,k))}\]`,true)}}
+    if(q===2){const m=pick([1,2,-1]),kk=pick([1,2,3]),e=m===1?'i':m===2?'2i':'-i',ex=-m*m*kk,kz=kk===1?'':kk;
+      return{en:TX`Calcule \(\displaystyle\int_\gamma z\,e^{${kz}z^2}\,dz\), para qualquer caminho \(\gamma\) de \(0\) para \(${e}\).`,h:XS('1. Encontrar uma primitiva',TX`A derivada de \(${kz}z^2\) é \(${2*kk}z\), logo \(f(z)=z\,e^{${kz}z^2}\) tem a primitiva \[F(z)=\frac{e^{${kz}z^2}}{${2*kk}}.\]`)
+        +XS('2. Valores nas extremidades',TX`\((${e})^2=${-m*m}\), logo \(F(${e})=\frac{e^{${ex}}}{${2*kk}}\) e \(F(0)=\frac1{${2*kk}}\).`)+XS('3. Resultado',TX`\[\int_\gamma z\,e^{${kz}z^2}\,dz=\frac{e^{${ex}}-1}{${2*kk}}\]`,true)}}
+    if(q===3){const m=1+rnd(3),mi=m===1?'i':m+'i',ms=m===1?'1':String(m),co=Math.random()<.5;
+      return{en:TX`Calcule \(\displaystyle\int_\gamma${co?'\\cos':'\\sen'} z\,dz\), para qualquer caminho \(\gamma\) de \(0\) para \(${mi}\).`,h:XS('1. Encontrar uma primitiva',TX`\(f(z)=${co?'\\cos z':'\\sen z'}\) tem a primitiva \(F(z)=${co?'\\sen z':'-\\cos z'}\).`)
+        +XS('2. Usar as funções hiperbólicas',co?TX`\[\sen(${mi})=i\senh ${ms},\qquad\sen0=0\]`:TX`\[\cos(${mi})=\cosh ${ms},\qquad\cos0=1\]`)+XS('3. Resultado',co?TX`\[\int_\gamma\cos z\,dz=i\senh ${ms}\]`:TX`\[\int_\gamma\sen z\,dz=-\cosh ${ms}+1=1-\cosh ${ms}\]`,true)}}
+    const n=2+rnd(3),r=1+rnd(2),z2=pick([G(0,1),G(0,-1),G(-1),G(0,2)]),p=(z,m)=>{let w=G(1);for(let i=0;i<m;i++)w=gmul(w,z);return w},v=gscale(gdiv(G(1),p(z2,n-1)),Q(-1,n-1)),v1=G(Q(-1,(n-1)*Math.pow(r,n-1)));
+    return{en:TX`Calcule \(\displaystyle\int_\gamma\frac{dz}{z^${n}}\), para qualquer caminho \(\gamma\) de \(${r}\) para \(${cT(z2)}\) que não passe por \(0\).`,h:XS('1. Encontrar uma primitiva',TX`\(f(z)=z^{-${n}}\) tem em \(\C\setminus\{0\}\) a primitiva \[F(z)=-\frac1{${n===2?'z':TX`${n-1}z^${n-1}`}}.\]`)
+      +XS('2. Valores nas extremidades',TX`\[F(${cT(z2)})=${cT(v)},\qquad F(${r})=${cT(v1)}\]`)+XS('3. Resultado',TX`\[\int_\gamma\frac{dz}{z^${n}}=${cT(v)}-\left(${cT(v1)}\right)=${cT(gsub(v,v1))}\]`,true)}}
+  const n=pick([2,3,4,6,8,9,-2,-3,-4,-6,-8,-9]),w=notavel(n,1+rnd(2)),r=1+rnd(2),c=pick([1,1,2,3,-1]),ln=(()=>{const q=Q(w.r2,r*r);if(q.n===q.d)return'0';const a=Math.round(Math.sqrt(w.r2));if(a*a===w.r2)return '\\ln'+(a%r===0?a/r:TX`\frac{${a/gcd(a,r)}}{${r/gcd(a,r)}}`);return TX`\frac12\ln${q.d===1?q.n:TX`\frac{${q.n}}{${q.d}}`}`})();
+  const v=(ln==='0'?'':ln)+(piT(G(Q(0),Q(w.n,12)))[0]==='-'||ln==='0'?'':'+')+piT(G(Q(0),Q(w.n,12)));
+  return{en:TX`Calcule \(\displaystyle\int_\gamma\frac{${c===1?'dz':c+'\\,dz'}}z\), para qualquer caminho \(\gamma\) de \(${r}\) para \(${w.z}\) em \(\C\setminus\R_0^-\).`,
+    h:XS('1. Encontrar uma primitiva',TX`Em \(\C\setminus\R_0^-\), \(\frac{${c}}z\) tem a primitiva \(F(z)=${c1(c)}${c===1||c===-1?'':'\\,'}\Log z\).`)+XS('2. Logaritmo no fim',TX`\(|${w.z}|=${w.rT}\) e \(\Arg(${w.z})=${w.aT}\), logo \[\Log(${w.z})=${w.rT==='1'?'':TX`\ln${w.rT}`}${piT(G(Q(0),Q(w.n,12)))[0]==='-'||w.rT==='1'?'':'+'}${piT(G(Q(0),Q(w.n,12)))}.\]`)
+     +XS('3. Logaritmo no início',r===1?TX`\(\Log1=0\)`:TX`\(\Log${r}=\ln${r}\)`)+XS('4. Resultado',TX`\[\int_\gamma\frac{${c===1?'dz':c+'\\,dz'}}z=${c===1?'':c1(c)==='-'?'-':c}${c===1?v:TX`\left(${v}\right)`}\]`,true)}})}};
+
+/* ---------- teorema de Cauchy ---------- */
+FIGS.cvx=v=>{const P=PlanoC(v,[-2.4,2.4,-2.4,2.4],{noAx:true,noGrid:true,eixos:null});P.curva(t=>[1.9*Math.cos(t)*(1+.08*Math.cos(2*t)),1.5*Math.sin(t)],0,2*Math.PI,'fill:color-mix(in srgb,var(--blue) 16%,transparent);stroke:var(--blue);stroke-width:2;'+TR,120);P.seg([-1.2,-.5],[1.1,.7],'stroke:var(--green);stroke-width:3');P.dot([-1.2,-.5],COR.vd,6);P.dot([1.1,.7],COR.vd,6);P.txt([-1.2,-.5],'z',COR.vd,-6,24);P.txt([1.1,.7],'w',COR.vd,6,-10)};
+FIGS.ncv=v=>{const P=PlanoC(v,[-2.4,2.4,-2.4,2.4],{noAx:true,noGrid:true,eixos:null});P.curva(t=>{const r=1.75-1.05*Math.exp(-Math.pow((Math.atan2(Math.sin(t-Math.PI/2),Math.cos(t-Math.PI/2)))/.55,2));return[r*Math.cos(t)*1.1,r*Math.sin(t)]},0,2*Math.PI,'fill:color-mix(in srgb,var(--blue) 16%,transparent);stroke:var(--blue);stroke-width:2;'+TR,160);P.seg([-1.15,.95],[1.15,.95],'stroke:var(--red);stroke-width:3');P.dot([-1.15,.95],COR.vm,6);P.dot([1.15,.95],COR.vm,6);P.txt([-1.15,.95],'z',COR.vm,-6,24);P.txt([1.15,.95],'w',COR.vm,-4,24)};
+FIGS.cauchyex=v=>{const P=PlanoC(v,[-2.6,3.6,-3.1,3.1],{marcas:1});P.circ([0,0],2,'fill:color-mix(in srgb,var(--blue) 12%,transparent);stroke:var(--blue);stroke-width:2;'+TR);P.circ([0,0],1,CAM);P.seta(t=>[Math.cos(t),Math.sin(t)],.8,COR.tq);P.dot([3,0],COR.lr,7);P.txt([-1.4,1.75],'|z| < 2',COR.az,-46,-8);P.txt([.2,-.95],'|z| = 1',COR.tq,-20,-16)};
+BANCOS.cauchy={gen(){const O=['O integral é \\(0\\), pelo teorema de Cauchy','O teorema de Cauchy não se aplica'],r=1+rnd(2),a=nz(3),b=pick([3,4,-3,-4]),q=pick([2,3]),I=(c,r,f)=>TX`\(\displaystyle\int_{|z${c?(c>0?'-'+c:'+'+-c):''}|=${r}}${f}\,dz\)`;
+  const L=[[I(0,r,pick(['e^{z^2}','z^3\\cos z','(z^2+1)\\,e^{-z}','\\sen(2z)','(z^4-3z)'])),0,'A função é holomorfa em \\(\\C\\), que é convexo.'],
+   [I(0,r,TX`\frac{\sen z}{z${b>0?'-'+b:'+'+-b}}`),0,TX`O denominador só se anula em \(${b}\), que está fora do caminho: há um disco que contém o caminho e onde a função é holomorfa.`],
+   [I(0,q,TX`\frac{e^z}{z${a%2?'-1':'+1'}}`),1,TX`O denominador anula-se em \(${a%2?1:-1}\), que está dentro do caminho.`],
+   [I(0,1,TX`\frac{dz}{z^2+${q*q}}`).replace('\\,dz\\)','\\)'),0,TX`O denominador anula-se em \(\pm${q}i\), que estão fora do caminho \(|z|=1\).`],
+   [I(0,q+1,TX`\frac{dz}{z^2+${q*q}}`).replace('\\,dz\\)','\\)'),1,TX`O denominador anula-se em \(\pm${q}i\), que estão dentro do caminho.`],
+   [I(a,r,pick(['\\conj z','|z|^2','\\Re z','\\Im z'])),1,'A função não é holomorfa em nenhum aberto.'],
+   [I(3,1+rnd(2),'\\Log z'),0,'\\(\\Log z\\) é holomorfa em \\(\\C\\setminus\\R_0^-\\), e o caminho está num disco contido no semiplano \\(\\Re z\\gt0\\), que é convexo.'],
+   [I(0,r,'\\Log z'),1,'O caminho cruza o semieixo real negativo, onde \\(\\Log z\\) nem sequer é contínua.'],
+   [I(b,1,TX`\frac{\cos z}{z(z${b>0?'+1':'-1'})}`),0,TX`O denominador anula-se em \(0\) e \(${b>0?-1:1}\), que estão fora do caminho.`],
+   [I(a,1,TX`\frac{e^z}{z${a>0?'-'+a:'+'+-a}}`),1,TX`O denominador anula-se em \(${a}\), que é o centro do caminho.`]],x=pick(L);return[x[0].replace('\\frac{dz}','\\frac{dz}'),x[1],x[2],O]}};
+
+/* ---------- índice ---------- */
+const CV={c1:t=>[2*Math.cos(2*Math.PI*t),2*Math.sin(2*Math.PI*t)],c2:t=>[2*Math.cos(4*Math.PI*t),2*Math.sin(4*Math.PI*t)],cn:t=>[2*Math.cos(2*Math.PI*t),-2*Math.sin(2*Math.PI*t)],
+  li:t=>{const a=2*Math.PI*t,r=.85+1.75*Math.cos(a);return[r*Math.cos(a)-.9,r*Math.sin(a)*1.25]},oi:t=>{const a=2*Math.PI*t;return[2.2*Math.sin(a),1.6*Math.sin(2*a)]}};
+const RG={c1:[[0,-1,1],[-2.3,2.2,0]],c2:[[0,-1,2],[-2.3,2.2,0]],cn:[[0,-1,-1],[-2.3,2.2,0]],li:[[-.45,0,2],[1.1,0,1],[-2.4,2.2,0]],oi:[[1.3,0,-1],[-1.3,0,1],[-2.4,2.2,0]]};
+const angAc=(g,z,t)=>{let a=0,p=null;const N=Math.max(2,Math.ceil(400*t));for(let k=0;k<=N;k++){const q=g(t*k/N),b=Math.atan2(q[1]-z[1],q[0]-z[0]);if(p!==null){let d=b-p;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;a+=d}p=b}return a};
+W.ind={init(s){const P=PlanoC($('svg.pl',s),[-3,3,-3,3],{marcas:1}),ro=$('[data-out=ro]',s);let k='c1',z=[.5,.4],t=.35,stop=null;
+  function draw(){P.clear();const g=CV[k];P.curva(g,0,1,'fill:color-mix(in srgb,var(--teal) 9%,transparent);stroke:var(--teal);stroke-width:2;opacity:.55',240);[.12,.45,.8].forEach(u=>P.seta(g,u,COR.tq));P.curva(g,0,Math.max(t,1e-3),CAM,240);RG[k].forEach(([x,y,n])=>P.txt([x,y],String(n).replace('-','−'),COR.cz,-6,6));
+    const p=g(t),a0=Math.atan2(g(0)[1]-z[1],g(0)[0]-z[0]),a=angAc(g,z,t);P.seg(z,p,'stroke:var(--accent);stroke-width:2.4;'+TR);const L=[];for(let j=0;j<=80;j++){const b=a0+a*j/80,r=(16+7*Math.abs(a)*j/80/Math.PI)/P.U;L.push([z[0]+r*Math.cos(b),z[1]+r*Math.sin(b)])}P.path(L,'fill:none;stroke:var(--accent);stroke-width:2.6');P.dot(p,COR.tq,7);P.handle(z);P.txt(z,'z₀',COR.lr,-26,24);
+    const n=Math.round(angAc(g,z,1)/(2*Math.PI)),perto=(()=>{let m=9;for(let j=0;j<=300;j++){const q=g(j/300);m=Math.min(m,Math.hypot(q[0]-z[0],q[1]-z[1]))}return m})();
+    ro.innerHTML=lerH('ângulo percorrido',fx(a*180/Math.PI,0)+'°','accent')+(perto<.04?'<span class="lh">z₀ está na curva: o índice não está definido</span>':lerH('índice de z₀',String(n).replace('-','−')))}
+  const c=cursor(s,'t',x=>{t=x;draw()},x=>fx(x,2));dragPts(P,[{get:()=>z,set:p=>{z=p.map(x=>clamp(x,-2.8,2.8))}}],draw,false);
+  segBtns($('[data-out=seg]',s),[['c1','Uma volta'],['c2','Duas voltas'],['cn','Sentido negativo'],['li','Laço interior'],['oi','Figura em oito']],x=>{stop&&stop();k=x;draw()},'c1');c.f();
+  $('[data-act=play]',s).addEventListener('click',()=>{stop&&stop();stop=animate(k==='c2'?6500:4500,u=>c.set(u))});s._leave=()=>stop&&stop()}};
+W.exind={init(s){exAleat(s,null,()=>{const a=G(rnd(5)-2,rnd(3)-1),r=2+rnd(4),k=pick([1,2,3,-1,-2,-3]),d=G(rnd(2*r+3)-r-1,rnd(5)-2),m=gmag(d);if(m===r*r)return null;const z=gadd(a,d),den=m<r*r,n=den?k:0,rt=String(r),sinal=k>0?'positivo':'negativo',ak=Math.abs(k);
+  return{en:TX`Seja \(\gamma(t)=${gzero(a)?'':cT(a)+'+'}${rt}${eit(k)},\ t\in[0,2\pi]\). Calcule \(\Ind_\gamma(${cT(z)})\) e \(\displaystyle\int_\gamma\frac{dz}{${zm(z)}}\).`,
+    h:XS('1. Contar as voltas',TX`O centro é \(${cT(a)}\) e o raio é \(${r}\). O ângulo \(${k===1?'':k===-1?'-':k}t\) vai de \(0\) a \(${piT(G(2*k))}\): ${ak===1?'uma volta':ak+' voltas'} no sentido ${sinal}.`)
+     +XS('2. Distância ao centro',TX`\[|${cT(z)}-${pp(cT(a))}|=|${cT(d)}|=${raizT(m)}\] ${den?TX`É menor do que \(${r}\): o ponto está dentro.`:TX`É maior do que \(${r}\): o ponto está fora.`}`)
+     +XS('3. Índice',TX`\[\Ind_\gamma(${cT(z)})=${n}\]`)+XS('4. Integral',TX`\[\int_\gamma\frac{dz}{${zm(z)}}=2\pi i\,\Ind_\gamma(${cT(z)})=${piT(G(0,2*n))}\]`,true)}})}};
+
+/* ---------- fórmula integral de Cauchy ---------- */
+FIGS.isolar=v=>{const P=PlanoC(v,[-2.8,2.8,-2.2,3.4],{marcas:1});P.circ([0,1],1,CAM+';fill:color-mix(in srgb,var(--teal) 12%,transparent)');P.seta(t=>[Math.cos(t),1+Math.sin(t)],.5,COR.tq);P.circ([0,1],1.5,'fill:none;stroke:var(--blue);stroke-width:1.8;'+TR);P.dot([0,1],COR.lr,7);P.txt([0,1],'i',COR.lr,12,6);P.dot([0,-1],COR.cz,7);P.txt([0,-1],'−i',COR.cz,12,6)};
+/* funções holomorfas em C com valor exato em inteiros de Gauss: [TeX, valor em TeX, valor G ou null (só o fator e^n)] */
+const HOL=[p=>{const n=p.im.n;return n===0?{f:'e^z',v:p.re.n===0?'1':'e'+(p.re.n===1?'':'^{'+p.re.n+'}'),g:p.re.n===0?G(1):null,e:p.re.n}:null},p=>({f:'z^2',g:gmul(p,p),at:z=>gmul(z,z)}),p=>{const c=nz(4);return{f:'(z^2'+sg(c)+')',g:gadd(gmul(p,p),G(c)),solto:'z^2'+sg(c),at:z=>gadd(gmul(z,z),G(c))}},p=>{const c=nz(4),a=1+rnd(3);return{f:'('+(a===1?'':a)+'z'+sg(c)+')',g:gadd(gscale(p,a),G(c)),solto:(a===1?'':a)+'z'+sg(c),at:z=>gadd(gscale(z,a),G(c))}},
+  p=>p.im.n===0?{f:'\\cos(\\pi z)',g:G(p.re.n%2?-1:1)}:null,p=>p.re.n===0?{f:'e^{\\pi z}',g:G(p.im.n%2?-1:1)}:null,p=>({f:'z^3',g:gmul(p,gmul(p,p)),at:z=>gmul(z,gmul(z,z))})];
+const fr=(n,d)=>TX`\frac{${n}}{${d}}`;
+/* 2πi·c·V, com V={g} exato ou e^n */
+const vezes=(c,h)=>h.g?piT(gmul(gmul(G(0,2),c),h.g)):(()=>{const w=piT(gmul(G(0,2),c));return w+'\\,'+h.v})();
+W.excau={init(s){exAleat(s,[['um','Um ponto dentro'],['dois','Frações simples'],['vol','Várias voltas']],t=>{
+  const P0=()=>G(rnd(5)-2,rnd(3)-1);
+  if(t==='um'){const p=P0(),q=P0(),r=1+rnd(2),a=Math.random()<.4?G(0):p,dp=gmag(gsub(p,a)),dq=gmag(gsub(q,a));if(cT(p)===cT(q)||dp>=r*r||dq<=r*r)return null;const h=pick(HOL)(p);if(!h||h.at&&(gzero(h.at(p))||gzero(h.at(q))))return null;const so=Math.random()<.35,num=h.solto||h.f,D=gsub(p,q),c=gdiv(G(1),D),dsc=so?zm(p):zpow(p,1)+zpow(q,1),cam=gzero(a)?'|z|='+r:TX`|${zm(a)}|=${r}`;
+    const It=TX`\int_{${cam}}${fr(num,dsc)}\,dz`,dist=(z,d)=>TX`\(|${gzero(a)?cT(z):cT(z)+'-'+pp(cT(a))}|=${raioT(d)}\)`;
+    return{en:TX`Calcule \(\displaystyle${It}\).`,h:XS('1. Zeros do denominador',so?TX`Só \(\lr{${cT(p)}}\).`:TX`\(\lr{${cT(p)}}\) e \(${cT(q)}\).`)
+      +XS('2. Ver quais estão dentro do caminho',TX`O centro é \(${cT(a)}\) e o raio é \(${r}\).<br>${dist(p,dp)}, menor do que \(${r}\): \(\lr{${cT(p)}}\) está dentro.${so?'':TX`<br>${dist(q,dq)}, maior do que \(${r}\): \(${cT(q)}\) está fora.`}`)
+      +XS('3. Isolar o ponto de dentro',TX`\[f(z)=${so?num:fr(num,zm(q))},\] que é holomorfa num disco que contém o caminho.`)
+      +XS('4. Aplicar a fórmula',TX`\[f(${cT(p)})=${so?(h.g?cT(h.g):h.v):(h.g?TX`\frac{${cT(h.g)}}{${cT(D)}}`+(cT(D)==='1'||cT(gdiv(h.g,D))===TX`\frac{${cT(h.g)}}{${cT(D)}}`?'':'='+cT(gdiv(h.g,D))):TX`\frac{${h.v}}{${cT(D)}}`)}\]\[${It}=2\pi i\,f(\lr{${cT(p)}})=${so?vezes(G(1),h):vezes(c,h)}\]`,true)}}
+  if(t==='dois'){const im=Math.random()<.4,p=im?G(0,1+rnd(2)):G(rnd(5)-2),q=im?G(0,-p.im.n):G(rnd(5)-2);if(cT(p)===cT(q))return null;const A=nz(4),B=nz(4),nu=gsub(G(0),gadd(gscale(q,A),gscale(p,B))),s1_=A+B;if(im&&A!==B)return null;/* A(z-q)+B(z-p) */
+    const num=gsT([[G(s1_),'z'],[nu,'']]);if(num==='0'||!s1_&&gzero(nu))return null;const mm=Math.max(gmag(p),gmag(q)),mn=Math.min(gmag(p),gmag(q));let r=Math.floor(Math.sqrt(mm))+1;const soum=!im&&mn<mm&&mn<1&&mm>1&&Math.random()<.35;if(soum)r=1;const dp=gmag(p)<r*r,dq=gmag(q)<r*r;
+    const den=im?'z^2+'+p.im.n*p.im.n:zpow(p,1)+zpow(q,1),It=TX`\int_{|z|=${r}}${fr(num,den)}\,dz`,dif=gsub(p,q),np=gscale(dif,A),nq=gscale(gneg(dif),B),tot=(dp?A:0)+(dq?B:0),av=z=>TX`${cT(z)}`;
+    return{en:TX`Calcule \(\displaystyle${It}\).`,h:XS('1. Zeros do denominador',TX`\(${cT(p)}\) e \(${cT(q)}\). ${dp&&dq?TX`Estão os dois dentro do caminho, porque têm módulo menor do que \(${r}\).`:TX`Só \(${cT(dp?p:q)}\) está dentro do caminho.`}`)
+      +XS('2. Decompor em frações simples',TX`\[${fr(num,den)}=${fr('A',zm(p))}+${fr('B',zm(q))}\]\[${num}=A${zpow(q,1)==='z'?'z':zpow(q,1)}+B${zpow(p,1)==='z'?'z':zpow(p,1)}\]`)
+      +XS('3. Determinar \\(A\\) e \\(B\\)',TX`Com \(z=${av(p)}\): \(${cT(np)}=${pp(cT(dif))}A\), logo \(A=${A}\).<br>Com \(z=${av(q)}\): \(${cT(nq)}=${pp(cT(gneg(dif)))}B\), logo \(B=${B}\).`)
+      +XS('4. Integrar cada parcela',TX`Cada ponto dentro do caminho contribui com \(2\pi i\) vezes o seu coeficiente: \[${It}=2\pi i\,${dp&&dq?'('+A+sg(B)+')':pn(dp?A:B)}=${piT(G(0,2*tot))}\]`,true)}}
+  const p=P0(),k=pick([2,3,-1,-2,-3]),r=2+rnd(3),a=Math.random()<.5?G(0):gadd(p,G(rnd(3)-1)),d=gmag(gsub(p,a));if(d>=r*r)return null;const h=pick(HOL)(p);if(!h||h.at&&gzero(h.at(p)))return null;const num=h.solto||h.f,It=TX`\int_\gamma${fr(num,zm(p))}\,dz`,ak=Math.abs(k);
+  return{en:TX`Seja \(\gamma(t)=${gzero(a)?'':cT(a)+'+'}${r}${eit(k)},\ t\in[0,2\pi]\). Calcule \(\displaystyle${It}\).`,
+    h:XS('1. Zero do denominador',TX`\(\lr{${cT(p)}}\). A distância ao centro \(${cT(a)}\) é \(${raioT(d)}\), menor do que o raio \(${r}\): está dentro.`)+XS('2. Índice',TX`\(\gamma\) dá ${ak===1?'uma volta':ak+' voltas'} no sentido ${k>0?'positivo':'negativo'}, logo \(\Ind_\gamma(${cT(p)})=${k}\).`)
+     +XS('3. Função no numerador',TX`\(f(z)=${num}\) é holomorfa em \(\C\), e \(f(${cT(p)})=${h.g?cT(h.g):h.v}\).`)+XS('4. Aplicar a fórmula',TX`\[${It}=2\pi i\cdot${pn(k)}\cdot f(\lr{${cT(p)}})=${vezes(G(k),h)}\]`,true)}})}};
+
+/* ---------- explorar ---------- */
+W.homot={init(s){const P=PlanoC($('svg.pl',s),[-3,3,-3,3],{marcas:1}),ro=$('[data-out=ro]',s),leg=$('[data-out=leg]',s);let k='d',u=0;const T=2*Math.PI;
+  const B=t=>{const r=1.9+.45*Math.sin(3*t)+.25*Math.cos(2*t);return[r*Math.cos(t)*1.1+.15,r*Math.sin(t)]};
+  const g=()=>k==='d'?t=>[(1-u)*B(t)[0]+u*Math.cos(t),(1-u)*B(t)[1]+u*Math.sin(t)]:t=>[1.7*u+Math.cos(t),.5*u+Math.sin(t)];
+  const L={d:'O caminho transforma-se na circunferência \\(|z|=1\\) sem passar por \\(0\\), o único ponto onde \\(\\frac1z\\) não é holomorfa. O integral é sempre \\(2\\pi i\\).',a:'Aqui o caminho passa por cima de \\(0\\). Nesse momento, sai de \\(\\C\\setminus\\{0\\}\\) e o integral salta de \\(2\\pi i\\) para \\(0\\).'};
+  function draw(){P.clear();const f=g();P.curva(k==='d'?B:t=>[Math.cos(t),Math.sin(t)],0,T,'fill:none;stroke:var(--muted);stroke-width:1.5;'+TR,160);if(k==='d')P.circ([0,0],1,'fill:none;stroke:var(--muted);stroke-width:1.5;'+TR);P.curva(f,0,T,CAM+';fill:color-mix(in srgb,var(--teal) 9%,transparent)',200);[.7,2.8,4.9].forEach(t=>P.seta(f,t,COR.tq));S('circle',{cx:P.X(0),cy:P.Y(0),r:6,class:'hole'},P.dyn);P.txt([0,0],'0',COR.lr,-18,20);
+    const n=Math.round(angAc(q=>f(q*T),[0,0],1)/T);let m=9;for(let j=0;j<=240;j++)m=Math.min(m,Math.hypot(...f(T*j/240)));ro.innerHTML=m<.03?'<span class="lh">o caminho passa por 0: o integral não está definido</span>':lerH('∫ dz/z',n?(n===1?'2πi':String(2*n)+'πi'):'0','blue')}
+  const c=cursor(s,'s',x=>{u=x;draw()},x=>fx(x,2));segBtns($('[data-out=seg]',s),[['d','Sem passar por \\(0\\)'],['a','A passar por \\(0\\)']],x=>{k=x;setTeX(leg,L[k]);c.set(0)},'d');setTeX(leg,L.d);c.f()}};
+W.media={init(s){const v=$$('svg.pl',s),P=PlanoC(v[0],[-2.5,2.5,-2.5,2.5],{marcas:1}),R=PlanoC(v[1],[-5,5,-5,5],{marcas:2}),ro=$('[data-out=ro]',s),leg=$('[data-out=leg]',s);let k='q',z=[.9,.5],r=.8;const N=16;
+  const F={q:[w=>cmul(w,w),'\\(z^2\\) é holomorfa: a média coincide sempre com o valor no centro, para qualquer raio.'],e:[cexp,'\\(e^z\\) é holomorfa: os valores espalham-se, mas a média é sempre \\(e^{z_0}\\).'],m:[w=>C(w.re*w.re+w.im*w.im),'\\(|z|^2\\) não é holomorfa: a média é \\(|z_0|^2+r^2\\), maior do que o valor no centro.']};
+  function draw(){P.clear();R.clear();const f=F[k][0],c=C(z[0],z[1]);let S0=C(0);P.circ(z,r,CAMF);R.curva(t=>f(cadd(c,cpol(r,t))),0,2*Math.PI,CAMF,140);for(let j=0;j<N;j++){const w=cadd(c,cpol(r,2*Math.PI*j/N)),q=f(w);S0=cadd(S0,q);P.pt(w,COR.az,4.5);R.pt(q,COR.az,4.5)}const M=C(S0.re/N,S0.im/N),o=f(c),q=.22;P.handle(z);P.txt(z,'z₀',COR.lr,-26,20);R.pt(o,COR.lr,7);R.seg([M.re-q,M.im-q],[M.re+q,M.im+q],'stroke:var(--ink);stroke-width:3');R.seg([M.re-q,M.im+q],[M.re+q,M.im-q],'stroke:var(--ink);stroke-width:3');
+    ro.innerHTML=lerH('f(z₀)',fC(o,2),'accent')+lerH('média',fC(M,2))}
+  dragPts(P,[{get:()=>z,set:p=>{z=p.map(x=>clamp(x,-1.4,1.4))}}],draw,false);cursor(s,'r',x=>{r=x;draw()},x=>fx(x,2)).f();segBtns($('[data-out=seg]',s),[['q','\\(z^2\\)'],['e','\\(e^z\\)'],['m','\\(|z|^2\\)']],x=>{k=x;setTeX(leg,F[k][1]);draw()},'q');setTeX(leg,F.q[1]);draw()}};
+start();
+</script>
+</body>
+</html>

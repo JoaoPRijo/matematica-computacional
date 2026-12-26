@@ -2,59 +2,104 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Materiais de Matemática Computacional</title>
-<meta name="description" content="Materiais interativos de Matemática Computacional, Licenciatura em MATD, Iscte Sintra.">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matemática Computacional · slides interativos</title>
+<meta name="description" content="Slides interativos de Matemática Computacional, Licenciatura em MATD, Iscte Sintra: oito temas com exemplos resolvidos, exercícios aleatórios com resolução passo a passo e flashcards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap">
 <style>
-  :root { --azul:#003e74; --verde:#007660; --laranja:#cc5c00; --cinza:#5a5a5a; --fundo:#f5f7fa; --cartao:#fff; --linha:#dde3ec; --texto:#1b1b1b; --titulo:#003e74; }
-  @media (prefers-color-scheme: dark) {
-    :root { --fundo:#0f1622; --cartao:#172233; --linha:#2a3a52; --texto:#e7edf5; --cinza:#a7b4c6; --titulo:#8db6f2; color-scheme:dark; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:"Source Sans 3", Arial, sans-serif; background:var(--fundo); color:var(--texto); }
-  header { background:var(--azul); color:#fff; padding:28px 16px; }
-  header div, main { max-width:900px; margin:0 auto; }
-  h1 { margin:0; font-size:1.8em; } header p { margin:6px 0 0; opacity:.85; }
-  main { padding:24px 16px 48px; }
-  h2 { color:var(--titulo); font-size:1.2em; margin:28px 0 12px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
-  a.card { display:block; background:var(--cartao); border-radius:10px; padding:16px 18px; text-decoration:none; color:inherit;
-           border:1px solid var(--linha); border-left:6px solid var(--azul); transition:transform .15s, box-shadow .15s; }
-  a.card:hover { transform:translateY(-2px); box-shadow:0 4px 14px rgba(0,0,0,.08); }
-  a.card b { display:block; color:var(--titulo); font-size:1.05em; margin-bottom:4px; }
-  a.card span { color:var(--cinza); font-size:.92em; }
-  a.card small { display:block; margin-top:8px; color:var(--cinza); font-size:.82em; }
-  .card.breve { opacity:.55; pointer-events:none; border-left-color:#999; }
-  footer { text-align:center; color:var(--cinza); font-size:.85em; padding:20px 16px; }
-  kbd { font-family:inherit; border:1px solid var(--linha); border-radius:4px; padding:0 5px; background:var(--cartao); }
+/* mesmas cores e tipos de letra dos slides (assets/css/slides.css) */
+:root{--bg:#F3F5F8;--surface:#FFFFFF;--ink:#14233A;--muted:#4F5D73;--line:#D5DCE6;--soft:#E8EEF5;--accent:#C8521F;--teal:#0B6F7E;--shadow:0 1px 2px rgba(20,35,58,.05),0 10px 28px rgba(20,35,58,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1420;--surface:#152032;--ink:#E7EDF5;--muted:#A7B4C6;--line:#2A3A52;--soft:#1B293E;--accent:#F08A4B;--teal:#4CC6D3;--shadow:none;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;margin:0;text-wrap:balance}
+.wrap{max-width:54rem;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
+header{padding:3.2rem 0 1.6rem}
+.kicker{margin:0 0 .5rem;color:var(--teal);font-size:.8rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;letter-spacing:-.015em}
+.lead{margin:.9rem 0 0;max-width:40rem;color:var(--muted);font-size:1.08rem}
+h2{margin:2rem 0 .7rem;font-size:.95rem;font-weight:600;color:var(--muted)}
+.temas{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.tema{position:relative;display:grid;grid-template-columns:3.4rem minmax(0,1fr);align-items:center;column-gap:.4rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem 1rem .6rem;box-shadow:var(--shadow);transition:border-color .15s}
+.tema:hover{border-color:var(--accent)}
+.num{font-family:Sora,"IBM Plex Sans",system-ui,sans-serif;font-weight:700;font-size:2rem;line-height:1;color:var(--accent);text-align:center}
+.tema h3{font-size:1.14rem;line-height:1.25}
+.tema h3 a{color:inherit;text-decoration:none}
+.tema h3 a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.tema h3 a:focus-visible{outline:none}
+.tema h3 a:focus-visible::after{outline:3px solid var(--teal);outline-offset:2px}
+.tema p{margin:.2rem 0 0;color:var(--muted);font-size:.96rem}
+.ir{grid-column:2;position:relative;display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;margin-top:.45rem;font-size:.9rem;width:fit-content}
+.ir a{color:var(--teal);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;padding:.15rem 0}
+.ir a:hover{color:var(--accent)}
+.ir a:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:3px}
+.dicas{margin:2.6rem 0 0;padding:1.3rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.96rem}
+.dicas h2{margin:0 0 .5rem;color:var(--ink)}
+.dicas ul{margin:0;padding-left:1.15rem}
+.dicas li{margin:.35rem 0}
+.dicas b{color:var(--ink);font-weight:600}
+kbd{font:inherit;font-size:.86em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 .4em;background:var(--surface);color:var(--ink)}
+@media (min-width:760px){.tema{grid-template-columns:4.2rem minmax(0,1fr) auto;padding-right:1.4rem}.tema .ir{grid-column:3;margin:0 0 0 1rem;flex-wrap:nowrap;white-space:nowrap}}
+@media (max-width:420px){.tema{grid-template-columns:2.8rem minmax(0,1fr)}.num{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){.tema{transition:none}}
 </style>
 </head>
 <body>
-<header><div>
-  <h1>Matemática Computacional — materiais interativos</h1>
-  <p>João Rijo · Licenciatura em MATD · Iscte Sintra · 2026/2027</p>
-</div></header>
+<div class="wrap">
+<header>
+  <p class="kicker">Licenciatura em MATD · 2026/2027</p>
+  <h1>Matemática Computacional</h1>
+  <p class="lead">Slides interativos de João Rijo, Iscte Sintra. Os oito temas seguem a ordem da matéria. Cada um tem exemplos resolvidos, exercícios aleatórios com resolução passo a passo, flashcards, um resumo e exercícios para casa com soluções.</p>
+</header>
+
 <main>
-  <h2>Slides</h2>
-  <div class="grid">
-    <a class="card" href="slides/residuos/">
-      <b>Resíduos e integrais impróprios</b>
-      <span>Revisão de singularidades, séries de Laurent, classificação de singularidades, resíduos e teorema dos resíduos. Aplicação a integrais impróprios, integrais trigonométricos e integrais com cos x e sen x.</span>
-      <small>Animações (o semicírculo a crescer, o teorema dos resíduos), exercícios aleatórios com resolução e exercícios para casa com respostas</small>
-    </a>
-    <a class="card" href="slides/edo/" style="border-left-color:var(--verde)">
-      <b>Equações diferenciais ordinárias</b>
-      <span>As leis da física, o que é uma EDO, existência e unicidade, sistemas de 1.ª ordem e o oscilador harmónico sem e com atrito. O método geral para equações lineares homogéneas de coeficientes constantes, e porque é que funciona.</span>
-      <small>Simulações (sala com vento em 3D, oscilador, plano de fase), exercícios aleatórios com resolução e exercícios para casa com respostas</small>
-    </a>
-    <a class="card" href="slides/fourier/" style="border-left-color:var(--laranja)">
-      <b>Equação do calor e séries de Fourier</b>
-      <span>A equação do calor numa barra: condições de fronteira e condição inicial, separação de variáveis e sobreposição de soluções. A base ortogonal de senos e cossenos, séries de senos e de cossenos, e o cálculo dos coeficientes com a exponencial complexa.</span>
-      <small>Superfície da solução em 3D, simulação da barra a arrefecer, somas parciais, exercícios aleatórios com resolução e exercícios para casa com respostas</small>
-    </a>
-  </div>
+<h2>Funções de variável complexa</h2>
+<ol class="temas">
+  <li class="tema"><span class="num" aria-hidden="true">1</span>
+    <div><h3><a href="slides/numeros-complexos/">Números complexos</a></h3><p>Forma polar, potências, raízes, polinómios e conjuntos do plano.</p></div>
+    <div class="ir"><a href="slides/numeros-complexos/#resumo">Resumo</a><a href="slides/numeros-complexos/#flashcards">Flashcards</a><a href="slides/numeros-complexos/#para-casa">Para casa</a></div></li>
+  <li class="tema"><span class="num" aria-hidden="true">2</span>
+    <div><h3><a href="slides/funcoes-complexas/">Funções complexas</a></h3><p>Exponencial, funções trigonométricas, logaritmo, limites e continuidade.</p></div>
+    <div class="ir"><a href="slides/funcoes-complexas/#resumo">Resumo</a><a href="slides/funcoes-complexas/#flashcards">Flashcards</a><a href="slides/funcoes-complexas/#para-casa">Para casa</a></div></li>
+  <li class="tema"><span class="num" aria-hidden="true">3</span>
+    <div><h3><a href="slides/diferenciabilidade/">Diferenciabilidade</a></h3><p>Equações de Cauchy-Riemann, funções holomorfas e funções harmónicas.</p></div>
+    <div class="ir"><a href="slides/diferenciabilidade/#resumo">Resumo</a><a href="slides/diferenciabilidade/#flashcards">Flashcards</a><a href="slides/diferenciabilidade/#para-casa">Para casa</a></div></li>
+  <li class="tema"><span class="num" aria-hidden="true">4</span>
+    <div><h3><a href="slides/integracao/">Integração complexa</a></h3><p>Integrais ao longo de caminhos, teorema de Cauchy e fórmula integral.</p></div>
+    <div class="ir"><a href="slides/integracao/#resumo">Resumo</a><a href="slides/integracao/#flashcards">Flashcards</a><a href="slides/integracao/#para-casa">Para casa</a></div></li>
+</ol>
+
+<h2>Séries e resíduos</h2>
+<ol class="temas" start="5">
+  <li class="tema"><span class="num" aria-hidden="true">5</span>
+    <div><h3><a href="slides/series-potencias/">Séries de potências</a></h3><p>Convergência, séries de Taylor e derivadas de ordem superior.</p></div>
+    <div class="ir"><a href="slides/series-potencias/#resumo">Resumo</a><a href="slides/series-potencias/#flashcards">Flashcards</a><a href="slides/series-potencias/#para-casa">Para casa</a></div></li>
+  <li class="tema"><span class="num" aria-hidden="true">6</span>
+    <div><h3><a href="slides/residuos/">Séries de Laurent e resíduos</a></h3><p>Singularidades, teorema dos resíduos e integrais impróprios.</p></div>
+    <div class="ir"><a href="slides/residuos/#resumo">Resumo</a><a href="slides/residuos/#flashcards">Flashcards</a><a href="slides/residuos/#para-casa">Para casa</a></div></li>
+</ol>
+
+<h2>Equações diferenciais e séries de Fourier</h2>
+<ol class="temas" start="7">
+  <li class="tema"><span class="num" aria-hidden="true">7</span>
+    <div><h3><a href="slides/edo/">Equações diferenciais ordinárias</a></h3><p>Problemas de valor inicial e equações lineares de coeficientes constantes.</p></div>
+    <div class="ir"><a href="slides/edo/#resumo">Resumo</a><a href="slides/edo/#flashcards">Flashcards</a><a href="slides/edo/#para-casa">Para casa</a></div></li>
+  <li class="tema"><span class="num" aria-hidden="true">8</span>
+    <div><h3><a href="slides/fourier/">Equação do calor e séries de Fourier</a></h3><p>Separação de variáveis, séries de senos e de cossenos.</p></div>
+    <div class="ir"><a href="slides/fourier/#resumo">Resumo</a><a href="slides/fourier/#flashcards">Flashcards</a><a href="slides/fourier/#para-casa">Para casa</a></div></li>
+</ol>
 </main>
-<footer>Nos slides: <kbd>→</kbd> avançar · <kbd>←</kbd> recuar · <kbd>I</kbd> índice · <kbd>E</kbd> modo estudo · <kbd>F</kbd> ecrã inteiro · <kbd>B</kbd> ecrã preto</footer>
+
+<footer class="dicas">
+  <h2>Para estudar</h2>
+  <ul>
+    <li>Tente cada exercício antes de avançar: a resolução aparece um passo de cada vez.</li>
+    <li>O <b>modo estudo</b> (<kbd>E</kbd>) mostra tudo de uma vez, e o <b>índice</b> (<kbd>I</kbd>) leva a qualquer diapositivo.</li>
+    <li>Avance com <kbd>→</kbd> ou <kbd>↓</kbd> e recue com <kbd>←</kbd> ou <kbd>↑</kbd>. No telemóvel, deslize ou use os botões.</li>
+  </ul>
+</footer>
+</div>
 </body>
 </html>
